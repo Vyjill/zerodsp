@@ -2,8 +2,8 @@
 
 REPO = "https://github.com/Vyjill/zerodsp"
 
-project = "ADMARK AD42/AD442 control"
-html_title = "ADMARK control"
+project = "ZeroDSP : Open Source ADMARK AD42/AD442 control"
+html_title = "ZeroDSP"
 
 extensions = ["myst_parser", "sphinx_copybutton", "sphinx_design", "sphinx.ext.extlinks"]
 exclude_patterns = ["_build"]

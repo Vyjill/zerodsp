@@ -1,4 +1,4 @@
-# ADMARK AD42/AD442 control
+# ZeroDSP : Open Source ADMARK AD42/AD442 control
 
 > [!CAUTION]
 > **Unfinished: not usable in this state.** The protocol is only partly decoded. No tool here has sent a frame to a real unit yet.
