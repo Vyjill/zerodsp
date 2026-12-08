@@ -17,11 +17,13 @@ The project decodes how the OEM GUI (ALLControl) talks to ADMARK AD42 and AD442 
 
 *The desktop GUI, Channel page. Units are simulated. See [gui/README.md](gui/README.md).*
 
+**Documentation: <https://vyjill.github.io/zerodsp/>.** It summarizes the protocol, the tools and the research.
+
 ## Where things are
 
 | Folder | Holds | Status |
 |:--|:--|:--|
-| [`docs/`](docs/README.md) | Protocol reference, architecture, library contract, original notes | Start here |
+| [`docs/`](docs/README.md) | Protocol reference, architecture, library contract, original notes, the documentation site | Start here |
 | `research/` | Capture scripts, captures, analysis reports: the evidence behind `docs/` | Ongoing: more controls to capture |
 | [`protocol/`](protocol/README.md) | Frame library `admark-protocol`: Rust API and C ABI | Tested against captures only |
 | [`cli/`](cli/README.md) | Command-line tool `admark` | Tested against a fake unit only |
@@ -36,17 +38,20 @@ make          # list the targets
 make test     # tests of protocol, cli and gui
 make build    # libadmark, admark and the GUI, release
 make docs     # docs/wire-format.pdf
+make site     # documentation site, docs/site/_build/html
 ```
 
 - Needs Rust 1.85 or later, a C compiler, and Node for the GUI tests.
 - The GUI needs the WebKitGTK libraries: see [gui/README.md](gui/README.md).
+- The site needs `pip install -r docs/site/requirements.txt`.
 
 ## How CI and releases work
 
 | Workflow | Runs on | Does |
 |:--|:--|:--|
 | `ci.yml` | Push to `main`, pull request | `make lint` and `make test`; clippy on the GUI shell; tests on macOS and Windows; a build with the minimum Rust; Python syntax; public IPs |
-| `docs.yml` | Change under `docs/` | Builds `wire-format.pdf`, kept as a run artifact |
+| `docs.yml` | Change under `docs/`, outside `docs/site/` | Builds `wire-format.pdf`, kept as a run artifact |
+| `pages.yml` | Change under `docs/` | Builds the documentation site. On `main`, publishes it to GitHub Pages. |
 | `release.yml` | Tag `v*` | Runs CI, then attaches the CLI, libadmark and the PDF for Linux, macOS and Windows to a GitHub release |
 
 To release, set the same `version` in `protocol/Cargo.toml` and `cli/Cargo.toml`, then push the matching tag:

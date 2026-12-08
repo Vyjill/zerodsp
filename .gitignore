@@ -7,3 +7,5 @@ __pycache__/
 *.pcapng
 # Built by `make docs`; each GitHub release attaches it.
 /docs/*.pdf
+# Built by `make site`; pages.yml publishes it.
+/docs/site/_build/

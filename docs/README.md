@@ -2,6 +2,8 @@
 
 For anyone looking for a page about the project. It says which page answers which question, and what each file here holds.
 
+The [documentation site](https://vyjill.github.io/zerodsp/) summarizes these pages and the folder READMEs. The pages here stay the reference.
+
 ## Which page answers my question
 
 | Question | Page |
@@ -26,6 +28,7 @@ For anyone looking for a page about the project. It says which page answers whic
 | `protocol-contract.md` | What the Rust API of `admark-protocol` promises | Developer calling the library |
 | `protocol-ffi.md` | What the C ABI adds: names, memory rules, linking, versions | C, C++ and Python callers |
 | `notes/` | Original findings notes | Someone checking where a finding came from |
+| `site/` | Sphinx sources of the documentation site: one summary page per reference page | Whoever changes the site |
 
 ## What `notes/` holds
 
@@ -54,7 +57,18 @@ make docs    # from the root folder
 - It writes `wire-format.pdf`, which git ignores. Each GitHub release attaches it.
 - Needs pandoc and pdflatex.
 
+## Build the site
+
+```sh
+pip install -r docs/site/requirements.txt
+make site    # from the root folder
+```
+
+- It writes `site/_build/html`, which git ignores.
+- Warnings fail the build, as in CI. `pages.yml` publishes the site from `main`.
+
 ## Add a page
 
 - Put a page here when it spans several folders. A page about one folder goes in that folder's README.
+- When a fact changes, change its page here first, then its summary in `site/`. [`site/reference/sources.md`](site/reference/sources.md) maps each page to its summary.
 - Follow the writing rules in [../CLAUDE.md](../CLAUDE.md), "Documentation".

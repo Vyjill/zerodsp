@@ -3,9 +3,9 @@ name: Docs
 on:
   push:
     branches: [main]
-    paths: ["docs/**", Makefile, .github/workflows/docs.yml]
+    paths: ["docs/**", "!docs/site/**", Makefile, .github/workflows/docs.yml]
   pull_request:
-    paths: ["docs/**", Makefile, .github/workflows/docs.yml]
+    paths: ["docs/**", "!docs/site/**", Makefile, .github/workflows/docs.yml]
   workflow_dispatch:
   workflow_call:
 

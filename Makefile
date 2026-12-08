@@ -3,7 +3,7 @@
 PDF_DEPS := docs/wire-format.md docs/wire-format.yaml $(wildcard docs/figures/*)
 
 .DEFAULT_GOAL := help
-.PHONY: help build test lint run install uninstall docs check-sensitive hide-sensitive hooks clean
+.PHONY: help build test lint run install uninstall docs site check-sensitive hide-sensitive hooks clean
 
 help: ## List the targets
 	@awk 'BEGIN {FS = ":.*## "} /^[a-z-]+:.*## / {printf "  %-16s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -39,6 +39,9 @@ docs: docs/wire-format.pdf ## Build docs/wire-format.pdf from docs/wire-format.m
 docs/wire-format.pdf: $(PDF_DEPS)
 	pandoc -f markdown+gfm_auto_identifiers --metadata-file=docs/wire-format.yaml --resource-path=docs $< -o $@
 
+site: ## Build the HTML site into docs/site/_build/html (pip install -r docs/site/requirements.txt)
+	python3 -m sphinx -W --keep-going -b html docs/site docs/site/_build/html
+
 check-sensitive: ## List the values of .env and public IPs left in what git would publish; fail if any
 	python3 -I tools/sensitive.py check
 
@@ -52,4 +55,5 @@ hooks: ## Make git run check-sensitive before each commit
 clean: ## Delete the build output of every part and the Python caches
 	cargo clean
 	$(MAKE) -C gui clean
+	rm -rf docs/site/_build
 	find . -name __pycache__ -type d -prune -exec rm -rf {} +

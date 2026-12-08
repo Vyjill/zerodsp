@@ -1,4 +1,4 @@
-# Monthly pull requests that bump the actions and the Cargo dependencies, one per ecosystem.
+# Monthly pull requests that bump the actions, the Cargo dependencies and the site's Python packages, one per ecosystem.
 version: 2
 updates:
   - package-ecosystem: github-actions
@@ -14,4 +14,11 @@ updates:
       interval: monthly
     groups:
       cargo:
+        patterns: ["*"]
+  - package-ecosystem: pip
+    directory: /docs/site
+    schedule:
+      interval: monthly
+    groups:
+      docs:
         patterns: ["*"]

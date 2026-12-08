@@ -1,0 +1,6 @@
+# Builds docs/site: pip install -r docs/site/requirements.txt, then make site. Dependabot bumps these.
+sphinx==9.2.0
+pydata-sphinx-theme==0.25.0
+myst-parser==5.2.0
+sphinx-copybutton==0.5.2
+sphinx-design==0.8.0
