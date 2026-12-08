@@ -1,0 +1,11 @@
+[package]
+name = "admark-link"
+description = "Blocking TCP connection to an ADMARK AD42/AD442 unit: sends a frame, waits for its reply."
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+admark-protocol = { path = "../protocol" }

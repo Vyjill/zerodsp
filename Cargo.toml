@@ -1,7 +1,7 @@
 [workspace]
 resolver = "3"
-members = ["protocol", "cli"]
-# The GUI keeps its own workspace until it links the protocol crate.
+members = ["protocol", "link", "cli"]
+# The GUI keeps its own workspace: cargo at the root then needs no Tauri system libraries.
 exclude = ["gui"]
 
 [workspace.package]

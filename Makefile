@@ -1,4 +1,4 @@
-# Builds, tests and installs every part: protocol, cli, gui. `make` alone lists the targets.
+# Builds, tests and installs every part: protocol, link, cli, gui, simulator. `make` alone lists the targets.
 
 PDF_DEPS := docs/wire-format.md docs/wire-format.yaml $(wildcard docs/figures/*)
 VENV := .venv
@@ -16,14 +16,16 @@ build: ## Build libadmark, the admark CLI and the GUI, release
 	$(MAKE) -C cli build
 	$(MAKE) -C gui release
 
-test: ## Run the tests of protocol, cli and gui
+test: ## Run the tests of protocol, link, cli, gui and simulator
 	$(MAKE) -C protocol test
+	$(MAKE) -C link test
 	$(MAKE) -C cli test
 	$(MAKE) -C gui test
 	$(MAKE) -C simulator test
 
 lint: ## Run clippy and check formatting; syntax-check the GUI's JavaScript
 	$(MAKE) -C protocol lint
+	$(MAKE) -C link lint
 	$(MAKE) -C cli lint
 	$(MAKE) -C gui lint
 

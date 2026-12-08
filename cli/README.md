@@ -117,7 +117,7 @@ admark -H 127.0.0.1 set out1 mute=on     # shell 2
 
 ## How it talks to the unit
 
-- One TCP connection per run. Connect timeout 2 s.
+- One TCP connection per run, through the `admark-link` crate ([`link/`](../link/src/lib.rs)), shared with the GUI. Connect timeout 2 s.
 - The sequence byte starts at `01` on each connection, polls included.
 - After each frame, the CLI waits up to `-t` ms (default 500) for the reply whose byte 7 is the frame's sequence byte.
 - A reply to another sequence byte, such as a late one, is skipped. `-v` shows it.
@@ -170,5 +170,4 @@ The guards live here, not in the library: safety policy belongs to the tool that
 | `src/main.rs` | Options, dispatch, output, exit codes |
 | `src/args.rs` | `TARGET… FIELD=VALUE…` ↔ `Command`, safety guards, hex input |
 | `src/help.rs` | The reference sections of each help page, computed from the library |
-| `src/link.rs` | TCP connection, reply matching, timeouts |
 | `tests/cli.rs` | The binary against a fake unit on `127.0.0.1` |

@@ -6,8 +6,16 @@ version = 4
 name = "admark-cli"
 version = "0.1.0"
 dependencies = [
+ "admark-link",
  "admark-protocol",
  "clap",
+]
+
+[[package]]
+name = "admark-link"
+version = "0.1.0"
+dependencies = [
+ "admark-protocol",
 ]
 
 [[package]]

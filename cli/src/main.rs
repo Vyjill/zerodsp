@@ -2,7 +2,6 @@
 
 mod args;
 mod help;
-mod link;
 
 use std::fmt;
 use std::io;
@@ -13,10 +12,10 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use admark::{Command, Frame, Seq};
+use admark_link::{Answer, Link};
 use clap::{Parser, Subcommand};
 
 use args::{Allow, spaced};
-use link::{Answer, Link};
 
 #[derive(Parser)]
 #[command(

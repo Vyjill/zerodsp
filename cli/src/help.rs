@@ -2,10 +2,10 @@
 //! are computed from the library, so the help cannot drift from what `set` accepts.
 
 use admark::{BANDS, CHANNELS, Channel, Command, FilterType, Param, Seq};
+use admark_link::{CONNECT_TIMEOUT, PORT};
 use clap::builder::styling::Styles;
 
 use crate::args::{ALIASES, channel_name, field_name, flag_words, type_name, unit};
-use crate::link::{CONNECT_TIMEOUT, PORT};
 
 /// Styles of every help page. The sections built here reuse its header and literal styles.
 pub const STYLES: Styles = Styles::styled();
