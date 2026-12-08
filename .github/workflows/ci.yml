@@ -89,6 +89,6 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - run: python3 -m compileall -q research tools
+      - run: python3 -m compileall -q research tools protocol/python simulator
       # Without .env this finds public IPv4 addresses only. The pre-commit hook checks your own values.
       - run: python3 -I tools/sensitive.py check
