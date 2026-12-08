@@ -26,7 +26,7 @@ jobs:
           # 22.04, not 24.04: its older glibc lets the binaries run on Debian 12 and Ubuntu 22.04 too.
           - { os: ubuntu-22.04, platform: linux-amd64, gui: gui }
           - { os: windows-latest, platform: win-amd64, gui: gui }
-          - { os: macos-latest, platform: macos-arm64, gui: "" }
+          - { os: macos-latest, platform: macos-arm64, gui: gui }
     runs-on: ${{ matrix.os }}
     defaults:
       run:

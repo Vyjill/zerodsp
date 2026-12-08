@@ -1,4 +1,4 @@
-# ADMARK GUI
+# ZeroDSP GUI
 
 For a developer who wants to run, change or extend the new GUI for ADMARK AD42 and AD442 units.
 It answers how to run it, what it covers, and what it sends to a unit.
@@ -7,12 +7,13 @@ The app holds two mock units, which exist only in the app. It also connects to l
 
 ## Run the app
 
-Install the Tauri system libraries once (Debian, Ubuntu):
+Install what Tauri needs once:
 
-```sh
-sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev \
-  libssl-dev libayatana-appindicator3-dev librsvg2-dev
-```
+| System | Install |
+|:--|:--|
+| Debian, Ubuntu | `sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev` |
+| macOS | Xcode's command line tools: `xcode-select --install`. Tauri uses the system WKWebView. |
+| Windows | The MSVC build tools, which Rust needs anyway. Tauri uses WebView2, part of Windows 11. |
 
 Start it from this folder, as a debug build:
 
@@ -23,6 +24,8 @@ make run        # `make` alone lists every target
 No Node, bundler or `tauri-cli` is needed: Tauri serves `ui/` as is. The web inspector opens with Ctrl+Shift+I.
 
 `make release` builds the optimised binary at `target/release/admark-gui` (`.exe` on Windows), with the web files inside it. It needs the `tauri/custom-protocol` feature: without it, Tauri stays in dev mode.
+
+On macOS, `bash ../tools/package.sh macos-arm64 gui` also wraps the binary into `ZeroDSP.app`, zipped in `../dist/`, with the CLI and the library.
 
 ### Preview the GUI in a browser
 

@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "ADMARK mock",
-  "identifier": "local.admark.mock",
+  "productName": "ZeroDSP",
+  "identifier": "io.github.vyjill.zerodsp",
   "build": {
     "frontendDist": "../ui"
   },
@@ -9,7 +9,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "ADMARK DSP — mock",
+        "title": "ZeroDSP",
         "width": 1440,
         "height": 900,
         "minWidth": 1180,

@@ -6,12 +6,13 @@ The app holds two mock units, which exist only in the app. It also connects to l
 
 ## Run the app
 
-Install the Tauri system libraries once, on Debian or Ubuntu:
+Install what Tauri needs once:
 
-```sh
-sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev \
-  libssl-dev libayatana-appindicator3-dev librsvg2-dev
-```
+| System | Install |
+|:--|:--|
+| Debian, Ubuntu | `sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev` |
+| macOS | Xcode's command line tools: `xcode-select --install` |
+| Windows | The MSVC build tools, which Rust needs anyway |
 
 ```sh
 make -C gui run       # debug build; Ctrl+Shift+I opens the web inspector
@@ -21,6 +22,7 @@ make -C gui test      # model, live units against a fake unit and the simulator,
 ```
 
 - No Node, bundler or `tauri-cli` is needed to run it. Tauri serves `ui/` as is.
+- Releases hold the GUI for Linux, Windows and macOS on Apple silicon, as `ZeroDSP.app`: see {repo}`README.md`.
 - The browser preview edits and undoes values. Presets, paste, reset, links, clamping and connecting need the app.
 
 ## Connect to a unit

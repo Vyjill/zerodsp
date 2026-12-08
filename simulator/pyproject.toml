@@ -3,7 +3,7 @@
 
 [project]
 name = "admark-sim"
-version = "0.1.0"
+version = "0.1.1"
 description = "Simulated ADMARK AD42/AD442 unit on TCP, with a Tkinter window"
 readme = "README.md"
 requires-python = ">=3.10"

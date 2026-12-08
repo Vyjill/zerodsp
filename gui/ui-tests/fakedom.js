@@ -1,4 +1,4 @@
-// Minimal DOM stand-in: enough for the mock GUI's builders, updaters and a few events. Not a browser.
+// Minimal DOM stand-in: enough for the GUI's builders, updaters and a few events. Not a browser.
 const PROPS = { width: 0, height: 0, maxLength: -1, tabIndex: -1, hidden: false, disabled: false, checked: false, inputMode: '', open: false, scrollTop: 0, returnValue: '' };
 
 class FakeNode {

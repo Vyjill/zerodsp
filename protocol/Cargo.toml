@@ -1,7 +1,7 @@
 [package]
 name = "admark-protocol"
 description = "Builds and reads ADMARK AD42/AD442 control frames. No I/O. Rust API and C ABI."
-version = "0.1.0"
+version = "0.1.1"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true

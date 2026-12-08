@@ -1,6 +1,6 @@
 //! Fake meter readings. Inputs carry a wobbling programme signal; outputs mix them through
 //! their sends, gain and dynamics. Mute and standby give silence. Nothing here models the
-//! real DSP: it only makes the mock GUI react to its settings.
+//! real DSP: it only makes the GUI's mock units react to their settings.
 
 use serde::Serialize;
 

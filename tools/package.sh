@@ -5,8 +5,8 @@
 #   PLATFORM  linux-amd64, win-amd64 or macos-arm64. It ends every file name.
 #   gui       Also builds the desktop GUI. On Linux it needs the WebKitGTK libraries: make -C gui deps.
 #
-# Writes, for the version X.Y.Z that protocol, cli and gui share:
-#   ZeroDSP-vX.Y.Z_PLATFORM[.exe]        the GUI, one executable
+# Writes, for the version X.Y.Z that every package shares:
+#   ZeroDSP-vX.Y.Z_PLATFORM[.exe]        the GUI, one executable; ZeroDSP-vX.Y.Z_macos-arm64.zip holds ZeroDSP.app
 #   ZeroDSP-cli-vX.Y.Z_PLATFORM[.exe]    the admark CLI, one executable
 #   ZeroDSP-lib-vX.Y.Z_PLATFORM.tar.gz   libadmark, admark.h and, on Linux, admark.pc; .zip on Windows
 set -euo pipefail
@@ -17,7 +17,7 @@ gui=${2:-}
 
 crate_version() { sed -n 's/^version *= *"\(.*\)"/\1/p' "$1"; }
 version=$(crate_version protocol/Cargo.toml)
-for manifest in cli/Cargo.toml gui/Cargo.toml protocol/python/pyproject.toml; do
+for manifest in link/Cargo.toml cli/Cargo.toml gui/Cargo.toml protocol/python/pyproject.toml simulator/pyproject.toml; do
   [[ $(crate_version "$manifest") == "$version" ]] || { echo "$manifest is not at version $version" >&2; exit 1; }
 done
 tag=v$version
@@ -49,10 +49,52 @@ else
   tar czf "dist/$lib.tar.gz" -C "$stage" "$lib"
 fi
 
+# Zips ZeroDSP.app into $1: the GUI binary, its icon and an Info.plist.
+# Signed ad hoc, not notarized: unsigned, macOS on Apple silicon reports a downloaded app as damaged.
+macos_app() {
+  local app=$stage/ZeroDSP.app icons=$stage/ZeroDSP.iconset src=gui/src-tauri/icons/icon.png id
+  id=$(sed -n 's/.*"identifier": *"\([^"]*\)".*/\1/p' gui/src-tauri/tauri.conf.json)
+  mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" "$icons"
+  cp gui/target/release/admark-gui "$app/Contents/MacOS/ZeroDSP"
+  # icon.png is 128 px: no larger size, so nothing is upscaled.
+  for size in 16 32 128; do
+    sips -z $size $size "$src" --out "$icons/icon_${size}x${size}.png" > /dev/null
+  done
+  for size in 16 32; do
+    sips -z $((size * 2)) $((size * 2)) "$src" --out "$icons/icon_${size}x${size}@2x.png" > /dev/null
+  done
+  iconutil -c icns "$icons" -o "$app/Contents/Resources/ZeroDSP.icns" || echo "::warning::ZeroDSP.app has no icon: iconutil refused the iconset"
+  cat > "$app/Contents/Info.plist" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key><string>ZeroDSP</string>
+  <key>CFBundleDisplayName</key><string>ZeroDSP</string>
+  <key>CFBundleExecutable</key><string>ZeroDSP</string>
+  <key>CFBundleIconFile</key><string>ZeroDSP</string>
+  <key>CFBundleIdentifier</key><string>$id</string>
+  <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>$version</string>
+  <key>CFBundleVersion</key><string>$version</string>
+  <key>LSMinimumSystemVersion</key><string>11.0</string>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSLocalNetworkUsageDescription</key><string>ZeroDSP sends your changes to AD42 and AD442 units on the local network.</string>
+</dict>
+</plist>
+PLIST
+  codesign --force --sign - "$app"
+  ditto -c -k --keepParent "$app" "$1"
+}
+
 if [[ $gui == gui ]]; then
   # Without custom-protocol, Tauri stays in dev mode even in a release build.
   (cd gui && cargo build --release --locked -p admark-gui --features tauri/custom-protocol)
-  cp "gui/target/release/admark-gui$exe" "dist/ZeroDSP-${tag}_$platform$exe"
+  case $platform in
+    macos-*) macos_app "dist/ZeroDSP-${tag}_$platform.zip" ;;
+    *)       cp "gui/target/release/admark-gui$exe" "dist/ZeroDSP-${tag}_$platform$exe" ;;
+  esac
 fi
 
 ls -l dist

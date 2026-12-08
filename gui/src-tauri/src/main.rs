@@ -129,5 +129,5 @@ fn main() {
             read_text_file
         ])
         .run(tauri::generate_context!())
-        .expect("failed to start the ADMARK GUI");
+        .expect("failed to start ZeroDSP");
 }

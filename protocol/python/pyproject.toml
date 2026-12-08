@@ -2,7 +2,7 @@
 
 [project]
 name = "admark"
-version = "0.1.0"
+version = "0.1.1"
 description = "Builds and reads ADMARK AD42/AD442 control frames, through libadmark"
 readme = "README.md"
 requires-python = ">=3.10"

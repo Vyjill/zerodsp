@@ -39,7 +39,7 @@ class Kind(Enum):
 
 
 def defaults() -> dict[Key, float]:
-    """Returns every control at its starting value, the mock GUI's: 0 dB, unmuted, flat bells, links off."""
+    """Returns every control at its starting value, the GUI's: 0 dB, unmuted, flat bells, links off."""
     values: dict[Key, float] = {}
     for ch in Channel:
         for param in (Param.GAIN, Param.DELAY, Param.MUTE):

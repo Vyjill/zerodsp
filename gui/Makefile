@@ -1,4 +1,4 @@
-# Tasks for the ADMARK mock GUI. `make` alone lists them.
+# Tasks for ZeroDSP, the desktop GUI. `make` alone lists them.
 
 PORT ?= 8000
 MOCK := ui/mock/session.json
@@ -9,6 +9,11 @@ RUN_COMMAND := cargo run -p admark-gui
 GUI_BINARY := target/release/admark-gui.exe
 deps: ## Check that the system libraries Tauri needs are installed
 	@echo Skipping the WebKitGTK check on Windows; Tauri uses WebView2.
+else ifeq ($(shell uname -s),Darwin)
+RUN_COMMAND := RUST_BACKTRACE=1 cargo run -p admark-gui
+GUI_BINARY := target/release/admark-gui
+deps: ## Check that the system libraries Tauri needs are installed
+	@echo Skipping the WebKitGTK check on macOS: Tauri uses the system WKWebView.
 else
 RUN_COMMAND := RUST_BACKTRACE=1 cargo run -p admark-gui
 GUI_BINARY := target/release/admark-gui

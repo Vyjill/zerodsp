@@ -316,7 +316,7 @@ function topBar(ctx) {
     standby.title = settings.standby ? 'Wake the unit' : 'Put the unit in standby';
   });
   return [
-    h('div', { class: 'brand' }, 'ADMARK'),
+    h('div', { class: 'brand' }, 'ZeroDSP'),
     h('div', { class: 'unit' }, name, model, ip),
     link,
     h('div', { class: 'spacer' }),
