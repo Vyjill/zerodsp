@@ -2,7 +2,12 @@
 
 PYTHON ?= python3
 ARGS ?=
-export PYTHONPATH := $(abspath ../protocol/python):$(abspath .)
+ifeq ($(OS),Windows_NT)
+PYTHONPATH_SEP := ;
+else
+PYTHONPATH_SEP := :
+endif
+export PYTHONPATH := $(abspath ../protocol/python)$(PYTHONPATH_SEP)$(abspath .)
 
 .DEFAULT_GOAL := help
 .PHONY: help lib run headless test
