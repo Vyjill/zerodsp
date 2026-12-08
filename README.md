@@ -13,6 +13,10 @@ For anyone opening this folder for the first time. It says what the project is, 
 
 The project decodes how the OEM GUI (ALLControl) talks to ADMARK AD42 and AD442 DSP amplifiers over TCP port 50675. It then builds open tools on top: a frame library, a command-line tool and a desktop GUI.
 
+![The desktop GUI's Channel page: 10-band PEQ on a graph and a table](docs/figures/gui_channel_eq.png)
+
+*The desktop GUI, Channel page. Units are simulated. See [gui/README.md](gui/README.md).*
+
 ## Where things are
 
 | Folder | Holds | Status |
