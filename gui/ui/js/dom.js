@@ -43,6 +43,7 @@ const ICONS = {
   crossover: 'M3 6c7 0 8 12 18 12M3 18c10 0 11-12 18-12',
   presets: 'M6 3h12v18l-6-4-6 4z',
   device: 'M3 6h18v12H3zM7 10v4M11 10v4M15 12h3',
+  plus: 'M12 5v14M5 12h14',
   search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M21 21l-5-5',
   save: 'M12 3v12M7 10l5 5 5-5M4 21h16',
   open: 'M12 21V9M7 14l5-5 5 5M4 3h16',

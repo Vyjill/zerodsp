@@ -1,16 +1,20 @@
-//! Mock session: the units the GUI talks to, with undo, preset memories and a channel clipboard.
+//! The session: the units the GUI talks to, with undo, preset memories and a channel clipboard.
 //!
-//! Every GUI action is one [`Op`]. A future protocol layer implements the same operations
-//! against real units, so the GUI does not change.
+//! Every GUI action is one [`Op`]. A unit is either a mock, which exists only here, or a live unit
+//! reached through a [`Link`]. On a live unit, each op ends by sending the controls it changed,
+//! as [`wire::changes`] lists them. Unit state cannot be read back: replies are not decoded.
 
 use std::time::{Duration, Instant};
 
+use admark::Command;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::catalog;
+use crate::link::{Link, Status};
 use crate::model::{clean_name, Bus, Channel, ChannelRef, Device, FilterType, Info, MixSend, Model, PassFilter, Program, Section};
 use crate::sim::{self, Meters};
+use crate::wire;
 
 const UNDO_DEPTH: usize = 200;
 /// Edits of the same fields closer together than this merge into one undo step, so a drag is one step.
@@ -20,6 +24,8 @@ const WRITABLE: [&str; 2] = ["/program/", "/settings/"];
 /// Channel fields a linked partner keeps as its own. See [`Channel::adopt`].
 const OWN_FIELDS: [&str; 4] = ["name", "mute", "source", "sends"];
 const FILE_FORMAT: &str = "admark-mock-program";
+/// Labels a status message lists before it says "and N more".
+const LIST_MAX: usize = 3;
 
 /// One write: `value` goes to the JSON pointer `pointer` inside [`Device`].
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -64,6 +70,22 @@ pub struct View {
     pub clipboard: Option<String>,
     /// Outcome of the operation, for the status bar. Empty for plain edits.
     pub message: String,
+    /// The connection, for a live unit. `None` for a mock.
+    pub link: Option<LinkView>,
+}
+
+/// The connection to a live unit, as the GUI shows it.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct LinkView {
+    pub address: String,
+    #[serde(flatten)]
+    pub status: Status,
+    /// True if frames never seen in a capture are sent. See [`admark::Command::verified`].
+    pub unverified: bool,
+    /// Commands not sent because they are unverified and `unverified` is off.
+    pub held: u64,
+    /// PEQ bands whose frames are held back, as JSON pointers: see [`wire::unverified_bands`]. Empty if `unverified`.
+    pub held_bands: Vec<String>,
 }
 
 /// One line of the device list.
@@ -76,6 +98,7 @@ pub struct Summary {
     pub online: bool,
     pub synced: bool,
     pub standby: bool,
+    pub link: Option<LinkView>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -99,12 +122,23 @@ struct Preset {
 }
 
 struct Unit {
+    /// The mock's MAC address, or the live unit's address as typed.
+    id: String,
     device: Device,
+    remote: Option<Remote>,
     presets: Vec<Option<Preset>>,
     active_preset: Option<usize>,
     undo: Vec<Device>,
     redo: Vec<Device>,
     last_edit: Option<(String, Instant)>,
+}
+
+/// What a live unit adds to a [`Unit`]: its link, and which commands it may send.
+struct Remote {
+    address: String,
+    link: Link,
+    unverified: bool,
+    held: u64,
 }
 
 pub struct Session {
@@ -127,22 +161,86 @@ impl Session {
         ad42.program.output_links = [true, false];
         let mut ad442 = Device::new(info(Model::AD442, "b8:96:74:02:a1:58", "169.254.247.227"));
         seed_ad442_output3(&mut ad442.program);
-        Session { units: vec![Unit::new(ad42), Unit::new(ad442)], clipboard: None }
+        Session { units: vec![Unit::new(ad42, None), Unit::new(ad442, None)], clipboard: None }
+    }
+
+    /// Adds the live `model` unit at `address`: an IP address, a name, or `host:port`. Returns its id.
+    ///
+    /// The unit's settings cannot be read: the GUI starts from the defaults and sends only what changes.
+    /// If `unverified`, frames never seen in a capture are sent too. If `address` is already connected,
+    /// returns its id and changes nothing. Returns an error if `address` does not resolve.
+    pub fn connect(&mut self, address: &str, model: Model, unverified: bool) -> Result<String, String> {
+        let address = address.trim();
+        if address.is_empty() {
+            return Err("type the unit's address".to_owned());
+        }
+        if self.units.iter().any(|u| u.id == address) {
+            return Ok(address.to_owned());
+        }
+        let link = Link::open(address)?;
+        let info = Info {
+            model,
+            mac: "unknown".to_owned(),
+            ip: address.to_owned(),
+            firmware: "unknown".to_owned(),
+            online: false,
+            synced: false,
+        };
+        let remote = Remote { address: address.to_owned(), link, unverified, held: 0 };
+        self.units.push(Unit::new(Device::new(info), Some(remote)));
+        Ok(address.to_owned())
+    }
+
+    /// Closes the connection to live unit `id` and removes it from the session. Mocks cannot be removed.
+    pub fn disconnect(&mut self, id: &str) -> Result<(), String> {
+        let at = self.units.iter().position(|u| u.id == id).ok_or_else(|| format!("unknown unit {id}"))?;
+        if self.units[at].remote.is_none() {
+            return Err("a mock unit has no connection to close".to_owned());
+        }
+        self.units.remove(at);
+        Ok(())
+    }
+
+    /// Sends every control of live unit `id` that a frame can set, so that the unit matches the GUI.
+    pub fn send_all(&mut self, id: &str) -> Result<View, String> {
+        let clip = self.clipboard.clone();
+        let unit = self.unit_mut(id)?;
+        let all = wire::controls(&unit.device.program);
+        let count = all.len();
+        let remote = unit.remote.as_mut().ok_or("a mock unit has nothing to send to")?;
+        let held = remote.send(all);
+        let message = join([format!("Sending {} controls to the unit.", count - held.len()), held_note(&held)]);
+        Ok(unit.view(message, clip.as_ref()))
+    }
+
+    /// Sets whether live unit `id` sends frames never seen in a capture. Only later changes are affected.
+    pub fn set_unverified(&mut self, id: &str, on: bool) -> Result<View, String> {
+        let clip = self.clipboard.clone();
+        let unit = self.unit_mut(id)?;
+        unit.remote.as_mut().ok_or("a mock unit sends no frames")?.unverified = on;
+        let message = if on {
+            "Unverified frames are sent from now on. Send all to send the ones held back."
+        } else {
+            "Unverified frames are held back from now on."
+        };
+        Ok(unit.view(message.to_owned(), clip.as_ref()))
     }
 
     pub fn summaries(&self) -> Vec<Summary> {
         self.units
             .iter()
             .map(|u| {
-                let d = &u.device;
+                let info = u.info();
+                let settings = &u.device.settings;
                 Summary {
-                    id: d.info.mac.clone(),
-                    model: d.info.model,
-                    unit_name: d.settings.unit_name.clone(),
-                    ip: d.info.ip.clone(),
-                    online: d.info.online,
-                    synced: d.info.synced,
-                    standby: d.settings.standby,
+                    id: u.id.clone(),
+                    model: info.model,
+                    unit_name: settings.unit_name.clone(),
+                    ip: info.ip,
+                    online: info.online,
+                    synced: info.synced,
+                    standby: settings.standby,
+                    link: u.remote.as_ref().map(|r| r.view(&u.device.program)),
                 }
             })
             .collect()
@@ -153,18 +251,30 @@ impl Session {
     }
 
     /// Applies `op` to unit `id` and returns the new view. On error the unit is unchanged.
+    /// On a live unit, then sends the controls that `op` changed.
     pub fn apply(&mut self, id: &str, op: Op) -> Result<View, String> {
         let clip = self.clipboard.clone();
-        let (message, copied) = self.unit_mut(id)?.apply(op, clip.as_ref())?;
+        let unit = self.unit_mut(id)?;
+        if unit.remote.is_some() && matches!(op, Op::Identify) {
+            return Ok(unit.view("No command is known for Identify yet: nothing was sent.".to_owned(), clip.as_ref()));
+        }
+        let before = unit.device.clone();
+        let (message, copied) = unit.apply(op, clip.as_ref())?;
+        let message = unit.push(&before, message);
         if copied.is_some() {
             self.clipboard = copied;
         }
         Ok(self.unit(id)?.view(message, self.clipboard.as_ref()))
     }
 
-    /// Returns simulated meters of unit `id` at time `t` seconds.
+    /// Returns simulated meters of mock unit `id` at time `t` seconds. Returns an error for a live unit:
+    /// its meter format is not decoded.
     pub fn meters(&self, id: &str, t: f64) -> Result<Meters, String> {
-        Ok(sim::meters(&self.unit(id)?.device, t))
+        let unit = self.unit(id)?;
+        if unit.remote.is_some() {
+            return Err("the unit's meters are not decoded yet".to_owned());
+        }
+        Ok(sim::meters(&unit.device, t))
     }
 
     /// Returns the program of unit `id` as a JSON file that [`Op::Import`] reads back.
@@ -180,18 +290,40 @@ impl Session {
     }
 
     fn unit(&self, id: &str) -> Result<&Unit, String> {
-        self.units.iter().find(|u| u.device.info.mac == id).ok_or_else(|| format!("unknown unit {id}"))
+        self.units.iter().find(|u| u.id == id).ok_or_else(|| format!("unknown unit {id}"))
     }
 
     fn unit_mut(&mut self, id: &str) -> Result<&mut Unit, String> {
-        self.units.iter_mut().find(|u| u.device.info.mac == id).ok_or_else(|| format!("unknown unit {id}"))
+        self.units.iter_mut().find(|u| u.id == id).ok_or_else(|| format!("unknown unit {id}"))
+    }
+}
+
+impl Remote {
+    /// Sends `commands`, except the unverified ones if `self.unverified` is off. Returns the labels of those held back.
+    fn send(&mut self, commands: Vec<Command>) -> Vec<String> {
+        let (sent, held): (Vec<Command>, Vec<Command>) = commands.into_iter().partition(|c| self.unverified || c.verified());
+        self.link.send(sent);
+        self.held += held.len() as u64;
+        held.iter().map(wire::label).collect()
+    }
+
+    fn view(&self, program: &Program) -> LinkView {
+        LinkView {
+            address: self.address.clone(),
+            status: self.link.status(),
+            unverified: self.unverified,
+            held: self.held,
+            held_bands: if self.unverified { Vec::new() } else { wire::unverified_bands(program) },
+        }
     }
 }
 
 impl Unit {
-    fn new(device: Device) -> Self {
+    fn new(device: Device, remote: Option<Remote>) -> Self {
         Unit {
+            id: remote.as_ref().map_or_else(|| device.info.mac.clone(), |r| r.address.clone()),
             device,
+            remote,
             presets: vec![None; catalog::PRESET_SLOTS],
             active_preset: None,
             undo: Vec::new(),
@@ -200,9 +332,32 @@ impl Unit {
         }
     }
 
+    /// Returns the identity of this unit, with a live unit's connection state.
+    fn info(&self) -> Info {
+        let mut info = self.device.info.clone();
+        if let Some(remote) = &self.remote {
+            let status = remote.link.status();
+            info.online = status.online;
+            info.synced = status.online && status.pending == 0;
+        }
+        info
+    }
+
+    /// Sends what changed since `before` to a live unit. Returns `message`, followed by what was not sent.
+    fn push(&mut self, before: &Device, message: String) -> String {
+        let Some(remote) = &mut self.remote else { return message };
+        let (old, new) = (&before.program, &self.device.program);
+        let held = remote.send(wire::changes(old, new));
+        let local = wire::local_changes(old, new) || before.settings != self.device.settings;
+        let local = if local { "Kept in the GUI: no command is known for this setting yet." } else { "" };
+        join([message, held_note(&held), local.to_owned()])
+    }
+
     fn view(&self, message: String, clipboard: Option<&Clip>) -> View {
+        let mut device = self.device.clone();
+        device.info = self.info();
         View {
-            device: self.device.clone(),
+            device,
             presets: self.presets.iter().map(|p| p.as_ref().map(|p| p.name.clone())).collect(),
             active_preset: self.active_preset,
             modified: self
@@ -213,6 +368,7 @@ impl Unit {
             can_redo: !self.redo.is_empty(),
             clipboard: clipboard.map(|c| c.label.clone()),
             message,
+            link: self.remote.as_ref().map(|r| r.view(&self.device.program)),
         }
     }
 
@@ -343,6 +499,24 @@ impl Unit {
     fn slot_mut(&mut self, slot: usize) -> Result<&mut Option<Preset>, String> {
         self.presets.get_mut(slot).ok_or_else(|| format!("no preset slot {}", slot + 1))
     }
+}
+
+/// Returns the status note for commands held back as unverified, listed by `labels`. Empty if there are none.
+fn held_note(labels: &[String]) -> String {
+    if labels.is_empty() {
+        return String::new();
+    }
+    let more = labels.len().saturating_sub(LIST_MAX);
+    let tail = if more > 0 { format!(" and {more} more") } else { String::new() };
+    format!(
+        "Not sent, never seen in a capture: {}{tail}. Allow unverified frames on the Unit page to send them.",
+        labels[..labels.len().min(LIST_MAX)].join(", ")
+    )
+}
+
+/// Joins the non-empty `parts` with a space.
+fn join<const N: usize>(parts: [String; N]) -> String {
+    parts.into_iter().filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" ")
 }
 
 /// Mirrors a write at `pointer` to the link partner when the channel is linked,
@@ -561,6 +735,51 @@ mod tests {
             Change { pointer: "/settings/ip".into(), value: json!("300.1.1.1") },
         ];
         assert!(s.apply(AD42, Op::SetMany { changes }).is_err());
+    }
+
+    /// Returns an address where nothing listens: commands sent there stay queued.
+    fn nowhere() -> String {
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        listener.local_addr().unwrap().to_string()
+    }
+
+    #[test]
+    fn a_live_unit_queues_what_changed_and_holds_back_unverified_frames() {
+        let mut s = Session::mock();
+        let id = s.connect(&nowhere(), Model::AD42, false).unwrap();
+        let v = set(&mut s, &id, "/program/outputs/0/mute", json!(true)).unwrap();
+        let link = v.link.unwrap();
+        assert_eq!((link.status.pending, link.held, v.message.as_str()), (1, 0, ""));
+        assert!(link.held_bands.contains(&"/program/inputs/2/peq/3".to_owned()));
+        let v = set(&mut s, &id, "/program/inputs/2/peq/3/kind", json!("Low Shelf")).unwrap();
+        assert_eq!(
+            v.message,
+            "Not sent, never seen in a capture: In 3 EQ 4 type. Allow unverified frames on the Unit page to send them."
+        );
+        assert_eq!(v.link.unwrap().held, 1);
+        let v = set(&mut s, &id, "/program/outputs/0/hpf/enabled", json!(true)).unwrap();
+        assert_eq!(v.message, "Kept in the GUI: no command is known for this setting yet.");
+        assert!(!v.device.info.online && !v.device.info.synced);
+        let v = s.send_all(&id).unwrap();
+        assert!(v.message.starts_with("Sending 82 controls to the unit. Not sent, never seen in a capture: In 1 mute, "), "{}", v.message);
+        assert!(s.meters(&id, 0.0).is_err());
+        assert!(s.apply(&id, Op::Identify).unwrap().message.contains("nothing was sent"));
+        assert!(s.set_unverified(&id, true).unwrap().link.unwrap().held_bands.is_empty());
+    }
+
+    #[test]
+    fn connect_and_disconnect() {
+        let mut s = Session::mock();
+        let address = nowhere();
+        let id = s.connect(&format!(" {address} "), Model::AD442, true).unwrap();
+        assert_eq!(id, address);
+        assert_eq!(s.connect(&address, Model::AD42, false).unwrap(), id, "already connected");
+        assert_eq!(s.summaries().len(), 3);
+        assert!(s.disconnect(AD42).is_err(), "mocks stay");
+        s.disconnect(&id).unwrap();
+        assert_eq!(s.summaries().len(), 2);
+        assert!(s.connect("", Model::AD42, false).is_err());
+        assert!(s.send_all(AD42).is_err());
     }
 
     #[test]

@@ -6,8 +6,14 @@ import { installFakeDom } from './fakedom.js';
 
 const UI = new URL('../ui/', import.meta.url);
 const document = installFakeDom();
-const session = readFileSync(new URL('mock/session.json', UI), 'utf8');
-globalThis.fetch = async () => ({ ok: true, json: async () => JSON.parse(session) });
+const session = JSON.parse(readFileSync(new URL('mock/session.json', UI), 'utf8'));
+// A third unit, shaped as a live one: the preview cannot connect, but the pages must build for it.
+const LIVE = '127.0.0.1:50675';
+const link = { address: LIVE, online: true, pending: 0, answered: 3, unanswered: 0, error: null, unverified: false, held: 1, held_bands: ['/program/outputs/0/peq/3'] };
+const ad42 = session.devices[0];
+session.devices.push({ ...ad42, id: LIVE, ip: LIVE, link });
+session.views[LIVE] = { ...structuredClone(session.views[ad42.id]), link };
+globalThis.fetch = async () => ({ ok: true, json: async () => structuredClone(session) });
 const errors = [];
 console.error = (...args) => errors.push(args.map(a => a?.stack ?? String(a)).join(' '));
 
@@ -16,6 +22,8 @@ const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const text = el => el.textContent.trim();
 const tabs = () => $$('button.tab');
+const subtab = label => $$('button.subtab').find(b => text(b) === label);
+const units = () => $$('.unit-item');
 const status = () => text($('span.message'));
 const step = (name, fn) => fn().then(() => console.log(`ok   ${name}`), err => { console.log(`FAIL ${name}\n${err.stack}`); process.exitCode = 1; });
 
@@ -24,36 +32,100 @@ await tick(50);
 
 await step('starts on the overview with 8 strips', async () => {
   assert.equal($$('.strip').length, 8);
-  assert.equal($$('.unit-item').length, 2);
+  assert.equal(units().length, 3);
   assert.equal(tabs().length, 6);
 });
 
-await step('every page builds without error on both units', async () => {
-  for (const unit of [0, 1]) {
-    $$('.unit-item')[unit].click();
+const checkPage = label => assert.equal($$('.error-box').length, 0, `${label}: ${$('.error-box')?.textContent}`);
+
+await step('every page and channel tab builds without error on every unit', async () => {
+  for (const unit of [0, 1, 2]) {
+    units()[unit].click();
     await tick();
     for (const tab of tabs()) {
       tab.click();
       await tick(100);
-      assert.equal($$('.error-box').length, 0, `${text(tab)}: ${$('.error-box')?.textContent}`);
+      checkPage(text(tab));
       assert.ok($('#main').children.length > 0, text(tab));
     }
+    tabs()[1].click();
+    await tick();
+    subtab('Advanced').click();
+    await tick();
+    checkPage('Channel, Advanced');
+    subtab('General').click();
+    await tick();
   }
 });
 
-await step('AD442 outputs have a FIR card, AD42 outputs do not', async () => {
-  const firCards = () => $$('h3').filter(el => text(el) === 'FIR').length;
-  $$('.unit-item')[1].click();
+await step('General holds the strip and EQ; Advanced the limiter, compressor and AD442 FIR', async () => {
+  const cards = () => $$('h3').map(text);
+  units()[1].click();
   await tick();
   tabs()[1].click();
   await tick();
   $$('.chip')[6].click(); // Out 3
   await tick();
-  assert.equal(firCards(), 1);
-  assert.ok($$('.band-col').length === 13, 'label column + HPF + 10 bands + LPF');
-  $$('.unit-item')[0].click();
+  assert.ok(cards().includes('EQ') && cards().includes('Out 3'), cards().join());
+  assert.ok(!cards().includes('Limiter'));
+  assert.equal($$('.band-col').length, 13, 'label column + HPF + 10 bands + LPF');
+  subtab('Advanced').click();
   await tick();
-  assert.equal(firCards(), 0);
+  assert.ok(subtab('Advanced').classList.contains('current'));
+  for (const title of ['Limiter', 'Compressor', 'Mix into this output', 'FIR']) assert.ok(cards().includes(title), title);
+  assert.ok(!cards().includes('EQ'));
+  $$('.chip')[5].click(); // Out 2: the tab stays
+  await tick();
+  assert.ok(cards().includes('Limiter'));
+  units()[0].click();
+  await tick();
+  assert.ok(!cards().includes('FIR'), 'AD42 outputs have no FIR');
+  subtab('General').click();
+  await tick();
+});
+
+await step('a live unit shows its connection on the Unit page and a LIVE badge', async () => {
+  units()[2].click();
+  await tick();
+  tabs()[5].click();
+  await tick();
+  assert.equal(text($('.mock-badge')), 'LIVE');
+  assert.ok($$('h3').map(text).includes('Connection'));
+  assert.match(text($('.device-page')), /Held back1/);
+  $$('.btn').find(b => text(b) === 'Send all').click();
+  await tick();
+  assert.match(status(), /send_all is not available in the browser preview/);
+  units()[0].click();
+  await tick();
+  assert.equal(text($('.mock-badge')), 'MOCK · browser preview');
+  assert.ok(!$$('h3').map(text).includes('Connection'));
+});
+
+await step('the EQ of a live unit marks the bands it holds back', async () => {
+  units()[2].click();
+  await tick();
+  tabs()[1].click();
+  await tick();
+  $$('.chip')[4].click(); // Out 1
+  await tick();
+  assert.deepEqual($$('.band-head.held').map(text), ['4']);
+  assert.equal($('.held-note').hidden, false);
+  $$('.chip')[0].click(); // In 1: none held in this fixture
+  await tick();
+  assert.equal($$('.band-head.held').length, 0);
+  assert.equal($('.held-note').hidden, true);
+  units()[0].click();
+  await tick();
+});
+
+await step('connecting needs the Tauri app', async () => {
+  $$('.icon-btn').find(b => b.attributes.title?.startsWith('Connect')).click();
+  await tick();
+  const dialog = $('dialog');
+  dialog.querySelector('input').value = '10.0.0.9';
+  dialog.close('ok');
+  await tick();
+  assert.match(status(), /connect is not available in the browser preview/);
 });
 
 await step('mute toggles, then undo and redo restore it', async () => {

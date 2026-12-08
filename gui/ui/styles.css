@@ -87,9 +87,12 @@ h2, h3 { margin: 0; font-weight: 600; }
 .dot.warn { background: var(--warn); }
 .dot.bad { background: var(--mute); }
 .side-note { margin: 16px 4px 0; color: var(--faint); font-size: 12px; }
+dialog.ask .connect-form { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-bottom: 10px; }
+dialog.ask .connect-form .check { grid-column: 1 / -1; }
 
 /* Status bar */
 .mock-badge { padding: 0 6px; border-radius: 3px; background: var(--warn-bg); color: var(--warn); font-weight: 700; letter-spacing: 0.06em; font-size: 11px; }
+.mock-badge.live { background: var(--accent-bg); color: var(--accent); }
 .message { transition: opacity 0.6s; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .message.error { color: var(--mute); }
 .message.fade { opacity: 0; }
@@ -202,7 +205,11 @@ select {
 .chip-label { font-size: 11px; color: var(--dim); }
 .chip-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
 select.menu { height: 30px; }
-.channel-page > .card:first-of-type { margin-top: 14px; }
+.subtabs { display: flex; gap: 2px; margin-top: 12px; border-bottom: 1px solid var(--line); }
+.subtab { padding: 6px 14px; border: none; border-bottom: 2px solid transparent; background: none; color: var(--dim); }
+.subtab:hover { color: var(--text); }
+.subtab.current { color: var(--text); border-bottom-color: var(--accent); }
+.subtabs + .card { margin-top: 14px; }
 
 .graph { position: relative; width: 100%; border-radius: var(--radius); overflow: hidden; background: #14171b; touch-action: none; }
 .graph canvas { display: block; }
@@ -220,6 +227,9 @@ select.menu { height: 30px; }
 .band-col.labels { padding-left: 0; }
 .cell { display: flex; align-items: center; font-size: 11px; color: var(--dim); }
 .band-head { display: grid; place-items: center; height: 22px !important; font-weight: 700; color: var(--c); border-bottom: 2px solid var(--c); font-size: 12px; }
+.band-head.held { position: relative; border-bottom-style: dashed; }
+.band-head.held::after { content: ''; position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--warn); }
+.eq-card .held-note { margin: 10px 0 0; color: var(--warn); }
 
 .gr { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
 .gr-bar { flex: 1; height: 8px; border-radius: 2px; background: #0b0d10; overflow: hidden; }

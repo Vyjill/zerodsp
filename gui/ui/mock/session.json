@@ -291,6 +291,7 @@
     {
       "id": "b8:96:74:02:d0:7d",
       "ip": "169.254.107.75",
+      "link": null,
       "model": "AD42",
       "online": true,
       "standby": false,
@@ -300,6 +301,7 @@
     {
       "id": "b8:96:74:02:a1:58",
       "ip": "169.254.247.227",
+      "link": null,
       "model": "AD442",
       "online": true,
       "standby": false,
@@ -1571,6 +1573,7 @@
           "unit_name": "AD442"
         }
       },
+      "link": null,
       "message": "",
       "modified": false,
       "presets": [
@@ -2843,6 +2846,7 @@
           "unit_name": "AD42"
         }
       },
+      "link": null,
       "message": "",
       "modified": false,
       "presets": [

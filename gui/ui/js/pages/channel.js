@@ -1,4 +1,7 @@
-/** Channel page: every setting of one input or output, with an EQ you can drag. */
+/**
+ * Channel page: every setting of one input or output, on two tabs.
+ * General: name, gain, delay, mute, polarity and the EQ you can drag. Advanced: limiter, compressor, mix and FIR.
+ */
 import { pickFile, saveTextFile } from '../backend.js';
 import { h, icon } from '../dom.js';
 import { bandDb, hasGain, logFreqs, passDb, responseDb } from '../eq.js';
@@ -21,19 +24,41 @@ export const bandColor = (i, alpha = 1) => `hsla(${(200 + i * 36) % 360}, 75%, 6
 const shortPass = kind => kind.replace('Linkwitz-Riley', 'LR').replace('Butterworth', 'BW').replace(' dB', '');
 const signed = v => `${v > 0 ? '+' : ''}${v.toFixed(1)}`.replace('-', '−');
 
+export const CHANNEL_TABS = [['general', 'General'], ['advanced', 'Advanced']];
+const HELD = 'Not sent to the unit: this band’s address was never seen in a capture. Allow unverified frames on the Unit page to send it.';
+/** True if the live unit of `view` holds back the frames of the PEQ band at `pointer`. */
+const isHeld = (view, pointer) => Boolean(view.link?.held_bands.includes(pointer));
+
+/** Builds the page for the channel and the tab (`ctx.ui.channelTab`) last shown. */
 export default function channelPage(ctx) {
   const at = { ...ctx.ui.channel };
   const base = `/program/${at.bus}/${at.index}`;
   const ch = ctx.value(base);
-  return h('div', { class: 'channel-page' },
-    header(ctx, at, ch),
-    stripCard(ctx, at, base),
-    eqCard(ctx, at, base),
-    h('div', { class: 'card-row' },
+  const body = ctx.ui.channelTab === 'advanced'
+    ? h('div', { class: 'card-row' },
       limiterCard(ctx, at, base),
       compressorCard(ctx, at, base),
       ch.sends && mixCard(ctx, base),
-      ch.fir && firCard(ctx, base)));
+      ch.fir && firCard(ctx, base))
+    : [stripCard(ctx, at, base), eqCard(ctx, at, base)];
+  return h('div', { class: 'channel-page' }, header(ctx, at, ch), tabStrip(ctx), body);
+}
+
+/** Tabs that switch the page between its General and Advanced cards. The choice holds for every channel. */
+function tabStrip(ctx) {
+  return h('div', { class: 'subtabs', role: 'tablist' }, CHANNEL_TABS.map(([id, label]) => {
+    const current = ctx.ui.channelTab === id;
+    return h('button', {
+      class: `subtab${current ? ' current' : ''}`,
+      type: 'button',
+      role: 'tab',
+      'aria-selected': String(current),
+      onclick: () => {
+        ctx.ui.channelTab = id;
+        ctx.go('channel');
+      },
+    }, label);
+  }));
 }
 
 function header(ctx, at, ch) {
@@ -103,7 +128,11 @@ function eqCard(ctx, at, base) {
   ctx.on(graph.redraw);
   const help = h('span', { class: 'hint' }, 'Drag a point: frequency and gain · Wheel: Q · Double-click: 0 dB · Shift: fine');
   const qMode = preference(ctx, 'qMode', ['Q', 'BW'], { title: 'Show the width of PEQ bands as Q or as bandwidth in octaves' });
-  return card('EQ', { actions: [help, rewMenu(ctx, at, base), qMode], cls: 'eq-card' }, graph.el, bandTable(ctx, base));
+  const held = h('p', { class: 'hint held-note' }, 'Bands with a yellow dot are not sent to the unit: their address was never seen in a capture. Allow unverified frames on the Unit page to send them.');
+  ctx.on(v => {
+    held.hidden = !v.link?.held_bands.some(b => b.startsWith(`${base}/peq/`));
+  });
+  return card('EQ', { actions: [help, rewMenu(ctx, at, base), qMode], cls: 'eq-card' }, graph.el, bandTable(ctx, base), held);
 }
 
 /** Menu that exchanges the PEQ at `base` with REW (Room EQ Wizard), as its filter table. */
@@ -166,7 +195,7 @@ function eqHandles(ctx, base) {
       label: String(i + 1),
       hollow: !band.enabled,
       selected: selected === i,
-      info: `${i + 1} · ${band.kind} · ${fmtHz(band.freq_hz)}${gain ? ` · ${signed(band.gain_db)} dB` : ''} · Q ${band.q.toFixed(1)}`,
+      info: `${i + 1} · ${band.kind} · ${fmtHz(band.freq_hz)}${gain ? ` · ${signed(band.gain_db)} dB` : ''} · Q ${band.q.toFixed(1)}${isHeld(ctx.view, p) ? ' · not sent' : ''}`,
       select: () => selectBand(ctx, i),
       drag: (f, db) => ctx.setMany([
         { pointer: `${p}/freq_hz`, value: quantize(f, ctx.range('peq.freq_hz')) },
@@ -226,6 +255,11 @@ function column(ctx, key, head, cells, enabledPointer) {
 function bandColumn(ctx, base, i) {
   const p = `${base}/peq/${i}`;
   const head = h('div', { class: 'band-head', style: { '--c': bandColor(i) } }, String(i + 1));
+  ctx.on(v => {
+    const held = isHeld(v, p);
+    head.classList.toggle('held', held);
+    head.title = held ? HELD : '';
+  });
   return column(ctx, i, head, [
     toggle(ctx, `${p}/enabled`, 'On', { title: `Band ${i + 1} on or off` }),
     select(ctx, `${p}/kind`, ctx.catalog.peq_types, { format: t => SHORT_TYPES[t] ?? t }),

@@ -1,13 +1,45 @@
-/** Unit page: identity, power, network and access settings. Presets do not store these. */
+/** Unit page: the connection of a live unit, then identity, power, network and access settings. Presets do not store these. */
 import { h, icon } from '../dom.js';
 import { button, card, field, num, text, toggle } from '../widgets.js';
 
 export default function device(ctx) {
   return h('div', { class: 'device-page' },
+    ctx.view.link && connectionCard(ctx),
     identityCard(ctx),
     powerCard(ctx),
     networkCard(ctx),
     securityCard(ctx));
+}
+
+/** Card of a live unit's link: its state, frame counts, the unverified switch, Send all and Disconnect. */
+function connectionCard(ctx) {
+  const info = (label, read) => {
+    const value = h('span', { class: 'info-value' });
+    ctx.on(v => {
+      value.textContent = read(v.link);
+    });
+    return field(label, value);
+  };
+  const unverified = h('input', { type: 'checkbox' });
+  unverified.addEventListener('change', () => ctx.command('set_unverified', { on: unverified.checked }));
+  ctx.on(v => {
+    unverified.checked = v.link.unverified;
+  });
+  const sendAll = button('Send all', () => ctx.command('send_all'), { title: 'Send every control a known command can set, so that the unit matches the GUI' });
+  const close = button('Disconnect', () => ctx.disconnect(), { cls: 'danger' });
+  return card('Connection', { actions: [sendAll, close] },
+    h('div', { class: 'row' },
+      info('Address', l => l.address),
+      info('State', l => (l.online ? 'Online' : l.error ? `Offline: ${l.error}` : 'Offline')),
+      info('Waiting', l => String(l.pending)),
+      info('Answered', l => String(l.answered)),
+      info('No reply', l => String(l.unanswered)),
+      info('Held back', l => String(l.held)),
+      h('label', { class: 'check', title: 'Frames built from the protocol notes but never seen in a capture of ALLControl' },
+        unverified, 'Send frames never seen in a capture')),
+    h('p', { class: 'hint' },
+      'Sent: gain, delay, mute, polarity, links and the PEQ. Everything else stays in the GUI: no command is known for it. ',
+      'The unit’s settings cannot be read back, and its meters are not decoded.'));
 }
 
 function identityCard(ctx) {
@@ -80,7 +112,7 @@ function formCard(ctx, title, fields, { note, refresh = () => {} }) {
     const changes = fields.map(([key, , el]) => ({ pointer: `/settings/${key}`, value: read(el) }));
     if (await ctx.setMany(changes)) {
       setDirty(false);
-      ctx.notify(`${title}: applied. (Mock: nothing was sent.)`);
+      ctx.notify(`${title}: applied in the GUI only. No command is known for these settings yet.`);
     }
   });
   revert.addEventListener('click', load);

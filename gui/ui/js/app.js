@@ -1,8 +1,8 @@
 /**
- * Mock GUI for ADMARK AD42/AD442 units.
+ * GUI for ADMARK AD42/AD442 units: two mock units, and live units connected by address.
  *
  * All unit state lives in Rust (admark-core). This file holds the window chrome, the edit queue,
- * keyboard shortcuts and meter polling. Pages are functions `build(ctx) → Node`; they bind their
+ * keyboard shortcuts, and the polling of meters and of live units' links. Pages are functions `build(ctx) → Node`; they bind their
  * controls through `ctx` (see `makeCtx`) and are rebuilt only when the page, channel or unit changes.
  */
 import { call, isTauri } from './backend.js';
@@ -40,6 +40,8 @@ const SHORTCUTS = [
 ];
 const STORE_KEY = 'admark-mock-ui';
 const METER_MS = 80;
+/** Refresh period of the link state of live units. */
+const LINK_MS = 500;
 const MESSAGE_MS = 8000;
 
 const state = {
@@ -54,8 +56,9 @@ const state = {
   /** Display preferences, kept between runs. */
   delayUnit: 'ms',
   qMode: 'Q',
+  channelTab: 'general',
 };
-const PREFERENCES = { delayUnit: ['ms', 'm', 'ft'], qMode: ['Q', 'BW'] };
+const PREFERENCES = { delayUnit: ['ms', 'm', 'ft'], qMode: ['Q', 'BW'], channelTab: ['general', 'advanced'] };
 const chrome = { updaters: [], meters: [] };
 let page = { updaters: [], meters: [] };
 let messageEl = null;
@@ -81,6 +84,8 @@ function makeCtx(hooks) {
     set: (pointer, value) => enqueue({ op: 'set', pointer, value }),
     setMany: changes => enqueue({ op: 'set_many', changes }),
     apply: op => enqueue(op),
+    command: (cmd, args = {}) => schedule(cmd, args),
+    disconnect,
     on: fn => hooks.updaters.push(fn),
     onMeters: fn => hooks.meters.push(fn),
     refresh: update,
@@ -107,15 +112,20 @@ function opKey(op) {
  * same fields, `op` replaces it: a fast drag sends only what the backend can take.
  * Resolves to the new view, or to null if the op failed (the error is shown in the status bar).
  */
-function enqueue(op) {
+const enqueue = op => schedule('apply', { op }, opKey(op));
+
+/**
+ * Calls Rust command `cmd` on the current unit with `args`, after the queued calls. `cmd` returns a view.
+ * If `key` is set and the last queued call has the same key, the new call replaces it.
+ */
+function schedule(cmd, args, key = null) {
   return new Promise(resolve => {
-    const key = opKey(op);
     const last = queue.at(-1);
     if (key && last && last.key === key && last.id === state.id) {
-      last.op = op;
+      last.args = args;
       last.done.push(resolve);
     } else {
-      queue.push({ id: state.id, op, key, done: [resolve] });
+      queue.push({ id: state.id, cmd, args, key, done: [resolve] });
     }
     if (!draining) drain();
   });
@@ -127,7 +137,7 @@ async function drain() {
     const job = queue.shift();
     let view = null;
     try {
-      view = await call('apply', { id: job.id, op: job.op });
+      view = await call(job.cmd, { id: job.id, ...job.args });
       if (job.id === state.id) receive(view);
     } catch (err) {
       notify(errorText(err), true);
@@ -138,7 +148,11 @@ async function drain() {
   draining = false;
 }
 
+/** Count of views received from edits, so that a slower link poll does not overwrite a newer view. */
+let received = 0;
+
 function receive(view) {
+  received += 1;
   state.view = view;
   if (view.message) notify(view.message);
   const summary = state.devices.find(d => d.id === state.id);
@@ -185,6 +199,56 @@ async function selectDevice(id) {
     state.view = await call('view', { id });
     state.id = id;
     mount();
+  } catch (err) {
+    notify(errorText(err), true);
+  }
+}
+
+/** Closes the connection to the current live unit, removes it, and shows the first unit. */
+async function disconnect() {
+  try {
+    const id = state.id;
+    await call('disconnect', { id });
+    state.devices = await call('devices');
+    state.id = null;
+    await selectDevice(state.devices[0].id);
+    notify(`Disconnected from ${id}.`);
+  } catch (err) {
+    notify(errorText(err), true);
+  }
+}
+
+/** Asks for the address and model of a unit, connects to it and shows it. */
+async function connect() {
+  const address = h('input', { class: 'text', placeholder: '192.168.1.50 or host:port', spellcheck: false, autocomplete: 'off', required: true });
+  const model = h('select', {}, ['AD42', 'AD442'].map(m => h('option', { value: m }, m)));
+  const unverified = h('input', { type: 'checkbox' });
+  const cancel = h('button', { class: 'btn', type: 'button' }, 'Cancel');
+  const dialog = h('dialog', { class: 'ask' },
+    h('form', { method: 'dialog' },
+      h('h3', {}, 'Connect to a unit'),
+      h('p', {}, 'The unit’s settings cannot be read back. The GUI starts from the defaults and sends what you change. Send all on the Unit page makes the unit match the GUI.'),
+      h('div', { class: 'connect-form' },
+        address,
+        model,
+        h('label', { class: 'check' }, unverified, 'Send frames never seen in a capture')),
+      h('div', { class: 'ask-buttons' }, cancel, h('button', { class: 'btn primary', value: 'ok' }, 'Connect'))));
+  const answer = new Promise(resolve => {
+    cancel.addEventListener('click', () => dialog.close(''));
+    dialog.addEventListener('close', () => {
+      resolve(dialog.returnValue === 'ok');
+      dialog.remove();
+    });
+  });
+  document.body.append(dialog);
+  dialog.showModal();
+  address.focus();
+  if (!(await answer)) return;
+  try {
+    const id = await call('connect', { address: address.value, model: model.value, unverified: unverified.checked });
+    state.devices = await call('devices');
+    await selectDevice(id);
+    notify(`Connecting to ${id}.`);
   } catch (err) {
     notify(errorText(err), true);
   }
@@ -287,9 +351,14 @@ function statusBar(ctx) {
   ctx.on(v => {
     clip.textContent = v.clipboard ? `Clipboard: ${v.clipboard}` : '';
   });
-  const badge = isTauri ? 'MOCK' : 'MOCK · browser preview';
+  const badge = h('span', { class: 'mock-badge' });
+  ctx.on(v => {
+    badge.textContent = v.link ? 'LIVE' : isTauri ? 'MOCK' : 'MOCK · browser preview';
+    badge.title = v.link ? `Changes are sent to ${v.link.address}.` : 'No unit is contacted. Every change stays in this app.';
+    badge.classList.toggle('live', Boolean(v.link));
+  });
   return [
-    h('span', { class: 'mock-badge', title: 'No unit is contacted. Every change stays in this app.' }, badge),
+    badge,
     messageEl,
     h('span', { class: 'spacer' }),
     clip,
@@ -305,11 +374,13 @@ function renderUnits() {
     onclick: () => selectDevice(d.id),
   },
   h('span', { class: `dot ${!d.online ? 'bad' : d.standby ? 'warn' : 'ok'}` }),
-  h('span', { class: 'unit-text' }, h('strong', {}, d.unit_name), h('small', {}, `${d.model} · ${d.ip}`))));
+  h('span', { class: 'unit-text' }, h('strong', {}, d.unit_name), h('small', {}, `${d.model} · ${d.ip} · ${d.link ? 'live' : 'mock'}`))));
   $('side').replaceChildren(
-    h('div', { class: 'side-head' }, h('span', {}, 'Units'), iconButton('search', 'Scan the network (mock)', scan)),
+    h('div', { class: 'side-head' },
+      h('span', {}, 'Units'),
+      h('div', { class: 'btn-group' }, iconButton('plus', 'Connect to a unit by address', connect), iconButton('search', 'Scan the network (mock)', scan))),
     ...units,
-    h('p', { class: 'side-note' }, 'Mock session: two units shaped like the captured AD42 and AD442. Nothing is sent on the network.'));
+    h('p', { class: 'side-note' }, 'Mock units are shaped like the captured AD42 and AD442: nothing is sent to them. + connects to a real unit or the simulator.'));
 }
 
 /** Shows `text` in the status bar, in red if `error`. It fades after a while. */
@@ -366,7 +437,7 @@ function onKey(e) {
 
 let metering = false;
 async function pollMeters() {
-  if (metering || !page.meters.length || document.hidden) return;
+  if (metering || !page.meters.length || document.hidden || state.view.link) return;
   metering = true;
   try {
     const levels = await call('meters', { id: state.id });
@@ -378,12 +449,36 @@ async function pollMeters() {
   }
 }
 
+// Links: while a live unit exists, its state is polled. The view is reloaded when the current unit's state changes.
+
+let linkSeen = '';
+async function pollLinks() {
+  if (!state.devices.some(d => d.link) || draining) return;
+  try {
+    const devices = await call('devices');
+    const seen = JSON.stringify(devices);
+    if (seen === linkSeen) return;
+    linkSeen = seen;
+    state.devices = devices;
+    if (devices.some(d => d.id === state.id && d.link)) {
+      const [id, before] = [state.id, received];
+      const view = await call('view', { id });
+      // An edit answered meanwhile carries a newer view.
+      if (received === before && id === state.id) state.view = view;
+    }
+    update();
+  } catch {
+    // The next poll retries.
+  }
+}
+
 // Start-up.
 
 function save() {
   try {
-    const { id, page: pageId, channel: ch, delayUnit, qMode } = state;
-    localStorage.setItem(STORE_KEY, JSON.stringify({ id, page: pageId, channel: ch, delayUnit, qMode }));
+    const { id, page: pageId, channel: ch } = state;
+    const preferences = Object.fromEntries(Object.keys(PREFERENCES).map(key => [key, state[key]]));
+    localStorage.setItem(STORE_KEY, JSON.stringify({ id, page: pageId, channel: ch, ...preferences }));
   } catch {
     // Storage may be disabled; the UI then simply starts on the overview.
   }
@@ -408,13 +503,14 @@ async function start() {
     for (const [key, options] of Object.entries(PREFERENCES)) if (options.includes(saved[key])) state[key] = saved[key];
     state.view = await call('view', { id: state.id });
   } catch (err) {
-    document.body.replaceChildren(h('div', { class: 'fatal' }, h('h1', {}, 'The mock GUI could not start'), h('pre', {}, errorText(err))));
+    document.body.replaceChildren(h('div', { class: 'fatal' }, h('h1', {}, 'The GUI could not start'), h('pre', {}, errorText(err))));
     return;
   }
   buildChrome();
   mount();
   document.addEventListener('keydown', onKey);
   setInterval(pollMeters, METER_MS);
+  setInterval(pollLinks, LINK_MS);
 }
 
 start();

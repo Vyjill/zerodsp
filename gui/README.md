@@ -1,9 +1,9 @@
-# ADMARK mock GUI
+# ADMARK GUI
 
 For a developer who wants to run, change or extend the new GUI for ADMARK AD42 and AD442 units.
-It answers how to run it, what it covers, and where the protocol will plug in.
+It answers how to run it, what it covers, and what it sends to a unit.
 
-The app is GUI only. No packet leaves the PC: units, presets and meters are simulated in Rust.
+The app holds two mock units, which exist only in the app. It also connects to live units by address: a real unit, or the [simulator](../simulator/README.md). A live unit gets each change that has a known command.
 
 ## Run the app
 
@@ -28,16 +28,56 @@ No Node, bundler or `tauri-cli` is needed: Tauri serves `ui/` as is. The web ins
 
 To work on the look without building Tauri, run `make preview` and open http://localhost:8000.
 
-The preview edits values and undoes them. Presets, paste, reset, links and clamping need the app.
+The preview edits values and undoes them. Presets, paste, reset, links, clamping and connecting need the app.
+
+## Connect to a unit
+
+These frames drive power amplifiers. On a real unit, run [the unit checks](../docs/architecture.md#what-to-check-on-a-unit-before-trusting-the-cli) first, with amplifiers safe.
+
+```sh
+make -C ../simulator headless             # a simulated AD42 on 127.0.0.1:50675
+ADMARK_HOST=127.0.0.1 ADMARK_UNVERIFIED=1 make run    # the GUI, connected to it
+```
+
+| Variable | Does |
+|:--|:--|
+| `ADMARK_HOST` | Connects to this unit at start-up |
+| `ADMARK_MODEL` | `AD442` makes it an AD442. AD42 otherwise. |
+| `ADMARK_UNVERIFIED` | `1` also sends frames never seen in a capture. Fine for the simulator; on a real unit, see below. |
+
+Or click **+** next to Units, then type the address: `192.168.1.50`, a name, or `host:port`.
+
+- The unit's settings cannot be read back. A live unit starts from the defaults, and the GUI sends only what changes.
+- **Send all**, on the Unit page, sends every control that has a command, so that the unit matches the GUI.
+- The Unit page's Connection card shows the link: online or not, frames waiting, answered, unanswered, held back.
+- The status bar badge reads LIVE while a live unit is shown.
+- A live unit's id is its address as typed: `127.0.0.1` and `localhost` make two units, and two connections.
+
+## What reaches the unit
+
+| Change | Sent |
+|:--|:--|
+| Gain, delay, mute, polarity, 1/2 links, PEQ bands | Yes, one frame per field that changed |
+| The same, on an address never seen in a capture: input EQ, output EQ bands 3 to 9, input mute, gain and delay of inputs 3 and 4 | Only if "Send frames never seen in a capture" is on. Otherwise held back and counted: Send all sends them once it is on. |
+| Names, source, HPF, LPF, limiter, compressor, routing, FIR, 3/4 links, unit settings, Identify | No: no command is known. Kept in the GUI, and the status bar says so. |
+| Store, rename or clear a preset | No: presets live in the GUI, not on the unit |
+
+- The EQ card marks each held-back band with a yellow dot, and says so under the band table.
+- Undo, redo, paste, reset, import and preset recall send what they changed, like any edit.
+- Switching on a 1/2 link sends the link, then each field the partner copied.
+- The meters of a live unit do not move: the meter format is not decoded.
+- No reply within `REPLY_TIMEOUT`: the frame counts as unanswered, and the next one goes anyway. The unit may or may not have applied it.
 
 ## Test it
 
 ```sh
-make test   # model: clamping, links, undo, presets, import; JS: filter curves, parsing, REW tables, every page
+make test   # model: clamping, links, undo, presets, import; live units against a fake unit and the simulator;
+            # JS: filter curves, parsing, REW tables, every page
 make lint   # clippy on the model, syntax check of every JS module
 ```
 
-The smoke test runs the whole GUI on a small fake DOM (`ui-tests/fakedom.js`). It catches build and wiring errors, not layout ones.
+- The smoke test runs the whole GUI on a small fake DOM (`ui-tests/fakedom.js`). It catches build and wiring errors, not layout ones.
+- `core/tests/simulator.rs` edits a live unit, then reads the simulator's state. Without `python3` or libadmark (`make -C ../protocol lib`), it is skipped with a message.
 
 ## Where each ALLControl function lives
 
@@ -48,10 +88,10 @@ The smoke test runs the whole GUI on a small fake DOM (`ui-tests/fakedom.js`). I
 | Delay shown in ms, m or ft | Unit menu next to a delay (Channel, Crossover) |
 | HPF and LPF | Channel (graph and table), Crossover |
 | 10-band PEQ, Q or BW display | Channel (graph and table) |
-| Limiter | Channel |
-| Four-band compressor, BLC | Channel, inline rather than a popup |
-| Routing gain and mute | Routing matrix, Channel "Mix" card |
-| FIR on AD442 outputs: on, coefficients, CALC, APPLY | Channel |
+| Limiter | Channel, Advanced tab |
+| Four-band compressor, BLC | Channel, Advanced tab, inline rather than a popup |
+| Routing gain and mute | Routing matrix, Channel "Mix" card on the Advanced tab |
+| FIR on AD442 outputs: on, coefficients, CALC, APPLY | Channel, Advanced tab |
 | Pair links | Overview, Channel |
 | Presets: store, recall, rename, clear, power-on | Presets |
 | Unit name, standby, auto standby, AES failover | Unit |
@@ -71,7 +111,7 @@ Left out: the "generic RMS compressor" (hold, makeup gain). Only the ALLControl 
 - **REW filters.** The EQ card's "REW…" menu pastes a filter table copied from REW into the PEQ, or loads and saves one as a `.txt` file. See "How REW filters map to the PEQ".
 - **Fewer dialogs.** Undo replaces confirmations. Confirmations remain for clearing a preset and for overwriting a program that no preset holds.
 - **Keyboard.** Alt+1…6 pages, `[` `]` channels, `M` mute, Ctrl+C/V channels. Press `?` for the list.
-- The app remembers the page, channel and display units between runs.
+- The app remembers the page, channel, channel tab and display units between runs.
 
 ## How REW filters map to the PEQ
 
@@ -94,6 +134,7 @@ Paste, load and save use REW's filter table: the equaliser name, a header row, o
 
 ```text
 widget → ctx.set(pointer, value) → queue → invoke("apply", {id, op}) → Session::apply → View → widgets
+                                         live unit: wire::changes → link thread → admark-link → TCP 50675
 ```
 
 An edit is one JSON op:
@@ -107,16 +148,17 @@ An edit is one JSON op:
 1. writes the value; only `/program/…` and `/settings/…` are writable;
 2. mirrors it to the linked channel, except name, mute, source and routing;
 3. clamps it to the catalog range and checks option lists;
-4. records an undo step. Edits of the same field within 1 s merge.
+4. records an undo step. Edits of the same field within 1 s merge;
+5. on a live unit, queues the controls that changed, as `wire::changes` lists them.
 
 The front end sends one op at a time. A newer edit of the same field replaces a queued one, so fast drags never pile up.
 
-## Where the protocol plugs in
+The link thread (`core/src/link.rs`) does the same for frames:
 
-- **`Session` is the seam.** A real session sends each changed field as a frame (`docs/wire-format.md`, "How a PC → DSP message is built") and sets `Info.synced`. The GUI does not change.
-- **Field → parameter ID.** Map JSON pointers to the IDs in `docs/wire-format.md`, "Which command IDs are known".
-- **Meters.** The unit answers the 16/s poll. Its meter format is not decoded yet.
-- **No IDs known yet** for presets, unit settings, compressor, limiter and FIR.
+- It sends one command at a time and waits for its reply. A newer command for the same control replaces a queued one.
+- It encodes each command when it sends it, so the sequence byte is always the next one.
+- While idle, it polls every `POLL_EVERY`, as ALLControl does. After `SILENT_POLLS` unanswered polls, the unit shows offline.
+- After a failure, it reconnects every `RETRY_EVERY`, until the unit is disconnected.
 
 ## What is not verified on a unit
 
@@ -132,8 +174,11 @@ The front end sends one op at a time. A newer edit of the same field replaces a 
 | Path | Holds |
 |:--|:--|
 | `core/` | `admark-core`: model, catalog of ranges, session with undo and presets, meter simulation. No Tauri. |
+| `core/src/wire.rs` | Which model fields a frame can set, as protocol commands |
+| `core/src/link.rs` | One thread per live unit: command queue, polls, reconnects, over `admark-link` |
+| `core/tests/simulator.rs` | A live unit against the Python simulator |
 | `src-tauri/` | `admark-gui`: Tauri shell, one command per session method |
-| `ui/js/app.js` | Window chrome, edit queue, shortcuts, meter polling |
+| `ui/js/app.js` | Window chrome, edit queue, shortcuts, meter and link polling, the connect dialog |
 | `ui/js/pages/` | One module per page |
 | `ui/js/widgets.js` | Bound controls: number field, fader, meter, toggle, drop-down |
 | `ui/js/eq.js`, `graph.js` | Filter responses and the canvas graph |
