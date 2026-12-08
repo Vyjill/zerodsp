@@ -63,22 +63,13 @@ pub fn parse_lines(text: &str, allow: Allow) -> Result<Vec<Command>, String> {
 
 /// Returns `cmd` as `set` arguments, such as `out1.eq1 type=bell`. `parse` reads them back to `cmd`.
 pub fn show(cmd: &Command) -> String {
-    format!("{} {}={}", target_name(cmd), field_name(cmd.param()), value_name(cmd))
-}
-
-/// Returns the target of `cmd` as typed: `out1`, or `out1.eq3` for an EQ field.
-pub fn target_name(cmd: &Command) -> String {
     let band = cmd.band().map(|b| format!(".eq{b}")).unwrap_or_default();
-    format!("{}{band}", channel_name(cmd.channel()))
-}
-
-/// Returns the value of `cmd` as typed: `on`, `bell`, `-6`.
-pub fn value_name(cmd: &Command) -> String {
-    match (flag_words(cmd.param()), *cmd) {
+    let value = match (flag_words(cmd.param()), *cmd) {
         (Some((off, on)), _) => if cmd.value() == 0.0 { off } else { on }.to_string(),
         (_, Command::Eq { field: EqField::Type(t), .. }) => type_name(t).to_string(),
         _ => cmd.value().to_string(),
-    }
+    };
+    format!("{}{band} {}={value}", channel_name(cmd.channel()), field_name(cmd.param()))
 }
 
 /// Returns the name of `ch` in a target: `in1`, `out4`.
@@ -273,7 +264,7 @@ fn read(frame: &[u8]) -> Result<String, String> {
     }
 }
 
-pub fn is_poll(frame: &[u8]) -> bool {
+fn is_poll(frame: &[u8]) -> bool {
     frame.len() >= 2 && Seq::new(frame[frame.len() - 2]).is_ok_and(|s| *admark::poll(s) == *frame)
 }
 

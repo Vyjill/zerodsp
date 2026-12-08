@@ -33,7 +33,6 @@ pub fn main() -> String {
                 row("admark set -n out1.eq1 type=bell freq=440", "Print the two frames, send nothing"),
                 row("admark decode 000c444aed2562d77b2a98a3fd00ff1ca1", "Prints in1 gain=-11"),
                 row("admark poll -c 0 -i 1000", "Poll once a second until Ctrl-C"),
-                row("admark sim", "Simulate a unit, to test without one"),
             ],
         ),
         exit_codes(&[
@@ -173,38 +172,6 @@ pub fn poll() -> String {
             "Connection failed or closed, or a malformed reply",
             "At least one poll got no reply within --timeout",
         ]),
-    ])
-}
-
-/// Returns the reference that ends `admark sim --help`.
-pub fn sim() -> String {
-    page(&[
-        section(
-            "Behaviour",
-            &[
-                line("Answers each set frame and poll with a 41-byte reply that carries its sequence byte."),
-                line("Applies each set frame to the state. A frame the library cannot read is answered, no change."),
-                line("A malformed frame gets no reply. Clients share one state; each has its own sequence count."),
-                line("The state starts at the mock GUI's defaults. The two models differ only by name."),
-            ],
-        ),
-        section(
-            "Output, one line per frame",
-            &[
-                row("c1 > 00 0b … d7 b2   out1 mute=on   (was off)", "Connection, frame, set words, old value"),
-                row("c1 > 00 04 … 8b 29   # poll", "Polls and replies (c1 <) with -v only"),
-                line("Enter prints the state: one row per channel, then the EQ bands off their default."),
-            ],
-        ),
-        section(
-            "Examples",
-            &[
-                row("admark sim", "Simulate an AD42 on 127.0.0.1"),
-                row("admark -H 127.0.0.1 set out1 mute=on", "In another shell: mute its output 1"),
-                row("admark sim -l 0.0.0.0:50675 -m ad442", "An AD442 that other machines can reach"),
-            ],
-        ),
-        exit_codes(&["Not used: it runs until Ctrl-C", "Bad argument", "Cannot listen on the address"]),
     ])
 }
 

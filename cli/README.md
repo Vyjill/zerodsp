@@ -9,7 +9,7 @@ For a technician or developer who changes an AD42 or AD442 unit from a shell, or
 ```sh
 make                          # list the targets
 make build                    # ../target/release/admark
-make test                     # unit tests; end-to-end tests against a fake unit and the simulator
+make test                     # unit tests and end-to-end tests against a fake unit
 make install PREFIX=~/.local  # $PREFIX/bin/admark
 ```
 
@@ -22,7 +22,6 @@ admark help          # options, connection rules, examples, exit codes
 admark help set      # every target, field, value, range, filter type and verified address
 admark help decode   # input and output formats
 admark help poll     # output format
-admark help sim      # simulator behaviour and output
 ```
 
 - The ranges, channels and verified addresses in `admark help set` are computed from the library. They always match what `set` accepts.
@@ -107,41 +106,14 @@ Each poll prints one line: `01  49 bytes  1.8 ms`, or `01  no reply`.
 
 ## Test without a unit
 
-`admark sim` runs a simulated unit. It prints each frame it receives, applies it to its state, and answers it.
+Point `admark` at the [simulator](../simulator/README.md). It shows each frame it receives, applies it, and answers it.
 
 ```sh
-admark sim                               # shell 1: an AD42 on 127.0.0.1:50675
+make -C ../simulator headless            # shell 1: a simulated AD42 on 127.0.0.1:50675
 admark -H 127.0.0.1 set out1 mute=on     # shell 2
 ```
 
-```text
-AD42 simulator listening on 127.0.0.1:50675
-Enter prints the state. Ctrl-C stops.
-c1 connected from 127.0.0.1:48288
-c1 > 00 0b 44 4a ed 2a 65 d9 fb 2a 62 fd 00 ff 01 64            out1 mute=on   (was off)
-c1 closed: 1 frame, 0 polls
-```
-
-- Each line shows the connection, the frame in hex, the frame as `set` words, and the value it replaced.
-- Enter prints the state: one row per channel, then the EQ bands off their default as `set` words.
-- `-v` also shows polls and replies. `-m ad442` names the unit an AD442. `-l 0.0.0.0:50675` accepts other machines.
-
-| Frame | State | Reply |
-|:--|:--|:--|
-| Set frame | Changed | Yes |
-| Poll | Unchanged | Yes |
-| Well-formed, not read by the library, such as the 24-byte EQ form | Unchanged | Yes |
-| Malformed, or sequence byte `00` or `ff` | Unchanged | No |
-
-What the simulator does not know about the real unit:
-
-- **Reply body.** Every reply carries the body of the most common captured reply. Replies are not decoded beyond their header.
-- **Initial state.** It starts at the mock GUI's defaults: 0 dB, unmuted, flat bells at octaves from 20 Hz.
-- **Errors.** Whether a unit answers a malformed frame is one of the [unit checks](../docs/architecture.md#what-to-check-on-a-unit-before-trusting-the-cli).
-- **Links.** A linked pair does not copy changes between its channels.
-- **Models.** The AD42 and AD442 differ only by name. Their frames show no difference yet.
-
-A sequence byte that does not follow the previous one is answered, and flagged as `sequence jump`.
+`make -C ../simulator test` runs `admark set` and `admark poll` against it.
 
 ## How it talks to the unit
 
@@ -199,6 +171,4 @@ The guards live here, not in the library: safety policy belongs to the tool that
 | `src/args.rs` | `TARGET… FIELD=VALUE…` ↔ `Command`, safety guards, hex input |
 | `src/help.rs` | The reference sections of each help page, computed from the library |
 | `src/link.rs` | TCP connection, reply matching, timeouts |
-| `src/sim.rs` | `admark sim`: TCP server, one line per frame, replies |
-| `src/unit.rs` | The simulated unit's state and its text form |
-| `tests/cli.rs` | The binary against a fake unit on `127.0.0.1`, and against `admark sim` |
+| `tests/cli.rs` | The binary against a fake unit on `127.0.0.1` |
