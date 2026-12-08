@@ -35,7 +35,7 @@ make run      # the GUI, debug build
 | Command | Writes | Needs |
 |:--|:--|:--|
 | `make docs` | `docs/wire-format.pdf` | pandoc, pdflatex |
-| `make site` | This site, in `docs/site/_build/html` | `pip install -r docs/site/requirements.txt` |
+| `make site` | This site, in `docs/site/_build/html` | Python 3.13+; installs Sphinx into `.venv` |
 
 - The PDF is the full protocol reference. Each GitHub release attaches it.
 - `make site` turns every Sphinx warning into an error, as CI does.

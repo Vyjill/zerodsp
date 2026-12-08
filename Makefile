@@ -1,6 +1,9 @@
 # Builds, tests and installs every part: protocol, cli, gui. `make` alone lists the targets.
 
 PDF_DEPS := docs/wire-format.md docs/wire-format.yaml $(wildcard docs/figures/*)
+VENV := .venv
+# Sphinx 9.2 needs Python 3.13+. Ubuntu 24.04's python3 is 3.12, so a newer one on PATH comes first.
+SITE_PYTHON ?= $(firstword $(foreach p,python3.14 python3.13,$(shell command -v $(p))) python3)
 
 .DEFAULT_GOAL := help
 .PHONY: help build test lint run install uninstall docs site check-sensitive hide-sensitive hooks clean
@@ -39,8 +42,14 @@ docs: docs/wire-format.pdf ## Build docs/wire-format.pdf from docs/wire-format.m
 docs/wire-format.pdf: $(PDF_DEPS)
 	pandoc -f markdown+gfm_auto_identifiers --metadata-file=docs/wire-format.yaml --resource-path=docs $< -o $@
 
-site: ## Build the HTML site into docs/site/_build/html (pip install -r docs/site/requirements.txt)
-	python3 -m sphinx -W --keep-going -b html docs/site docs/site/_build/html
+site: $(VENV)/.site-deps ## Build the HTML site into docs/site/_build/html; installs Sphinx into .venv
+	$(VENV)/bin/python -m sphinx -W --keep-going -b html docs/site docs/site/_build/html
+
+# Creates the venv if missing; reinstalls when requirements.txt changes.
+$(VENV)/.site-deps: docs/site/requirements.txt
+	$(SITE_PYTHON) -m venv $(VENV)
+	$(VENV)/bin/pip install -r $<
+	touch $@
 
 check-sensitive: ## List the values of .env and public IPs left in what git would publish; fail if any
 	python3 -I tools/sensitive.py check

@@ -9,3 +9,5 @@ __pycache__/
 /docs/*.pdf
 # Built by `make site`; pages.yml publishes it.
 /docs/site/_build/
+# Created by `make site`, holds the site's Python packages.
+/.venv/

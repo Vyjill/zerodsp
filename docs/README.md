@@ -60,11 +60,13 @@ make docs    # from the root folder
 ## Build the site
 
 ```sh
-pip install -r docs/site/requirements.txt
 make site    # from the root folder
 ```
 
 - It writes `site/_build/html`, which git ignores.
+- The first run creates `.venv` at the root and installs `site/requirements.txt` into it. It reinstalls when that file changes.
+- Needs Python 3.13 or later. It takes `python3.14`, then `python3.13`, then `python3`. Force one with `make site SITE_PYTHON=...`.
+- After changing Python, delete `.venv` so the next run recreates it.
 - Warnings fail the build, as in CI. `pages.yml` publishes the site from `main`.
 
 ## Add a page

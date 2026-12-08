@@ -43,7 +43,7 @@ make site     # documentation site, docs/site/_build/html
 
 - Needs Rust 1.85 or later, a C compiler, and Node for the GUI tests.
 - The GUI needs the WebKitGTK libraries: see [gui/README.md](gui/README.md).
-- The site needs `pip install -r docs/site/requirements.txt`.
+- The site needs Python 3.13 or later. `make site` installs Sphinx into `.venv`.
 
 ## How CI and releases work
 
