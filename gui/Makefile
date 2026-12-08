@@ -6,10 +6,12 @@ TAURI_LIBS := webkit2gtk-4.1 javascriptcoregtk-4.1 libsoup-3.0
 
 ifeq ($(OS),Windows_NT)
 RUN_COMMAND := cargo run -p admark-gui
+GUI_BINARY := target/release/admark-gui.exe
 deps: ## Check that the system libraries Tauri needs are installed
 	@echo Skipping the WebKitGTK check on Windows; Tauri uses WebView2.
 else
 RUN_COMMAND := RUST_BACKTRACE=1 cargo run -p admark-gui
+GUI_BINARY := target/release/admark-gui
 deps: ## Check that the system libraries Tauri needs are installed
 	@pkg-config --exists $(TAURI_LIBS) || { \
 	  echo "WebKitGTK dev libraries missing. Install them with:"; \
@@ -28,9 +30,9 @@ run: deps ## Run the app, debug build: backtraces on, inspector on Ctrl+Shift+I
 	$(RUN_COMMAND)
 
 # Without custom-protocol, Tauri stays in dev mode even in a release build: devCsp, dev asset lookup.
-release: deps ## Build the optimised production binary target/release/admark-gui
+release: deps ## Build the optimised production binary
 	cargo build --release -p admark-gui --features tauri/custom-protocol
-	@ls -lh target/release/admark-gui
+	@echo Built $(GUI_BINARY)
 
 preview: $(MOCK) ## Serve the GUI to a browser on localhost:PORT (8000), no Tauri needed
 	python3 -m http.server -b 127.0.0.1 -d ui $(PORT)

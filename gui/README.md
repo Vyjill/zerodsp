@@ -22,7 +22,7 @@ make run        # `make` alone lists every target
 
 No Node, bundler or `tauri-cli` is needed: Tauri serves `ui/` as is. The web inspector opens with Ctrl+Shift+I.
 
-`make release` builds the optimised binary `target/release/admark-gui`, with the web files inside it. It needs the `tauri/custom-protocol` feature: without it, Tauri stays in dev mode.
+`make release` builds the optimised binary at `target/release/admark-gui` (`.exe` on Windows), with the web files inside it. It needs the `tauri/custom-protocol` feature: without it, Tauri stays in dev mode.
 
 ### Preview the GUI in a browser
 
