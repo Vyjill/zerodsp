@@ -1,13 +1,14 @@
 # ADMARK AD42/AD442 control
 
-> **Read this first**
->
-> 1. **This is unfinished.** The protocol is only partly decoded. No tool here has sent a frame to a real unit yet.
-> 2. **This is vibe-coded.** Apart from the architecture, everything was written by AI: code, scripts, tests and docs.
+> [!CAUTION]
+> **Unfinished: not usable in this state.** The protocol is only partly decoded. No tool here has sent a frame to a real unit yet.
 >
 > These tools are meant to drive power amplifiers. Before sending anything to a unit, run the checks in [docs/architecture.md](docs/architecture.md#what-to-check-on-a-unit-before-trusting-the-cli), with amplifiers safe.
->
-> This is an independent project. It is not affiliated with or endorsed by ADMARK or AllDSP. Their names and ALLControl belong to their owners.
+
+> [!WARNING]
+> **Vibe-coded.** Apart from the architecture, everything was written by AI: code, scripts, tests and docs.
+
+This is an independent project. It is not affiliated with or endorsed by ADMARK or AllDSP. Their names and ALLControl belong to their owners.
 
 For anyone opening this folder for the first time. It says what the project is, where things are, and how to build it.
 

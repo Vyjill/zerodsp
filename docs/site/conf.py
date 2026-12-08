@@ -18,6 +18,8 @@ extlinks = {"repo": (f"{REPO}/blob/main/%s", "%s")}
 copybutton_exclude = ".linenos, .gp, .go"
 
 html_theme = "pydata_sphinx_theme"
+html_static_path = ["_static"]
+html_css_files = ["admark.css"]
 html_show_sourcelink = False
 html_show_copyright = False
 html_context = {

@@ -1,0 +1,19 @@
+/* Light-yellow admonition, for `:class: yellow`. The theme has none: its warning is orange. */
+html[data-theme="light"] {
+  --admark-yellow: #d4a72c;
+  --admark-yellow-bg: #fff8c5;
+}
+html[data-theme="dark"] {
+  --admark-yellow: #d29922;
+  --admark-yellow-bg: #3d3000;
+}
+div.admonition.yellow {
+  border-color: var(--admark-yellow);
+}
+div.admonition.yellow > .admonition-title {
+  background-color: var(--admark-yellow-bg);
+}
+div.admonition.yellow > .admonition-title::after {
+  color: var(--admark-yellow);
+  content: var(--pst-icon-admonition-warning);
+}

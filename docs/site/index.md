@@ -2,10 +2,16 @@
 
 Open tools for ADMARK AD42 and AD442 DSP amplifiers. This site summarizes the whole project for a newcomer: the decoded protocol, the tools built on it, and the research behind them.
 
-:::{warning}
-- **Unfinished.** The protocol is only partly decoded. No tool here has sent a frame to a real unit yet.
-- **Vibe-coded.** Apart from the architecture, code, scripts, tests and docs were written by AI.
-- **Power amplifiers.** Before sending anything to a unit, run [the unit checks](start/architecture.md#what-to-check-on-a-unit-before-trusting-the-cli), with amplifiers safe.
+:::{admonition} Unfinished: not usable in this state
+:class: danger
+The protocol is only partly decoded. No tool here has sent a frame to a real unit yet.
+
+These tools drive power amplifiers. Before sending anything to a unit, run [the unit checks](start/architecture.md#what-to-check-on-a-unit-before-trusting-the-cli), with amplifiers safe.
+:::
+
+:::{admonition} Vibe-coded
+:class: yellow
+Apart from the architecture, code, scripts, tests and docs were written by AI.
 :::
 
 ## What the project does
