@@ -1,0 +1,84 @@
+ADMARK PCAP ANALYSIS v0.2
+Capture: admark_20260919_130720.pcap | 18782 Ethernet frames | 142.3 s | UTC 2026-09-19T11:08:21.313+00:00 to 2026-09-19T11:10:43.573+00:00
+Session: Loaded 5 labeled windows from admark_20260919_130720.json.
+IMPORTANT: Candidate fields/polls/GUI-command correlations are hypotheses, not decoded commands.
+
+[1] NETWORK / DEVICE INVENTORY
+PC: 02:00:00:00:00:01 | IP(s): 169.254.90.203 | basis: Provided by session JSON or --pc-mac.
+Device 1: b8:96:74:02:a1:58 | IP(s) 169.254.247.227 | model UNCONFIRMED | frames tx/rx 4786/4614
+  Application payload traffic: DSP->PC TCP:50675=4629, PC->DSP TCP:50675=2315
+Device 2: b8:96:74:02:d0:7d | IP(s) 169.254.107.75 | model UNCONFIRMED | frames tx/rx 4774/4604
+  Application payload traffic: DSP->PC TCP:50675=4617, PC->DSP TCP:50675=2309
+
+[2] RECURRING TRAFFIC / COUNTER-XOR HYPOTHESIS
+b8:96:74:02:a1:58 | DSP->PC TCP:50675 len=6 prefix=00 00 00 00 00 | n=2313 | idle=131 | idle_rate/s=16.3735 | median_gap/s=0.0611
+  example: 00 00 00 00 00 00
+b8:96:74:02:d0:7d | DSP->PC TCP:50675 len=6 prefix=00 00 00 00 00 | n=2307 | idle=129 | idle_rate/s=16.1235 | median_gap/s=0.0611
+  example: 00 00 00 00 00 00
+b8:96:74:02:a1:58 | PC->DSP TCP:50675 len=9 prefix=00 04 44 4a fd | n=2306 | idle=130 | idle_rate/s=16.2485 | median_gap/s=0.0611
+  example: 00 04 44 4a fd 00 ff f5 57
+  9-byte relationship: header=00 04 44 4a fd 00 ff | byte[7] XOR byte[8]=0xa2 (2306/2306); byte[7] +1 transition fraction=0.992
+b8:96:74:02:d0:7d | PC->DSP TCP:50675 len=9 prefix=00 04 44 4a fd | n=2299 | idle=129 | idle_rate/s=16.1235 | median_gap/s=0.0611
+  example: 00 04 44 4a fd 00 ff 8b 29
+  9-byte relationship: header=00 04 44 4a fd 00 ff | byte[7] XOR byte[8]=0xa2 (2299/2299); byte[7] +1 transition fraction=0.993
+
+[3] ACTION-WINDOW CANDIDATES (PC->DSP; recurring families excluded)
+ACTION: AD42 input1 -10 to -11 dB | start=2026-09-19T11:09:24.821+00:00 | duration=9.48s
+  b8:96:74:02:a1:58: 0 PC->DSP candidate families (none observed)
+    DSP->PC candidate: count=2 idle=1 | DSP->PC TCP:50675 len=12 prefix=44 44 57 00 00
+      t+3.011s frame#8782: 44 44 57 00 00 00 00 36 00 02 e0 f8
+  b8:96:74:02:d0:7d: 0 PC->DSP candidate families (none observed)
+    DSP->PC candidate: count=4 idle=2 | DSP->PC TCP:50675 len=51 prefix=44 44 57 00 00
+      t+0.045s frame#8390: 44 44 57 00 00 00 00 98 00 29 e8 2b c6 67 ca 9a 61 11 2a 1c 6f 31 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 2f 40 17 56 f1 0c 15 22 e9 2d 62 a0 7a 23 c3
+ACTION: AD42 input1 -11 to -12 dB | start=2026-09-19T11:09:51.020+00:00 | duration=6.39s
+  b8:96:74:02:a1:58: 1 PC->DSP candidate families
+    count=1 idle=1 expected_idle=0.8 | PC->DSP TCP:50675 len=44 prefix=00 27 44 4a ea
+      t+0.774s frame#11950: 00 27 44 4a ea 2a 6f f4 7b 2a 09 14 b5 83 c6 96 64 58 4e 2c 31 54 1e 2b 11 e9 d4 b6 4f 87 03 2a 14 54 fc 0f ea 2d 08 fd 00 ff bf 46
+    DSP->PC candidate: count=1 idle=0 | DSP->PC TCP:50675 len=50 prefix=44 44 57 00 00
+      t+0.776s frame#11952: 44 44 57 00 00 00 00 bf 00 28 ec 27 6f f4 7b 2a 63 17 c2 85 cd 91 63 3c 4d 2b 36 5f 18 2c 75 eb d3 b1 44 82 04 4e 15 53 fb 04 31 25 e7 2e 62 d7 72 af
+  b8:96:74:02:d0:7d: 1 PC->DSP candidate families
+    count=1 idle=0 expected_idle=0.0 | PC->DSP TCP:50675 len=17 prefix=00 0c 44 4a ed
+      t+2.84s frame#12223: 00 0c 44 4a ed 25 62 d7 7b 2a 98 47 fd 00 ff 73 2a
+    DSP->PC candidate: count=5 idle=0 | DSP->PC TCP:50675 len=39 prefix=44 44 57 00 00
+      t+6.121s frame#12653: 44 44 57 00 00 00 00 a7 00 1d 01 06 a2 ae ae ad 02 06 95 95 a5 a4 07 06 00 00 00 00 08 06 00 00 00 00 12 05 24 00 00
+ACTION: AD42 input1 -12 to -10 dB | start=2026-09-19T11:10:01.738+00:00 | duration=5.27s
+  b8:96:74:02:a1:58: 0 PC->DSP candidate families (none observed)
+    DSP->PC candidate: count=1 idle=1 | DSP->PC TCP:50675 len=12 prefix=44 44 57 00 00
+      t+4.371s frame#13840: 44 44 57 00 00 00 00 aa 00 02 e0 f8
+  b8:96:74:02:d0:7d: 1 PC->DSP candidate families
+    count=1 idle=0 expected_idle=0.0 | PC->DSP TCP:50675 len=17 prefix=00 0c 44 4a ed
+      t+2.697s frame#13619: 00 0c 44 4a ed 25 62 d7 7b 2a 9f 0f fd 00 ff 20 36
+    DSP->PC candidate: count=1 idle=0 | DSP->PC TCP:50675 len=49 prefix=44 44 57 00 00
+      t+2.698s frame#13621: 44 44 57 00 00 00 00 20 00 27 e8 2b c0 78 d5 85 61 11 26 10 6d 30 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 1d 40 17 56 f3 01 36 22 e9 d1 7a de 4d
+ACTION: AD442 input1 -10 to -11 dB | start=2026-09-19T11:10:37.898+00:00 | duration=5.66s
+  b8:96:74:02:a1:58: 1 PC->DSP candidate families
+    count=1 idle=0 expected_idle=0.0 | PC->DSP TCP:50675 len=17 prefix=00 0c 44 4a ed
+      t+2.645s frame#18386: 00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff de 63
+    DSP->PC candidate: count=1 idle=0 | DSP->PC TCP:50675 len=49 prefix=44 44 57 00 00
+      t+2.655s frame#18388: 44 44 57 00 00 00 00 de 00 27 e8 2b c4 72 d4 84 61 11 20 16 40 0e 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 25 40 17 56 f3 01 36 22 e9 d6 d6 de c3
+  b8:96:74:02:d0:7d: 0 PC->DSP candidate families (none observed)
+    DSP->PC candidate: count=2 idle=2 | DSP->PC TCP:50675 len=51 prefix=44 44 57 00 00
+      t+3.75s frame#18533: 44 44 57 00 00 00 00 81 00 29 e8 2b c7 79 d5 85 61 11 24 12 6d 30 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 1b 58 17 56 f1 0c 13 22 e9 2d 62 d7 63 23 9b
+
+[4] CROSS-STEP FAMILIES (absent during idle; repeated in GUI-action windows)
+b8:96:74:02:d0:7d PC->DSP TCP:50675 len=17 prefix=00 0c 44 4a ed | variable offsets across family=[10, 11, 15, 16]
+  step counts: AD42 input1 -11 to -12 dB=1, AD42 input1 -12 to -10 dB=1
+  AD42 input1 -11 to -12 dB: t+2.840s frame#12223 00 0c 44 4a ed 25 62 d7 7b 2a 98 47 fd 00 ff 73 2a
+  AD42 input1 -12 to -10 dB: t+2.697s frame#13619 00 0c 44 4a ed 25 62 d7 7b 2a 9f 0f fd 00 ff 20 36
+
+[5] TCP STREAMS (directional; original TCP segments are NOT messages)
+DSP->PC 169.254.107.75:50675 -> 169.254.90.203:59137 | 94645 bytes / 4617 segments | seq_gaps=0 | overlaps=2310 | 00 04 44 4a fd occurrences=0
+  stream starts: 00 00 00 00 00 00 00 8b 00 1f e8 2b c7 78 cb 84 61 11 25 13 6e 33 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 1b 57 17 5a 2d 00 00 00 00 00 00 00 8c 00 1f e8 2b c7 67 d4 84 61 11 25 13 6e 33 63
+DSP->PC 169.254.247.227:50675 -> 169.254.90.203:59097 | 94496 bytes / 4629 segments | seq_gaps=0 | overlaps=2316 | 00 04 44 4a fd occurrences=0
+  stream starts: 00 00 00 00 00 00 00 f5 00 1f e8 2b d2 67 d4 9a 61 11 27 11 40 01 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 11 c1 31 5a 80 00 00 00 00 00 00 00 f6 00 1f e8 2b d2 67 d4 9a 61 11 27 11 40 01 63
+PC->DSP 169.254.90.203:59097 -> 169.254.247.227:50675 | 21032 bytes / 2315 segments | seq_gaps=0 | overlaps=2 | 00 04 44 4a fd occurrences=2306
+  stream starts: 00 04 44 4a fd 00 ff f5 57 00 04 44 4a fd 00 ff f6 54 00 04 44 4a fd 00 ff f7 55 00 04 44 4a fd 00 ff f8 5a 00 04 44 4a fd 00 ff f9 5b 00 04 44 4a fd 00 ff fa 58 00 27 44 4a ea 2a 6f f4 7b 2a
+PC->DSP 169.254.90.203:59137 -> 169.254.107.75:50675 | 20926 bytes / 2309 segments | seq_gaps=0 | overlaps=2 | 00 04 44 4a fd occurrences=2301
+  stream starts: 00 04 44 4a fd 00 ff 8b 29 00 04 44 4a fd 00 ff 8c 2e 00 04 44 4a fd 00 ff 8d 2f 00 04 44 4a fd 00 ff 8e 2c 00 04 44 4a fd 00 ff 8f 2d 00 04 44 4a fd 00 ff 90 32 00 04 44 4a fd 00 ff 91 33 00
+
+[6] INTERPRETATION / NEXT INPUT
+- Both device model labels remain UNKNOWN until model-specific traffic or independent identification is found.
+- A recurring 9-byte family and XOR relation may be status polling, sequence tagging, or something else.
+- Compare action candidates with idle; an action window includes normal GUI synchronization.
+- Upload THIS .report.txt (and optionally .analysis.json) for protocol decoding; retain the PCAP locally.
+- No commands were sent to either DSP by this script.

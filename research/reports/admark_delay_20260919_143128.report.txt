@@ -1,0 +1,74 @@
+ADMARK INPUT DELAY PROBE v0.5 (PASSIVE)
+Capture: admark_delay_20260919_143128.pcap; frames=15179 parsed_PC_to_DSP=3708 polls=3686
+GUI device: AD42; selected IP: 169.254.107.75
+Selection basis: prior controlled-capture MAC association; model association is tentative
+NIC: Ethernet | PC: 169.254.90.203 / 02:00:00:00:00:01
+Preflight: {'pc_to_dsp_frames': 98, 'poll_candidate_frames': 98, 'dst_ips': {'169.254.247.227': 49, '169.254.107.75': 49}, 'passed': True}
+Settings are OPERATOR-INTENDED, not independently read from GUI.
+
+EACH DELAY CHANGE (target-device non-poll protocol messages):
+1: 0 -> 1 ms | performed=True polls=242 nonpoll_by_ip={'169.254.247.227': 1, '169.254.107.75': 2} target_nonpoll=2
+    frame#1120 169.254.107.75 type=0xea len=44 xor_all=aa last2=1b e2
+      00 27 44 4a ea 2a 6f f4 7b 2a 09 14 b5 83 c6 96 64 58 4e 2c 31 54 1e 2b 11 e9 d4 b6 4f 87 03 2a 14 54 fc 0f ea 2d 08 fd 00 ff 1b e2
+    frame#1354 169.254.107.75 type=0xed len=19 xor_all=aa last2=38 1d
+      00 0e 44 4a ed 27 60 df 7b 2a 63 17 b1 6c fd 00 ff 38 1d
+1: 1 -> 2 ms | performed=True polls=202 nonpoll_by_ip={'169.254.107.75': 1} target_nonpoll=1
+    frame#2370 169.254.107.75 type=0xed len=19 xor_all=aa last2=b3 aa
+      00 0e 44 4a ed 27 60 df 7b 2a 63 17 b5 54 fd 00 ff b3 aa
+1: 2 -> 5 ms | performed=True polls=163 nonpoll_by_ip={'169.254.107.75': 1} target_nonpoll=1
+    frame#3053 169.254.107.75 type=0xed len=19 xor_all=aa last2=08 5d
+      00 0e 44 4a ed 27 60 df 7b 2a 63 17 a1 0c fd 00 ff 08 5d
+1: 5 -> 10 ms | performed=True polls=158 nonpoll_by_ip={'169.254.107.75': 1} target_nonpoll=1
+    frame#3716 169.254.107.75 type=0xed len=19 xor_all=aa last2=57 ae
+      00 0e 44 4a ed 27 60 df 7b 2a 63 17 95 94 fd 00 ff 57 ae
+1: 10 -> 5 ms | performed=True polls=222 nonpoll_by_ip={'169.254.107.75': 1, '169.254.247.227': 1} target_nonpoll=1
+    frame#4617 169.254.107.75 type=0xed len=19 xor_all=aa last2=c5 90
+      00 0e 44 4a ed 27 60 df 7b 2a 63 17 a1 0c fd 00 ff c5 90
+1: 5 -> 2 ms | performed=True polls=185 nonpoll_by_ip={'169.254.107.75': 1} target_nonpoll=1
+    frame#5218 169.254.107.75 type=0xed len=19 xor_all=aa last2=10 09
+      00 0e 44 4a ed 27 60 df 7b 2a 63 17 b5 54 fd 00 ff 10 09
+1: 2 -> 1 ms | performed=True polls=146 nonpoll_by_ip={'169.254.107.75': 1} target_nonpoll=1
+    frame#5970 169.254.107.75 type=0xed len=19 xor_all=aa last2=6b 4e
+      00 0e 44 4a ed 27 60 df 7b 2a 63 17 b1 6c fd 00 ff 6b 4e
+1: 1 -> 0 ms | performed=True polls=179 nonpoll_by_ip={'169.254.107.75': 1} target_nonpoll=1
+    frame#6727 169.254.107.75 type=0xed len=19 xor_all=aa last2=c7 09
+      00 0e 44 4a ed 27 60 df 7b 2a 63 17 b2 84 fd 00 ff c7 09
+1: 0 -> 0.5 ms | performed=True polls=216 nonpoll_by_ip={'169.254.107.75': 1} target_nonpoll=1
+    frame#7594 169.254.107.75 type=0xed len=19 xor_all=aa last2=32 09
+      00 0e 44 4a ed 27 60 df 7b 2a 63 17 b3 70 fd 00 ff 32 09
+1: 0.5 -> 1.5 ms | performed=True polls=170 nonpoll_by_ip={'169.254.107.75': 1} target_nonpoll=1
+    frame#8306 169.254.107.75 type=0xed len=19 xor_all=aa last2=8b 9c
+      00 0e 44 4a ed 27 60 df 7b 2a 63 17 b7 58 fd 00 ff 8b 9c
+1: 1.5 -> 3 ms | performed=True polls=163 nonpoll_by_ip={'169.254.247.227': 1, '169.254.107.75': 1} target_nonpoll=1
+    frame#8986 169.254.107.75 type=0xed len=19 xor_all=aa last2=de a3
+      00 0e 44 4a ed 27 60 df 7b 2a 63 17 b9 3c fd 00 ff de a3
+1: 3 -> 0 ms | performed=True polls=218 nonpoll_by_ip={'169.254.107.75': 1} target_nonpoll=1
+    frame#9824 169.254.107.75 type=0xed len=19 xor_all=aa last2=46 88
+      00 0e 44 4a ed 27 60 df 7b 2a 63 17 b2 84 fd 00 ff 46 88
+2: 0 -> 1 ms | performed=True polls=283 nonpoll_by_ip={'169.254.107.75': 1} target_nonpoll=1
+    frame#12199 169.254.107.75 type=0xed len=19 xor_all=aa last2=69 4d
+      00 0e 44 4a ed 27 60 df 7a 2a 63 17 b1 6c fd 00 ff 69 4d
+2: 1 -> 2 ms | performed=True polls=174 nonpoll_by_ip={'169.254.247.227': 1, '169.254.107.75': 1} target_nonpoll=1
+    frame#12844 169.254.107.75 type=0xed len=19 xor_all=aa last2=b7 af
+      00 0e 44 4a ed 27 60 df 7a 2a 63 17 b5 54 fd 00 ff b7 af
+2: 2 -> 5 ms | performed=True polls=156 nonpoll_by_ip={'169.254.107.75': 1} target_nonpoll=1
+    frame#13568 169.254.107.75 type=0xed len=19 xor_all=aa last2=11 45
+      00 0e 44 4a ed 27 60 df 7a 2a 63 17 a1 0c fd 00 ff 11 45
+2: 5 -> 1 ms | performed=True polls=144 nonpoll_by_ip={'169.254.107.75': 1} target_nonpoll=1
+    frame#14163 169.254.107.75 type=0xed len=19 xor_all=aa last2=59 7d
+      00 0e 44 4a ed 27 60 df 7a 2a 63 17 b1 6c fd 00 ff 59 7d
+2: 1 -> 0 ms | performed=True polls=173 nonpoll_by_ip={'169.254.107.75': 1} target_nonpoll=1
+    frame#14892 169.254.107.75 type=0xed len=19 xor_all=aa last2=b2 7d
+      00 0e 44 4a ed 27 60 df 7a 2a 63 17 b2 84 fd 00 ff b2 7d
+
+NON-POLL MESSAGE FAMILIES (target device, ranked by action coverage):
+  type=0xed len=19 prefix=00 0e 44 4a ed steps=17/17 idle=0 count=17
+  type=0xea len=44 prefix=00 27 44 4a ea steps=1/17 idle=0 count=1
+
+VARIABLE BYTE OFFSETS IN MOST FREQUENT ACTION FAMILY:
+  [{"byte_offset": 8, "distinct_values": 2, "examples_hex": ["7a", "7b"]}, {"byte_offset": 12, "distinct_values": 8, "examples_hex": ["95", "a1", "b1", "b2", "b3", "b5", "b7", "b9"]}, {"byte_offset": 13, "distinct_values": 8, "examples_hex": ["0c", "3c", "54", "58", "6c", "70", "84", "94"]}, {"byte_offset": 17, "distinct_values": 17, "examples_hex": ["08", "10", "11", "32", "38", "46", "57", "59", "69", "6b", "8b", "b2", "b3", "b7", "c5", "c7"]}, {"byte_offset": 18, "distinct_values": 14, "examples_hex": ["09", "1d", "45", "4d", "4e", "5d", "7d", "88", "90", "9c", "a3", "aa", "ae", "af"]}]
+
+EXACT 16-BIT XOR ENCODING CANDIDATES:
+  {"scale": 1000, "interpretation": "us", "offset": 12, "byteorder": "big", "xor_mask": "0xb284", "same_as_gain_mask": false, "observations": 17, "unique_delays": 8}
+
+NEXT: Upload this .report.txt and .analysis.json. Retain .pcap locally if deeper analysis is needed.

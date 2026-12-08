@@ -1,0 +1,419 @@
+{
+  "mapper_version": "1.0",
+  "experiment": "inventory_guided_passive",
+  "pcap": "C:\\Users\\user\\Documents\\prog\\project\\admark_filter_types_output1_band1_20260919_155048_787682.pcap",
+  "model_selected": "AD42",
+  "target_ip": "169.254.107.75",
+  "target_mac": "b8:96:74:02:d0:7d",
+  "target_selection_basis": "explicit IP; matching previously observed MAC if present",
+  "preflight": {
+    "pc_to_dsp_frames": 106,
+    "polls": 53,
+    "polling_peers": {
+      "169.254.107.75": "b8:96:74:02:d0:7d",
+      "169.254.247.227": "b8:96:74:02:a1:58"
+    },
+    "dropped_from_memory": 0
+  },
+  "capture_stats": {
+    "ethernet_frames_read": 3089,
+    "pc_to_dsp_payload_frames": 748,
+    "flows": [
+      {
+        "dst_ip": "169.254.107.75",
+        "dst_mac": "b8:96:74:02:d0:7d",
+        "source_port": 51702,
+        "tcp_segments": 686,
+        "overlap_bytes": 0,
+        "tcp_gap_events": 0,
+        "parsed_messages": 686
+      },
+      {
+        "dst_ip": "169.254.247.227",
+        "dst_mac": "b8:96:74:02:a1:58",
+        "source_port": 50274,
+        "tcp_segments": 62,
+        "overlap_bytes": 0,
+        "tcp_gap_events": 0,
+        "parsed_messages": 62
+      }
+    ],
+    "parsed_requests": 748,
+    "poll_requests": 738,
+    "other_requests": 10
+  },
+  "steps": [
+    {
+      "baseline": true,
+      "name": "Idle baseline; do not touch GUI",
+      "start_unix_s": 1789825876.2198327,
+      "end_unix_s": 1789825878.220036,
+      "captured_frames": 151,
+      "dropped_from_memory": 0,
+      "performed": false,
+      "polls_all_devices": 35,
+      "nonpoll_by_ip": {
+        "169.254.247.227": 1
+      },
+      "target_nonpoll": [],
+      "target_message_count": 0,
+      "target_poll_count": 32,
+      "target_missing_warning": false
+    },
+    {
+      "step_index": 1,
+      "parameter_path": "outputs.1.peq.1.type",
+      "instruction": "On Output 1, EQ Band 1: change filter TYPE from Bell to AllPass. Press Enter once after selecting AllPass.",
+      "intended_value": "AllPass",
+      "link_state_intended": "Output channels unlinked; EQ Band 1 enabled",
+      "value_kind": "enum",
+      "name": "action 1: outputs.1.peq.1.type",
+      "start_unix_s": 1789825878.2222443,
+      "end_unix_s": 1789825885.7864373,
+      "captured_frames": 558,
+      "dropped_from_memory": 0,
+      "performed": true,
+      "status": "performed",
+      "polls_all_devices": 133,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789825883.748497,
+          "frame_number": 802,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 16,
+          "hex": "00 0b 44 4a ed 2a 67 d4 fb 2a e1 fd 00 ff 39 d0",
+          "selector_byte_8": "fb",
+          "xor_all": "aa",
+          "xor_aa_matches": true,
+          "is_poll": false,
+          "value_10_11_hex": "e1 fd",
+          "value_10_13_hex": "e1 fd 00 ff",
+          "gain_centidb_candidate": 33514,
+          "gain_db_candidate": -320.22,
+          "delay_ms_candidate": 2196419.195
+        }
+      ],
+      "target_message_count": 1,
+      "target_poll_count": 122,
+      "target_missing_warning": false
+    },
+    {
+      "step_index": 2,
+      "parameter_path": "outputs.1.peq.1.type",
+      "instruction": "Change only the filter TYPE from AllPass to Low Shelf. Press Enter once.",
+      "intended_value": "Low Shelf",
+      "link_state_intended": "Output channels unlinked; EQ Band 1 enabled",
+      "value_kind": "enum",
+      "name": "action 2: outputs.1.peq.1.type",
+      "start_unix_s": 1789825885.7904797,
+      "end_unix_s": 1789825890.361784,
+      "captured_frames": 334,
+      "dropped_from_memory": 0,
+      "performed": true,
+      "status": "performed",
+      "polls_all_devices": 79,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789825888.529809,
+          "frame_number": 1153,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 24,
+          "hex": "00 13 44 4a ed 2a 67 d4 fb 2a e0 13 ba 81 ca 16 64 32 53 fd 00 ff 86 87",
+          "selector_byte_8": "fb",
+          "xor_all": "aa",
+          "xor_aa_matches": true,
+          "is_poll": false,
+          "value_10_11_hex": "e0 13",
+          "value_10_13_hex": "e0 13 ba 81",
+          "gain_centidb_candidate": 33540,
+          "gain_db_candidate": -319.96,
+          "delay_ms_candidate": 2198079.493
+        }
+      ],
+      "target_message_count": 1,
+      "target_poll_count": 73,
+      "target_missing_warning": false
+    },
+    {
+      "step_index": 3,
+      "parameter_path": "outputs.1.peq.1.type",
+      "instruction": "Change only the filter TYPE from Low Shelf to High Shelf. Press Enter once.",
+      "intended_value": "High Shelf",
+      "link_state_intended": "Output channels unlinked; EQ Band 1 enabled",
+      "value_kind": "enum",
+      "name": "action 3: outputs.1.peq.1.type",
+      "start_unix_s": 1789825890.3655648,
+      "end_unix_s": 1789825894.5841615,
+      "captured_frames": 350,
+      "dropped_from_memory": 0,
+      "performed": true,
+      "status": "performed",
+      "polls_all_devices": 88,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 2
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789825892.20808,
+          "frame_number": 1422,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 16,
+          "hex": "00 0b 44 4a ed 2a 67 d4 fb 2a e7 fd 00 ff c1 2e",
+          "selector_byte_8": "fb",
+          "xor_all": "aa",
+          "xor_aa_matches": true,
+          "is_poll": false,
+          "value_10_11_hex": "e7 fd",
+          "value_10_13_hex": "e7 fd 00 ff",
+          "gain_centidb_candidate": 34026,
+          "gain_db_candidate": -315.1,
+          "delay_ms_candidate": 2229973.627
+        },
+        {
+          "timestamp": 1789825892.717958,
+          "frame_number": 1503,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 16,
+          "hex": "00 0b 44 4a ed 2a 67 d4 fb 2a e7 fd 00 ff da 35",
+          "selector_byte_8": "fb",
+          "xor_all": "aa",
+          "xor_aa_matches": true,
+          "is_poll": false,
+          "value_10_11_hex": "e7 fd",
+          "value_10_13_hex": "e7 fd 00 ff",
+          "gain_centidb_candidate": 34026,
+          "gain_db_candidate": -315.1,
+          "delay_ms_candidate": 2229973.627
+        }
+      ],
+      "target_message_count": 2,
+      "target_poll_count": 82,
+      "target_missing_warning": false
+    },
+    {
+      "step_index": 4,
+      "parameter_path": "outputs.1.peq.1.type",
+      "instruction": "Change only the filter TYPE from High Shelf to Band Pass. Press Enter once.",
+      "intended_value": "Band Pass",
+      "link_state_intended": "Output channels unlinked; EQ Band 1 enabled",
+      "value_kind": "enum",
+      "name": "action 4: outputs.1.peq.1.type",
+      "start_unix_s": 1789825894.5888867,
+      "end_unix_s": 1789825898.6068723,
+      "captured_frames": 293,
+      "dropped_from_memory": 0,
+      "performed": true,
+      "status": "performed",
+      "polls_all_devices": 69,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789825896.660231,
+          "frame_number": 1786,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 16,
+          "hex": "00 0b 44 4a ed 2a 67 d4 fb 2a e6 fd 00 ff 1b f5",
+          "selector_byte_8": "fb",
+          "xor_all": "aa",
+          "xor_aa_matches": true,
+          "is_poll": false,
+          "value_10_11_hex": "e6 fd",
+          "value_10_13_hex": "e6 fd 00 ff",
+          "gain_centidb_candidate": 34282,
+          "gain_db_candidate": -312.54,
+          "delay_ms_candidate": 2246750.843
+        }
+      ],
+      "target_message_count": 1,
+      "target_poll_count": 63,
+      "target_missing_warning": false
+    },
+    {
+      "step_index": 5,
+      "parameter_path": "outputs.1.peq.1.type",
+      "instruction": "Change only the filter TYPE from Band Pass to High Pass. Press Enter once.",
+      "intended_value": "High Pass",
+      "link_state_intended": "Output channels unlinked; EQ Band 1 enabled",
+      "value_kind": "enum",
+      "name": "action 5: outputs.1.peq.1.type",
+      "start_unix_s": 1789825898.611094,
+      "end_unix_s": 1789825903.2162511,
+      "captured_frames": 340,
+      "dropped_from_memory": 0,
+      "performed": true,
+      "status": "performed",
+      "polls_all_devices": 80,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789825901.424971,
+          "frame_number": 2137,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 16,
+          "hex": "00 0b 44 4a ed 2a 67 d4 fb 2a e5 fd 00 ff 68 85",
+          "selector_byte_8": "fb",
+          "xor_all": "aa",
+          "xor_aa_matches": true,
+          "is_poll": false,
+          "value_10_11_hex": "e5 fd",
+          "value_10_13_hex": "e5 fd 00 ff",
+          "gain_centidb_candidate": 34538,
+          "gain_db_candidate": -309.98,
+          "delay_ms_candidate": 2263528.059
+        }
+      ],
+      "target_message_count": 1,
+      "target_poll_count": 73,
+      "target_missing_warning": false
+    },
+    {
+      "step_index": 6,
+      "parameter_path": "outputs.1.peq.1.type",
+      "instruction": "Change only the filter TYPE from High Pass to Low Pass. Press Enter once.",
+      "intended_value": "Low Pass",
+      "link_state_intended": "Output channels unlinked; EQ Band 1 enabled",
+      "value_kind": "enum",
+      "name": "action 6: outputs.1.peq.1.type",
+      "start_unix_s": 1789825903.2189033,
+      "end_unix_s": 1789825906.8933096,
+      "captured_frames": 273,
+      "dropped_from_memory": 0,
+      "performed": true,
+      "status": "performed",
+      "polls_all_devices": 65,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789825905.201677,
+          "frame_number": 2415,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 16,
+          "hex": "00 0b 44 4a ed 2a 67 d4 fb 2a eb fd 00 ff a6 45",
+          "selector_byte_8": "fb",
+          "xor_all": "aa",
+          "xor_aa_matches": true,
+          "is_poll": false,
+          "value_10_11_hex": "eb fd",
+          "value_10_13_hex": "eb fd 00 ff",
+          "gain_centidb_candidate": 35050,
+          "gain_db_candidate": -304.86,
+          "delay_ms_candidate": 2297082.491
+        }
+      ],
+      "target_message_count": 1,
+      "target_poll_count": 60,
+      "target_missing_warning": false
+    },
+    {
+      "step_index": 7,
+      "parameter_path": "outputs.1.peq.1.type",
+      "instruction": "Return the filter TYPE from Low Pass to Bell. Press Enter once; then stop editing until capture is saved.",
+      "intended_value": "Bell",
+      "link_state_intended": "Output channels unlinked; EQ Band 1 enabled",
+      "value_kind": "enum",
+      "name": "action 7: outputs.1.peq.1.type",
+      "start_unix_s": 1789825906.8963113,
+      "end_unix_s": 1789825914.2898254,
+      "captured_frames": 542,
+      "dropped_from_memory": 0,
+      "performed": true,
+      "status": "performed",
+      "polls_all_devices": 128,
+      "nonpoll_by_ip": {
+        "169.254.247.227": 1,
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789825911.169035,
+          "frame_number": 2857,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 16,
+          "hex": "00 0b 44 4a ed 2a 67 d4 fb 2a e3 fd 00 ff 08 e3",
+          "selector_byte_8": "fb",
+          "xor_all": "aa",
+          "xor_aa_matches": true,
+          "is_poll": false,
+          "value_10_11_hex": "e3 fd",
+          "value_10_13_hex": "e3 fd 00 ff",
+          "gain_centidb_candidate": 33002,
+          "gain_db_candidate": -325.34,
+          "delay_ms_candidate": 2162864.763
+        }
+      ],
+      "target_message_count": 1,
+      "target_poll_count": 117,
+      "target_missing_warning": false
+    }
+  ],
+  "candidate_changes": [
+    {
+      "parameter_path": "outputs.1.peq.1.type",
+      "length": 16,
+      "opcode": "0xed",
+      "selector_byte_8": "fb",
+      "candidate_varying_offsets": [
+        10
+      ],
+      "observations": [
+        {
+          "intended_value": "AllPass",
+          "hex": "00 0b 44 4a ed 2a 67 d4 fb 2a e1 fd 00 ff 39 d0"
+        },
+        {
+          "intended_value": "Band Pass",
+          "hex": "00 0b 44 4a ed 2a 67 d4 fb 2a e6 fd 00 ff 1b f5"
+        },
+        {
+          "intended_value": "High Pass",
+          "hex": "00 0b 44 4a ed 2a 67 d4 fb 2a e5 fd 00 ff 68 85"
+        },
+        {
+          "intended_value": "Low Pass",
+          "hex": "00 0b 44 4a ed 2a 67 d4 fb 2a eb fd 00 ff a6 45"
+        },
+        {
+          "intended_value": "Bell",
+          "hex": "00 0b 44 4a ed 2a 67 d4 fb 2a e3 fd 00 ff 08 e3"
+        }
+      ],
+      "confidence": "candidate_only",
+      "warning": "Correlation is not an established semantic field; EQ changes may send coefficient bundles."
+    }
+  ],
+  "caveats": [
+    "All GUI settings and link states are operator-intended, not DSP readback.",
+    "Candidate values at bytes 10..13 are shown for recognition only, not assigned to unknown parameters.",
+    "Variable final two bytes are excluded from candidate parameter offset comparisons.",
+    "Byte-difference clues from a packet with embedded coefficients need independent verification.",
+    "This tool is passive: the PC GUI, not this tool, made any control changes."
+  ]
+}

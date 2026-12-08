@@ -1,0 +1,30 @@
+ADMARK INVENTORY MAPPER v1.0 -- PASSIVE
+PCAP: admark_eq_spotcheck_20260919_160517_977989.pcap; frames: 4230; parsed PC->DSP: 1027; polls: 1020
+Model selected: AD42; target 169.254.107.75 MAC b8:96:74:02:d0:7d (explicit IP; matching previously observed MAC if present)
+IMPORTANT: values, setup and link states are operator-intended, NOT GUI/DSP readback.
+Offsets are ZERO-BASED. Raw non-poll request bytes are in .analysis.json.
+
+BASELINE: target non-poll=0; by IP={}
+01. outputs.1.peq.10.frequency -> 1200; status=performed; target non-poll=2; all non-poll IPs={'169.254.107.75': 2, '169.254.247.227': 1}
+    frame#840 opcode=0xea len=44 selector[8]=7b xor=aa
+      00 27 44 4a ea 2a 6f f4 7b 2a 09 14 b5 83 c6 96 64 58 4e 2c 31 54 1e 2b 11 e9 d4 b6 4f 87 03 2a 14 54 fc 0f ea 2d 08 fd 00 ff 5c a5
+    frame#2331 opcode=0xed len=17 selector[8]=fb xor=aa
+      00 0c 44 4a ed 25 67 d6 fb 23 67 a7 fd 00 ff a9 62
+
+02. outputs.1.peq.10.frequency -> 1000; status=performed; target non-poll=1; all non-poll IPs={'169.254.107.75': 1}
+    frame#2760 opcode=0xed len=17 selector[8]=fb xor=aa
+      00 0c 44 4a ed 25 67 d6 fb 23 60 ff fd 00 ff 0b 9f
+
+03. inputs.1.peq.1.frequency -> 1200; status=performed; target non-poll=1; all non-poll IPs={'169.254.107.75': 1}
+    frame#3597 opcode=0xed len=17 selector[8]=fb xor=aa
+      00 0c 44 4a ed 25 67 d6 fb 2a 67 a7 fd 00 ff c6 04
+
+04. inputs.1.peq.1.frequency -> 1000; status=performed; target non-poll=1; all non-poll IPs={'169.254.107.75': 1, '169.254.247.227': 1}
+    frame#4021 opcode=0xed len=17 selector[8]=fb xor=aa
+      00 0c 44 4a ed 25 67 d6 fb 2a 60 ff fd 00 ff 26 bb
+
+CANDIDATE BYTE-DIFFERENCE HINTS (single-command steps only; NOT proven mappings):
+  inputs.1.peq.1.frequency: len=17 opcode=0xed selector[8]=fb varying offsets (excluding final 2)=[10, 11]
+
+NEXT: Upload this .report.txt and .analysis.json; keep the .pcap and .session.json locally.
+For pauses or resumed sessions, each run has its own PCAP; the .mapping.json groups all runs.

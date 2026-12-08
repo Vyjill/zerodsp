@@ -1,0 +1,214 @@
+{
+  "version": "0.4",
+  "pcap": "admark_decimal_20260919_140114.pcap",
+  "selected_interface": "Ethernet",
+  "pc_mac": "02:00:00:00:00:01",
+  "pc_ip": "169.254.90.203",
+  "model_selected_in_gui": "AD42",
+  "model_identity_verified": false,
+  "selected_target_ip": "169.254.107.75",
+  "target_selection_basis": "17-byte ED candidates during 1 labeled actions; tentative",
+  "capture_stats": {
+    "ethernet_frames_read": 10681,
+    "pc_to_dsp_payload_frames": 2607,
+    "flows": [
+      {
+        "dst_ip": "169.254.107.75",
+        "dst_mac": "b8:96:74:02:d0:7d",
+        "source_port": 56071,
+        "tcp_segments": 1305,
+        "overlap_bytes": 0,
+        "tcp_gap_events": 0,
+        "parsed_messages": 1305
+      },
+      {
+        "dst_ip": "169.254.247.227",
+        "dst_mac": "b8:96:74:02:a1:58",
+        "source_port": 56153,
+        "tcp_segments": 1302,
+        "overlap_bytes": 0,
+        "tcp_gap_events": 0,
+        "parsed_messages": 1302
+      }
+    ],
+    "parsed_requests": 2607,
+    "poll_requests": 2601,
+    "other_requests": 6
+  },
+  "preflight": {
+    "pc_to_apipa_dsp_tcp_payload_frames": 98,
+    "poll_candidate_frames": 98,
+    "dst_ip_counts": {
+      "169.254.107.75": 49,
+      "169.254.247.227": 49
+    },
+    "passed": true
+  },
+  "experiment_windows": [
+    {
+      "name": "IDLE baseline: no GUI modifications",
+      "channel": null,
+      "gain_db": null,
+      "start_unix_s": 1789819294.1871417,
+      "end_unix_s": 1789819297.187208,
+      "captured_frames": 401,
+      "dropped_from_memory": 0
+    },
+    {
+      "name": "AD42 Input1 -10 -> -11 dB",
+      "channel": 1,
+      "gain_db": "-11",
+      "previous_gain_db": "-10",
+      "channel_confirmed_by_user": true,
+      "gain_readback": "-11",
+      "valid_action": true,
+      "skip_reason": null,
+      "start_unix_s": 1789819350.6743078,
+      "gui_applied_unix_s": 1789819363.0978324,
+      "end_unix_s": 1789819364.0981927,
+      "captured_frames": 1781,
+      "dropped_from_memory": 0
+    }
+  ],
+  "network_inventory": [
+    {
+      "mac": "b8:96:74:02:a1:58",
+      "ips": [
+        "169.254.247.227"
+      ],
+      "has_apipa": true,
+      "tx_frames": 2691,
+      "rx_frames": 2599
+    },
+    {
+      "mac": "b8:96:74:02:d0:7d",
+      "ips": [
+        "169.254.107.75"
+      ],
+      "has_apipa": true,
+      "tx_frames": 2698,
+      "rx_frames": 2600
+    }
+  ],
+  "all_devices_action_summaries": [
+    {
+      "label": "AD42 Input1 -10 -> -11 dB",
+      "channel": 1,
+      "gain_db": "-11",
+      "channel_confirmed_by_user": true,
+      "gain_readback": "-11",
+      "valid_action": true,
+      "skip_reason": null,
+      "poll_count": 433,
+      "other_request_count": 0,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789819359.12417,
+          "frame_number": 9106,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff 08 b5",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "98 a3",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "08 b5",
+          "xor_checksum_test": {
+            "xor_all_hex": "aa",
+            "xor_aa_hypothesis_matches": true,
+            "calculated_last_byte_hex": "b5",
+            "observed_last_byte_hex": "b5"
+          }
+        }
+      ],
+      "other_requests": []
+    }
+  ],
+  "actions": [
+    {
+      "label": "AD42 Input1 -10 -> -11 dB",
+      "channel": 1,
+      "gain_db": "-11",
+      "channel_confirmed_by_user": true,
+      "gain_readback": "-11",
+      "valid_action": true,
+      "skip_reason": null,
+      "poll_count": 216,
+      "other_request_count": 0,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789819359.12417,
+          "frame_number": 9106,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff 08 b5",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "98 a3",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "08 b5",
+          "xor_checksum_test": {
+            "xor_all_hex": "aa",
+            "xor_aa_hypothesis_matches": true,
+            "calculated_last_byte_hex": "b5",
+            "observed_last_byte_hex": "b5"
+          }
+        }
+      ],
+      "other_requests": []
+    }
+  ],
+  "gain_table": [
+    {
+      "channel": 1,
+      "gain_db": "-11",
+      "observations": 1,
+      "tokens": [
+        "98 a3"
+      ],
+      "stable_across_repeats": true,
+      "trailers": [
+        "08 b5"
+      ]
+    }
+  ],
+  "endpoint_checks": [
+    {
+      "channel": 1,
+      "gain_db": "-48",
+      "proposed_bytes": "00 00",
+      "observed_bytes": [],
+      "result": "NO_VALID_OBSERVATION"
+    },
+    {
+      "channel": 1,
+      "gain_db": "12",
+      "proposed_bytes": "ff ff",
+      "observed_bytes": [],
+      "result": "NO_VALID_OBSERVATION"
+    },
+    {
+      "channel": 2,
+      "gain_db": "-48",
+      "proposed_bytes": "00 00",
+      "observed_bytes": [],
+      "result": "NO_VALID_OBSERVATION"
+    },
+    {
+      "channel": 2,
+      "gain_db": "12",
+      "proposed_bytes": "ff ff",
+      "observed_bytes": [],
+      "result": "NO_VALID_OBSERVATION"
+    }
+  ],
+  "cross_channel": []
+}

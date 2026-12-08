@@ -1,0 +1,42 @@
+ADMARK INVENTORY MAPPER v1.0 -- PASSIVE
+PCAP: admark_filter_types_output1_band1_20260919_155048_787682.pcap; frames: 3089; parsed PC->DSP: 748; polls: 738
+Model selected: AD42; target 169.254.107.75 MAC b8:96:74:02:d0:7d (explicit IP; matching previously observed MAC if present)
+IMPORTANT: values, setup and link states are operator-intended, NOT GUI/DSP readback.
+Offsets are ZERO-BASED. Raw non-poll request bytes are in .analysis.json.
+
+BASELINE: target non-poll=0; by IP={'169.254.247.227': 1}
+01. outputs.1.peq.1.type -> 'AllPass'; status=performed; target non-poll=1; all non-poll IPs={'169.254.107.75': 1}
+    frame#802 opcode=0xed len=16 selector[8]=fb xor=aa
+      00 0b 44 4a ed 2a 67 d4 fb 2a e1 fd 00 ff 39 d0
+
+02. outputs.1.peq.1.type -> 'Low Shelf'; status=performed; target non-poll=1; all non-poll IPs={'169.254.107.75': 1}
+    frame#1153 opcode=0xed len=24 selector[8]=fb xor=aa
+      00 13 44 4a ed 2a 67 d4 fb 2a e0 13 ba 81 ca 16 64 32 53 fd 00 ff 86 87
+
+03. outputs.1.peq.1.type -> 'High Shelf'; status=performed; target non-poll=2; all non-poll IPs={'169.254.107.75': 2}
+    frame#1422 opcode=0xed len=16 selector[8]=fb xor=aa
+      00 0b 44 4a ed 2a 67 d4 fb 2a e7 fd 00 ff c1 2e
+    frame#1503 opcode=0xed len=16 selector[8]=fb xor=aa
+      00 0b 44 4a ed 2a 67 d4 fb 2a e7 fd 00 ff da 35
+
+04. outputs.1.peq.1.type -> 'Band Pass'; status=performed; target non-poll=1; all non-poll IPs={'169.254.107.75': 1}
+    frame#1786 opcode=0xed len=16 selector[8]=fb xor=aa
+      00 0b 44 4a ed 2a 67 d4 fb 2a e6 fd 00 ff 1b f5
+
+05. outputs.1.peq.1.type -> 'High Pass'; status=performed; target non-poll=1; all non-poll IPs={'169.254.107.75': 1}
+    frame#2137 opcode=0xed len=16 selector[8]=fb xor=aa
+      00 0b 44 4a ed 2a 67 d4 fb 2a e5 fd 00 ff 68 85
+
+06. outputs.1.peq.1.type -> 'Low Pass'; status=performed; target non-poll=1; all non-poll IPs={'169.254.107.75': 1}
+    frame#2415 opcode=0xed len=16 selector[8]=fb xor=aa
+      00 0b 44 4a ed 2a 67 d4 fb 2a eb fd 00 ff a6 45
+
+07. outputs.1.peq.1.type -> 'Bell'; status=performed; target non-poll=1; all non-poll IPs={'169.254.247.227': 1, '169.254.107.75': 1}
+    frame#2857 opcode=0xed len=16 selector[8]=fb xor=aa
+      00 0b 44 4a ed 2a 67 d4 fb 2a e3 fd 00 ff 08 e3
+
+CANDIDATE BYTE-DIFFERENCE HINTS (single-command steps only; NOT proven mappings):
+  outputs.1.peq.1.type: len=16 opcode=0xed selector[8]=fb varying offsets (excluding final 2)=[10]
+
+NEXT: Upload this .report.txt and .analysis.json; keep the .pcap and .session.json locally.
+For pauses or resumed sessions, each run has its own PCAP; the .mapping.json groups all runs.

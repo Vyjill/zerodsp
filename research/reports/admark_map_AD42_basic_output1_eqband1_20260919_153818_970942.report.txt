@@ -1,0 +1,38 @@
+ADMARK INVENTORY MAPPER v1.0 -- PASSIVE
+PCAP: admark_map_AD42_basic_output1_eqband1_20260919_153818_970942.pcap; frames: 2753; parsed PC->DSP: 659; polls: 652
+Model selected: AD42; target 169.254.107.75 MAC b8:96:74:02:d0:7d (explicit IP; matching previously observed MAC if present)
+IMPORTANT: values, setup and link states are operator-intended, NOT GUI/DSP readback.
+Offsets are ZERO-BASED. Raw non-poll request bytes are in .analysis.json.
+
+BASELINE: target non-poll=0; by IP={}
+01. outputs.1.gain -> -11; status=performed; target non-poll=1; all non-poll IPs={'169.254.247.227': 1, '169.254.107.75': 1}
+    frame#596 opcode=0xed len=17 selector[8]=fb xor=aa
+      00 0c 44 4a ed 25 62 d7 fb 2a 98 a3 fd 00 ff e8 d5
+
+02. outputs.1.gain -> -12; status=performed; target non-poll=1; all non-poll IPs={'169.254.107.75': 1}
+    frame#914 opcode=0xed len=17 selector[8]=fb xor=aa
+      00 0c 44 4a ed 25 62 d7 fb 2a 98 47 fd 00 ff 30 e9
+
+03. outputs.1.mute -> False; status=performed; target non-poll=1; all non-poll IPs={'169.254.107.75': 1}
+    frame#1328 opcode=0xed len=16 selector[8]=fb xor=aa
+      00 0b 44 4a ed 2a 65 d9 fb 2a 63 fd 00 ff 8b ef
+
+04. outputs.1.mute -> True; status=performed; target non-poll=1; all non-poll IPs={'169.254.107.75': 1}
+    frame#1673 opcode=0xed len=16 selector[8]=fb xor=aa
+      00 0b 44 4a ed 2a 65 d9 fb 2a 62 fd 00 ff d7 b2
+
+05. outputs.1.phase_invert -> True; status=performed; target non-poll=1; all non-poll IPs={'169.254.107.75': 1}
+    frame#2099 opcode=0xed len=16 selector[8]=fb xor=aa
+      00 0b 44 4a ed 2a 6a d8 fb 2a 62 fd 00 ff 36 5d
+
+06. outputs.1.phase_invert -> False; status=performed; target non-poll=1; all non-poll IPs={'169.254.107.75': 1}
+    frame#2596 opcode=0xed len=16 selector[8]=fb xor=aa
+      00 0b 44 4a ed 2a 6a d8 fb 2a 63 fd 00 ff a4 ce
+
+CANDIDATE BYTE-DIFFERENCE HINTS (single-command steps only; NOT proven mappings):
+  outputs.1.gain: len=17 opcode=0xed selector[8]=fb varying offsets (excluding final 2)=[11]
+  outputs.1.mute: len=16 opcode=0xed selector[8]=fb varying offsets (excluding final 2)=[10]
+  outputs.1.phase_invert: len=16 opcode=0xed selector[8]=fb varying offsets (excluding final 2)=[10]
+
+NEXT: Upload this .report.txt and .analysis.json; keep the .pcap and .session.json locally.
+For pauses or resumed sessions, each run has its own PCAP; the .mapping.json groups all runs.

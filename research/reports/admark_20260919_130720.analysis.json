@@ -1,0 +1,1404 @@
+{
+  "version": "0.2",
+  "pcap_name": "admark_20260919_130720.pcap",
+  "capture_start_utc": "2026-09-19T11:08:21.313+00:00",
+  "capture_end_utc": "2026-09-19T11:10:43.573+00:00",
+  "ethernet_frames": 18782,
+  "session_note": "Loaded 5 labeled windows from admark_20260919_130720.json.",
+  "network": {
+    "pc_mac": "02:00:00:00:00:01",
+    "pc_mac_basis": "Provided by session JSON or --pc-mac.",
+    "pc_ips": [
+      [
+        "169.254.90.203",
+        18468
+      ]
+    ],
+    "devices": [
+      {
+        "mac": "b8:96:74:02:a1:58",
+        "observed_ips": [
+          [
+            "169.254.247.227",
+            9383
+          ]
+        ],
+        "tx_frames": 4786,
+        "rx_frames": 4614
+      },
+      {
+        "mac": "b8:96:74:02:d0:7d",
+        "observed_ips": [
+          [
+            "169.254.107.75",
+            9361
+          ]
+        ],
+        "tx_frames": 4774,
+        "rx_frames": 4604
+      }
+    ],
+    "model_assignment": "Unknown: no model-identification response decoded."
+  },
+  "windows": [
+    {
+      "name": "IDLE baseline",
+      "start": 1789816101.579001,
+      "end": 1789816109.5797555
+    },
+    {
+      "name": "AD42 input1 -10 to -11 dB",
+      "start": 1789816164.8211842,
+      "end": 1789816174.3017478
+    },
+    {
+      "name": "AD42 input1 -11 to -12 dB",
+      "start": 1789816191.0204895,
+      "end": 1789816197.4101515
+    },
+    {
+      "name": "AD42 input1 -12 to -10 dB",
+      "start": 1789816201.7385418,
+      "end": 1789816207.0048935
+    },
+    {
+      "name": "AD442 input1 -10 to -11 dB",
+      "start": 1789816237.8980398,
+      "end": 1789816243.560868
+    }
+  ],
+  "payload_families": {
+    "families_total": 33,
+    "tcp_retransmission_segments_skipped": 6,
+    "most_frequent_families": [
+      {
+        "device_mac": "b8:96:74:02:a1:58",
+        "signature": "DSP->PC TCP:50675 len=6 prefix=00 00 00 00 00",
+        "count": 2313,
+        "unique_payloads": 1,
+        "baseline_count": 131,
+        "baseline_rate_per_s": 16.3735,
+        "window_counts": [
+          131,
+          154,
+          105,
+          85,
+          93
+        ],
+        "recurring_candidate": true,
+        "variable_byte_offsets": [],
+        "median_interarrival_s": 0.0611,
+        "counter_xor_candidate": null,
+        "first_hex": "00 00 00 00 00 00",
+        "first_timestamp": 1789816101.329317
+      },
+      {
+        "device_mac": "b8:96:74:02:d0:7d",
+        "signature": "DSP->PC TCP:50675 len=6 prefix=00 00 00 00 00",
+        "count": 2307,
+        "unique_payloads": 1,
+        "baseline_count": 129,
+        "baseline_rate_per_s": 16.1235,
+        "window_counts": [
+          129,
+          154,
+          103,
+          86,
+          91
+        ],
+        "recurring_candidate": true,
+        "variable_byte_offsets": [],
+        "median_interarrival_s": 0.0611,
+        "counter_xor_candidate": null,
+        "first_hex": "00 00 00 00 00 00",
+        "first_timestamp": 1789816101.329317
+      },
+      {
+        "device_mac": "b8:96:74:02:a1:58",
+        "signature": "PC->DSP TCP:50675 len=9 prefix=00 04 44 4a fd",
+        "count": 2306,
+        "unique_payloads": 254,
+        "baseline_count": 130,
+        "baseline_rate_per_s": 16.2485,
+        "window_counts": [
+          130,
+          154,
+          104,
+          85,
+          92
+        ],
+        "recurring_candidate": true,
+        "variable_byte_offsets": [
+          7,
+          8
+        ],
+        "median_interarrival_s": 0.0611,
+        "counter_xor_candidate": {
+          "first_7_bytes": "00 04 44 4a fd 00 ff",
+          "xor_constant": "0xa2",
+          "xor_support": [
+            2306,
+            2306
+          ],
+          "plus_one_counter_transition_fraction": 0.992,
+          "counter_candidate_byte_offset": 7,
+          "xor_related_byte_offset": 8
+        },
+        "first_hex": "00 04 44 4a fd 00 ff f5 57",
+        "first_timestamp": 1789816101.329145
+      },
+      {
+        "device_mac": "b8:96:74:02:d0:7d",
+        "signature": "PC->DSP TCP:50675 len=9 prefix=00 04 44 4a fd",
+        "count": 2299,
+        "unique_payloads": 254,
+        "baseline_count": 129,
+        "baseline_rate_per_s": 16.1235,
+        "window_counts": [
+          129,
+          154,
+          102,
+          85,
+          91
+        ],
+        "recurring_candidate": true,
+        "variable_byte_offsets": [
+          7,
+          8
+        ],
+        "median_interarrival_s": 0.0611,
+        "counter_xor_candidate": {
+          "first_7_bytes": "00 04 44 4a fd 00 ff",
+          "xor_constant": "0xa2",
+          "xor_support": [
+            2299,
+            2299
+          ],
+          "plus_one_counter_transition_fraction": 0.993,
+          "counter_candidate_byte_offset": 7,
+          "xor_related_byte_offset": 8
+        },
+        "first_hex": "00 04 44 4a fd 00 ff 8b 29",
+        "first_timestamp": 1789816101.329189
+      },
+      {
+        "device_mac": "b8:96:74:02:a1:58",
+        "signature": "DSP->PC TCP:50675 len=41 prefix=44 44 57 00 00",
+        "count": 2124,
+        "unique_payloads": 2124,
+        "baseline_count": 122,
+        "baseline_rate_per_s": 15.2486,
+        "window_counts": [
+          122,
+          144,
+          95,
+          80,
+          85
+        ],
+        "recurring_candidate": true,
+        "variable_byte_offsets": [
+          7,
+          12,
+          13,
+          14,
+          15,
+          18,
+          19,
+          20,
+          21,
+          36,
+          37,
+          38,
+          40
+        ],
+        "median_interarrival_s": 0.0612,
+        "counter_xor_candidate": null,
+        "first_hex": "44 44 57 00 00 00 00 f5 00 1f e8 2b d2 67 d4 9a 61 11 27 11 40 01 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 11 c1 31 5a 80",
+        "first_timestamp": 1789816101.331321
+      },
+      {
+        "device_mac": "b8:96:74:02:d0:7d",
+        "signature": "DSP->PC TCP:50675 len=41 prefix=44 44 57 00 00",
+        "count": 2106,
+        "unique_payloads": 2106,
+        "baseline_count": 120,
+        "baseline_rate_per_s": 14.9986,
+        "window_counts": [
+          120,
+          139,
+          90,
+          79,
+          84
+        ],
+        "recurring_candidate": true,
+        "variable_byte_offsets": [
+          7,
+          12,
+          13,
+          14,
+          15,
+          18,
+          19,
+          20,
+          21,
+          36,
+          37,
+          38,
+          40
+        ],
+        "median_interarrival_s": 0.0612,
+        "counter_xor_candidate": null,
+        "first_hex": "44 44 57 00 00 00 00 8b 00 1f e8 2b c7 78 cb 84 61 11 25 13 6e 33 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 1b 57 17 5a 2d",
+        "first_timestamp": 1789816101.330911
+      },
+      {
+        "device_mac": "b8:96:74:02:d0:7d",
+        "signature": "DSP->PC TCP:50675 len=47 prefix=44 44 57 00 00",
+        "count": 111,
+        "unique_payloads": 111,
+        "baseline_count": 5,
+        "baseline_rate_per_s": 0.6249,
+        "window_counts": [
+          5,
+          8,
+          4,
+          4,
+          3
+        ],
+        "recurring_candidate": false,
+        "variable_byte_offsets": [
+          7,
+          12,
+          13,
+          14,
+          15,
+          18,
+          19,
+          20,
+          21,
+          36,
+          37,
+          38,
+          39,
+          41,
+          42,
+          43,
+          44,
+          46
+        ],
+        "median_interarrival_s": 2.3717,
+        "counter_xor_candidate": null,
+        "first_hex": "44 44 57 00 00 00 00 9b 00 25 e8 2b c4 78 d5 85 61 11 25 13 6d 30 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 03 24 99 42 fd be ce dd 16 24 1d",
+        "first_timestamp": 1789816102.309335
+      },
+      {
+        "device_mac": "b8:96:74:02:a1:58",
+        "signature": "DSP->PC TCP:50675 len=47 prefix=44 44 57 00 00",
+        "count": 111,
+        "unique_payloads": 111,
+        "baseline_count": 6,
+        "baseline_rate_per_s": 0.7499,
+        "window_counts": [
+          6,
+          8,
+          4,
+          4,
+          4
+        ],
+        "recurring_candidate": true,
+        "variable_byte_offsets": [
+          7,
+          12,
+          13,
+          14,
+          15,
+          18,
+          19,
+          20,
+          21,
+          36,
+          37,
+          38,
+          39,
+          41,
+          42,
+          43,
+          44,
+          46
+        ],
+        "median_interarrival_s": 1.2264,
+        "counter_xor_candidate": null,
+        "first_hex": "44 44 57 00 00 00 00 0f 00 25 e8 2b d2 78 d4 84 61 11 24 12 40 01 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 03 1b 3a 42 fd be ce dd 16 24 8b",
+        "first_timestamp": 1789816102.741318
+      },
+      {
+        "device_mac": "b8:96:74:02:a1:58",
+        "signature": "DSP->PC TCP:50675 len=12 prefix=44 44 57 00 00",
+        "count": 45,
+        "unique_payloads": 43,
+        "baseline_count": 1,
+        "baseline_rate_per_s": 0.125,
+        "window_counts": [
+          1,
+          2,
+          4,
+          1,
+          2
+        ],
+        "recurring_candidate": false,
+        "variable_byte_offsets": [
+          7
+        ],
+        "median_interarrival_s": 2.7466,
+        "counter_xor_candidate": null,
+        "first_hex": "44 44 57 00 00 00 00 fc 00 02 e0 f8",
+        "first_timestamp": 1789816101.687079
+      },
+      {
+        "device_mac": "b8:96:74:02:d0:7d",
+        "signature": "DSP->PC TCP:50675 len=12 prefix=44 44 57 00 00",
+        "count": 33,
+        "unique_payloads": 31,
+        "baseline_count": 2,
+        "baseline_rate_per_s": 0.25,
+        "window_counts": [
+          2,
+          3,
+          1,
+          1,
+          1
+        ],
+        "recurring_candidate": false,
+        "variable_byte_offsets": [
+          7
+        ],
+        "median_interarrival_s": 3.3754,
+        "counter_xor_candidate": null,
+        "first_hex": "44 44 57 00 00 00 00 c7 00 02 e0 f8",
+        "first_timestamp": 1789816105.022097
+      },
+      {
+        "device_mac": "b8:96:74:02:d0:7d",
+        "signature": "DSP->PC TCP:50675 len=39 prefix=44 44 57 00 00",
+        "count": 23,
+        "unique_payloads": 23,
+        "baseline_count": 0,
+        "baseline_rate_per_s": 0.0,
+        "window_counts": [
+          0,
+          0,
+          5,
+          0,
+          0
+        ],
+        "recurring_candidate": false,
+        "variable_byte_offsets": [
+          7,
+          12,
+          13,
+          14,
+          15,
+          18,
+          19,
+          20,
+          21,
+          36,
+          37,
+          38
+        ],
+        "median_interarrival_s": 0.0637,
+        "counter_xor_candidate": null,
+        "first_hex": "44 44 57 00 00 00 00 92 00 1d 01 06 a3 ae b0 af 02 06 97 97 a7 a6 07 06 00 00 00 00 08 06 00 00 00 00 12 05 20 00 00",
+        "first_timestamp": 1789816164.506233
+      },
+      {
+        "device_mac": "b8:96:74:02:d0:7d",
+        "signature": "DSP->PC TCP:50675 len=51 prefix=44 44 57 00 00",
+        "count": 21,
+        "unique_payloads": 21,
+        "baseline_count": 2,
+        "baseline_rate_per_s": 0.25,
+        "window_counts": [
+          2,
+          4,
+          2,
+          1,
+          2
+        ],
+        "recurring_candidate": false,
+        "variable_byte_offsets": [
+          7,
+          12,
+          13,
+          14,
+          15,
+          18,
+          19,
+          20,
+          21,
+          36,
+          37,
+          38,
+          42,
+          47,
+          48,
+          50
+        ],
+        "median_interarrival_s": 3.1889,
+        "counter_xor_candidate": null,
+        "first_hex": "44 44 57 00 00 00 00 da 00 29 e8 2b c6 79 d5 84 61 11 25 13 6d 33 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 15 c1 ab 56 f1 0c 13 22 e9 2d 62 d7 ... (+3 bytes)",
+        "first_timestamp": 1789816106.201381
+      },
+      {
+        "device_mac": "b8:96:74:02:a1:58",
+        "signature": "DSP->PC TCP:50675 len=51 prefix=44 44 57 00 00",
+        "count": 16,
+        "unique_payloads": 16,
+        "baseline_count": 0,
+        "baseline_rate_per_s": 0.0,
+        "window_counts": [
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "recurring_candidate": false,
+        "variable_byte_offsets": [
+          7,
+          12,
+          13,
+          14,
+          15,
+          18,
+          19,
+          21,
+          36,
+          37,
+          38,
+          48,
+          50
+        ],
+        "median_interarrival_s": 2.4238,
+        "counter_xor_candidate": null,
+        "first_hex": "44 44 57 00 00 00 00 27 00 29 e8 2b d3 67 d4 84 61 11 25 13 40 01 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 2d 40 17 56 f1 0c 13 22 e9 2d 62 d7 ... (+3 bytes)",
+        "first_timestamp": 1789816119.867017
+      },
+      {
+        "device_mac": "b8:96:74:02:a1:58",
+        "signature": "DSP->PC TCP:50675 len=39 prefix=44 44 57 00 00",
+        "count": 6,
+        "unique_payloads": 6,
+        "baseline_count": 0,
+        "baseline_rate_per_s": 0.0,
+        "window_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "recurring_candidate": false,
+        "variable_byte_offsets": [
+          7,
+          36,
+          37,
+          38
+        ],
+        "median_interarrival_s": 0.0595,
+        "counter_xor_candidate": null,
+        "first_hex": "44 44 57 00 00 00 00 a3 00 1d 01 06 a5 a6 af af 02 06 92 90 88 97 07 06 00 00 00 00 08 06 00 00 00 00 12 05 0d 82 5f",
+        "first_timestamp": 1789816236.91748
+      },
+      {
+        "device_mac": "b8:96:74:02:a1:58",
+        "signature": "PC->DSP TCP:50675 len=44 prefix=00 27 44 4a ea",
+        "count": 5,
+        "unique_payloads": 5,
+        "baseline_count": 1,
+        "baseline_rate_per_s": 0.125,
+        "window_counts": [
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "recurring_candidate": false,
+        "variable_byte_offsets": [
+          42,
+          43
+        ],
+        "median_interarrival_s": 30.0542,
+        "counter_xor_candidate": null,
+        "first_hex": "00 27 44 4a ea 2a 6f f4 7b 2a 09 14 b5 83 c6 96 64 58 4e 2c 31 54 1e 2b 11 e9 d4 b6 4f 87 03 2a 14 54 fc 0f ea 2d 08 fd 00 ff fb 02",
+        "first_timestamp": 1789816101.66506
+      },
+      {
+        "device_mac": "b8:96:74:02:d0:7d",
+        "signature": "PC->DSP TCP:50675 len=17 prefix=00 0c 44 4a ed",
+        "count": 5,
+        "unique_payloads": 5,
+        "baseline_count": 0,
+        "baseline_rate_per_s": 0.0,
+        "window_counts": [
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "recurring_candidate": false,
+        "variable_byte_offsets": [
+          10,
+          11,
+          15,
+          16
+        ],
+        "median_interarrival_s": 9.3114,
+        "counter_xor_candidate": null,
+        "first_hex": "00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff 50 ed",
+        "first_timestamp": 1789816160.397026
+      },
+      {
+        "device_mac": "b8:96:74:02:d0:7d",
+        "signature": "DSP->PC TCP:50675 len=49 prefix=44 44 57 00 00",
+        "count": 5,
+        "unique_payloads": 5,
+        "baseline_count": 0,
+        "baseline_rate_per_s": 0.0,
+        "window_counts": [
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "recurring_candidate": false,
+        "variable_byte_offsets": [
+          7,
+          12,
+          13,
+          14,
+          15,
+          18,
+          19,
+          20,
+          21,
+          36,
+          37,
+          38,
+          45,
+          46,
+          48
+        ],
+        "median_interarrival_s": 9.3072,
+        "counter_xor_candidate": null,
+        "first_hex": "44 44 57 00 00 00 00 50 00 27 e8 2b c7 79 d5 87 61 11 25 13 6d 32 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 07 0f 9e 56 f3 01 36 22 e9 d6 d6 de ... (+1 bytes)",
+        "first_timestamp": 1789816160.398784
+      },
+      {
+        "device_mac": "b8:96:74:02:a1:58",
+        "signature": "DSP->PC TCP:50675 len=60 prefix=44 44 57 00 00",
+        "count": 4,
+        "unique_payloads": 4,
+        "baseline_count": 1,
+        "baseline_rate_per_s": 0.125,
+        "window_counts": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "recurring_candidate": false,
+        "variable_byte_offsets": [
+          7
+        ],
+        "median_interarrival_s": 30.0624,
+        "counter_xor_candidate": null,
+        "first_hex": "44 44 57 00 00 00 00 fb 00 32 ec 27 6f f2 7b 2a 63 17 b2 8a cd 9c 69 11 4d 2b 36 5a 6f 2a 7e ed d4 bf 41 85 03 45 10 54 f5 00 36 22 ec 2a 65 d9 ... (+12 bytes)",
+        "first_timestamp": 1789816101.666936
+      },
+      {
+        "device_mac": "b8:96:74:02:d0:7d",
+        "signature": "DSP->PC TCP:50675 len=57 prefix=44 44 57 00 00",
+        "count": 3,
+        "unique_payloads": 3,
+        "baseline_count": 1,
+        "baseline_rate_per_s": 0.125,
+        "window_counts": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "recurring_candidate": false,
+        "variable_byte_offsets": [
+          7,
+          13,
+          14,
+          15,
+          18,
+          19,
+          20,
+          21,
+          38,
+          54,
+          56
+        ],
+        "median_interarrival_s": 67.6924,
+        "counter_xor_candidate": null,
+        "first_hex": "44 44 57 00 00 00 00 c4 00 2f e8 2b c7 78 d5 84 61 11 24 12 6d 33 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 02 0e af 40 fd 01 36 20 f9 28 68 da ... (+9 bytes)",
+        "first_timestamp": 1789816104.837405
+      },
+      {
+        "device_mac": "b8:96:74:02:d0:7d",
+        "signature": "PC->DSP TCP:50675 len=44 prefix=00 27 44 4a ea",
+        "count": 3,
+        "unique_payloads": 3,
+        "baseline_count": 0,
+        "baseline_rate_per_s": 0.0,
+        "window_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "recurring_candidate": false,
+        "variable_byte_offsets": [
+          42,
+          43
+        ],
+        "median_interarrival_s": 55.4173,
+        "counter_xor_candidate": null,
+        "first_hex": "00 27 44 4a ea 2a 6f f4 7b 2a 09 14 b5 83 c6 96 64 58 4e 2c 31 54 1e 2b 11 e9 d4 b6 4f 87 03 2a 14 54 fc 0f ea 2d 08 fd 00 ff f7 0e",
+        "first_timestamp": 1789816123.62334
+      },
+      {
+        "device_mac": "b8:96:74:02:d0:7d",
+        "signature": "DSP->PC TCP:50675 len=60 prefix=44 44 57 00 00",
+        "count": 3,
+        "unique_payloads": 3,
+        "baseline_count": 0,
+        "baseline_rate_per_s": 0.0,
+        "window_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "recurring_candidate": false,
+        "variable_byte_offsets": [
+          7
+        ],
+        "median_interarrival_s": 55.4173,
+        "counter_xor_candidate": null,
+        "first_hex": "44 44 57 00 00 00 00 f7 00 32 ec 27 6f f2 7b 2a 63 17 b2 93 cd 9c 69 11 4d 2b 36 5a 68 2a 7e ed d4 bf 41 85 03 45 10 54 f5 00 36 22 ec 2a 65 d9 ... (+12 bytes)",
+        "first_timestamp": 1789816123.625184
+      },
+      {
+        "device_mac": "b8:96:74:02:d0:7d",
+        "signature": "PC->DSP TCP:50675 len=18 prefix=00 04 44 4a fd",
+        "count": 2,
+        "unique_payloads": 1,
+        "baseline_count": 0,
+        "baseline_rate_per_s": 0.0,
+        "window_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "recurring_candidate": false,
+        "variable_byte_offsets": [],
+        "median_interarrival_s": 0.0478,
+        "counter_xor_candidate": null,
+        "first_hex": "00 04 44 4a fd 00 ff a9 0b 00 04 44 4a fd 00 ff a9 0b",
+        "first_timestamp": 1789816134.612202
+      },
+      {
+        "device_mac": "b8:96:74:02:d0:7d",
+        "signature": "DSP->PC TCP:50675 len=61 prefix=44 44 57 00 00",
+        "count": 2,
+        "unique_payloads": 2,
+        "baseline_count": 0,
+        "baseline_rate_per_s": 0.0,
+        "window_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "recurring_candidate": false,
+        "variable_byte_offsets": [
+          7,
+          12,
+          14,
+          15,
+          18,
+          19,
+          20,
+          21,
+          36,
+          37,
+          38,
+          60
+        ],
+        "median_interarrival_s": 19.4585,
+        "counter_xor_candidate": null,
+        "first_hex": "44 44 57 00 00 00 00 29 00 33 e8 2b c1 78 cb 87 61 11 2a 1c 6f 32 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 19 40 17 56 f1 0c 13 22 e9 2d 62 d7 ... (+13 bytes)",
+        "first_timestamp": 1789816189.3154
+      },
+      {
+        "device_mac": "b8:96:74:02:a1:58",
+        "signature": "DSP->PC TCP:50675 len=57 prefix=44 44 57 00 00",
+        "count": 2,
+        "unique_payloads": 2,
+        "baseline_count": 0,
+        "baseline_rate_per_s": 0.0,
+        "window_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "recurring_candidate": false,
+        "variable_byte_offsets": [
+          7,
+          14,
+          18,
+          19,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          51,
+          53,
+          54,
+          56
+        ],
+        "median_interarrival_s": 21.0514,
+        "counter_xor_candidate": null,
+        "first_hex": "44 44 57 00 00 00 00 f5 00 2f e8 2b d3 67 cb 85 61 11 2b 1d 40 0e 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 03 1b 04 42 fd be ce dd 16 28 68 da ... (+9 bytes)",
+        "first_timestamp": 1789816210.753823
+      },
+      {
+        "device_mac": "b8:96:74:02:a1:58",
+        "signature": "PC->DSP TCP:50675 len=18 prefix=00 04 44 4a fd",
+        "count": 1,
+        "unique_payloads": 1,
+        "baseline_count": 0,
+        "baseline_rate_per_s": 0.0,
+        "window_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "recurring_candidate": false,
+        "variable_byte_offsets": [],
+        "median_interarrival_s": null,
+        "counter_xor_candidate": null,
+        "first_hex": "00 04 44 4a fd 00 ff 06 a4 00 04 44 4a fd 00 ff 06 a4",
+        "first_timestamp": 1789816133.655045
+      },
+      {
+        "device_mac": "b8:96:74:02:a1:58",
+        "signature": "DSP->PC TCP:50675 len=50 prefix=44 44 57 00 00",
+        "count": 1,
+        "unique_payloads": 1,
+        "baseline_count": 0,
+        "baseline_rate_per_s": 0.0,
+        "window_counts": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "recurring_candidate": false,
+        "variable_byte_offsets": [],
+        "median_interarrival_s": null,
+        "counter_xor_candidate": null,
+        "first_hex": "44 44 57 00 00 00 00 bf 00 28 ec 27 6f f4 7b 2a 63 17 c2 85 cd 91 63 3c 4d 2b 36 5f 18 2c 75 eb d3 b1 44 82 04 4e 15 53 fb 04 31 25 e7 2e 62 d7 ... (+2 bytes)",
+        "first_timestamp": 1789816191.79607
+      },
+      {
+        "device_mac": "b8:96:74:02:a1:58",
+        "signature": "PC->DSP TCP:50675 len=25 prefix=00 14 44 4a ed",
+        "count": 1,
+        "unique_payloads": 1,
+        "baseline_count": 0,
+        "baseline_rate_per_s": 0.0,
+        "window_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "recurring_candidate": false,
+        "variable_byte_offsets": [],
+        "median_interarrival_s": null,
+        "counter_xor_candidate": null,
+        "first_hex": "00 14 44 4a ed 25 62 d7 7b 2a 9f 0f b6 8c c8 96 65 32 b1 33 fd 00 ff 50 ef",
+        "first_timestamp": 1789816231.803343
+      },
+      {
+        "device_mac": "b8:96:74:02:a1:58",
+        "signature": "DSP->PC TCP:50675 len=43 prefix=44 44 57 00 00",
+        "count": 1,
+        "unique_payloads": 1,
+        "baseline_count": 0,
+        "baseline_rate_per_s": 0.0,
+        "window_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "recurring_candidate": false,
+        "variable_byte_offsets": [],
+        "median_interarrival_s": null,
+        "counter_xor_candidate": null,
+        "first_hex": "44 44 57 00 00 00 00 51 00 21 ec 2a 65 d9 7a 2a 63 12 b5 8c c7 97 64 32 48 2c 3c 43 1e 29 7a ef d9 b3 49 84 03 40 17 53 fb 08 fa",
+        "first_timestamp": 1789816231.834138
+      },
+      {
+        "device_mac": "b8:96:74:02:a1:58",
+        "signature": "PC->DSP TCP:50675 len=16 prefix=00 0b 44 4a ed",
+        "count": 1,
+        "unique_payloads": 1,
+        "baseline_count": 0,
+        "baseline_rate_per_s": 0.0,
+        "window_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "recurring_candidate": false,
+        "variable_byte_offsets": [],
+        "median_interarrival_s": null,
+        "counter_xor_candidate": null,
+        "first_hex": "00 0b 44 4a ed 2a 68 ce 7b 28 63 fd 00 ff 6a 96",
+        "first_timestamp": 1789816233.366328
+      },
+      {
+        "device_mac": "b8:96:74:02:a1:58",
+        "signature": "DSP->PC TCP:50675 len=48 prefix=44 44 57 00 00",
+        "count": 1,
+        "unique_payloads": 1,
+        "baseline_count": 0,
+        "baseline_rate_per_s": 0.0,
+        "window_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "recurring_candidate": false,
+        "variable_byte_offsets": [],
+        "median_interarrival_s": null,
+        "counter_xor_candidate": null,
+        "first_hex": "44 44 57 00 00 00 00 6a 00 26 e8 2b c4 70 cb 84 61 11 22 10 40 0e 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 35 40 17 56 fc 0b 2f 22 eb 2d 6b 37",
+        "first_timestamp": 1789816233.368166
+      }
+    ]
+  },
+  "actions": [
+    {
+      "name": "AD42 input1 -10 to -11 dB",
+      "start": 1789816164.8211842,
+      "end": 1789816174.3017478,
+      "duration_seconds": 9.480563640594482,
+      "candidates_by_device": {
+        "b8:96:74:02:a1:58": {
+          "requests": [],
+          "responses": [
+            {
+              "device_mac": "b8:96:74:02:a1:58",
+              "signature": "DSP->PC TCP:50675 len=12 prefix=44 44 57 00 00",
+              "count_in_step": 2,
+              "baseline_count": 1,
+              "baseline_expected_for_step": 1.19,
+              "score": 0.9153,
+              "examples": [
+                {
+                  "t_after_step_s": 3.011,
+                  "frame_number": 8782,
+                  "hex": "44 44 57 00 00 00 00 36 00 02 e0 f8",
+                  "length": 12
+                },
+                {
+                  "t_after_step_s": 6.674,
+                  "frame_number": 9268,
+                  "hex": "44 44 57 00 00 00 00 72 00 02 e0 f8",
+                  "length": 12
+                }
+              ],
+              "variable_byte_offsets_familywide": [
+                7
+              ]
+            }
+          ]
+        },
+        "b8:96:74:02:d0:7d": {
+          "requests": [],
+          "responses": [
+            {
+              "device_mac": "b8:96:74:02:d0:7d",
+              "signature": "DSP->PC TCP:50675 len=51 prefix=44 44 57 00 00",
+              "count_in_step": 4,
+              "baseline_count": 2,
+              "baseline_expected_for_step": 2.37,
+              "score": 1.1869,
+              "examples": [
+                {
+                  "t_after_step_s": 0.045,
+                  "frame_number": 8390,
+                  "hex": "44 44 57 00 00 00 00 98 00 29 e8 2b c6 67 ca 9a 61 11 2a 1c 6f 31 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 2f 40 17 56 f1 0c 15 22 e9 2d 62 a0 7a 23 c3",
+                  "length": 51
+                },
+                {
+                  "t_after_step_s": 0.29,
+                  "frame_number": 8422,
+                  "hex": "44 44 57 00 00 00 00 9c 00 29 e8 2b c6 79 d5 84 61 11 24 12 6c 33 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 37 40 17 56 f1 0c 13 22 e9 2d 62 d7 6c 23 a2",
+                  "length": 51
+                },
+                {
+                  "t_after_step_s": 4.063,
+                  "frame_number": 8921,
+                  "hex": "44 44 57 00 00 00 00 d9 00 29 e8 2b c6 78 d4 85 61 11 25 13 6e 30 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 12 40 17 56 f1 0c 13 22 e9 2d 62 d7 63 23 88",
+                  "length": 51
+                }
+              ],
+              "variable_byte_offsets_familywide": [
+                7,
+                12,
+                13,
+                14,
+                15,
+                18,
+                19,
+                20,
+                21,
+                36,
+                37,
+                38,
+                42,
+                47,
+                48,
+                50
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "AD42 input1 -11 to -12 dB",
+      "start": 1789816191.0204895,
+      "end": 1789816197.4101515,
+      "duration_seconds": 6.389662027359009,
+      "candidates_by_device": {
+        "b8:96:74:02:a1:58": {
+          "requests": [
+            {
+              "device_mac": "b8:96:74:02:a1:58",
+              "signature": "PC->DSP TCP:50675 len=44 prefix=00 27 44 4a ea",
+              "count_in_step": 1,
+              "baseline_count": 1,
+              "baseline_expected_for_step": 0.8,
+              "score": 0.556,
+              "examples": [
+                {
+                  "t_after_step_s": 0.774,
+                  "frame_number": 11950,
+                  "hex": "00 27 44 4a ea 2a 6f f4 7b 2a 09 14 b5 83 c6 96 64 58 4e 2c 31 54 1e 2b 11 e9 d4 b6 4f 87 03 2a 14 54 fc 0f ea 2d 08 fd 00 ff bf 46",
+                  "length": 44
+                }
+              ],
+              "variable_byte_offsets_familywide": [
+                42,
+                43
+              ]
+            }
+          ],
+          "responses": [
+            {
+              "device_mac": "b8:96:74:02:a1:58",
+              "signature": "DSP->PC TCP:50675 len=50 prefix=44 44 57 00 00",
+              "count_in_step": 1,
+              "baseline_count": 0,
+              "baseline_expected_for_step": 0.0,
+              "score": 3.0,
+              "examples": [
+                {
+                  "t_after_step_s": 0.776,
+                  "frame_number": 11952,
+                  "hex": "44 44 57 00 00 00 00 bf 00 28 ec 27 6f f4 7b 2a 63 17 c2 85 cd 91 63 3c 4d 2b 36 5f 18 2c 75 eb d3 b1 44 82 04 4e 15 53 fb 04 31 25 e7 2e 62 d7 72 af",
+                  "length": 50
+                }
+              ],
+              "variable_byte_offsets_familywide": []
+            }
+          ]
+        },
+        "b8:96:74:02:d0:7d": {
+          "requests": [
+            {
+              "device_mac": "b8:96:74:02:d0:7d",
+              "signature": "PC->DSP TCP:50675 len=17 prefix=00 0c 44 4a ed",
+              "count_in_step": 1,
+              "baseline_count": 0,
+              "baseline_expected_for_step": 0.0,
+              "score": 3.0,
+              "examples": [
+                {
+                  "t_after_step_s": 2.84,
+                  "frame_number": 12223,
+                  "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 98 47 fd 00 ff 73 2a",
+                  "length": 17
+                }
+              ],
+              "variable_byte_offsets_familywide": [
+                10,
+                11,
+                15,
+                16
+              ]
+            }
+          ],
+          "responses": [
+            {
+              "device_mac": "b8:96:74:02:d0:7d",
+              "signature": "DSP->PC TCP:50675 len=39 prefix=44 44 57 00 00",
+              "count_in_step": 5,
+              "baseline_count": 0,
+              "baseline_expected_for_step": 0.0,
+              "score": 7.0,
+              "examples": [
+                {
+                  "t_after_step_s": 6.121,
+                  "frame_number": 12653,
+                  "hex": "44 44 57 00 00 00 00 a7 00 1d 01 06 a2 ae ae ad 02 06 95 95 a5 a4 07 06 00 00 00 00 08 06 00 00 00 00 12 05 24 00 00",
+                  "length": 39
+                },
+                {
+                  "t_after_step_s": 6.181,
+                  "frame_number": 12661,
+                  "hex": "44 44 57 00 00 00 00 a8 00 1d 01 06 a2 ae ae ad 02 06 95 95 a5 a4 07 06 00 00 00 00 08 06 00 00 00 00 12 05 26 00 00",
+                  "length": 39
+                },
+                {
+                  "t_after_step_s": 6.241,
+                  "frame_number": 12670,
+                  "hex": "44 44 57 00 00 00 00 a9 00 1d 01 06 a2 ae ae ad 02 06 95 95 a5 a4 07 06 00 00 00 00 08 06 00 00 00 00 12 05 28 00 00",
+                  "length": 39
+                }
+              ],
+              "variable_byte_offsets_familywide": [
+                7,
+                12,
+                13,
+                14,
+                15,
+                18,
+                19,
+                20,
+                21,
+                36,
+                37,
+                38
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "AD42 input1 -12 to -10 dB",
+      "start": 1789816201.7385418,
+      "end": 1789816207.0048935,
+      "duration_seconds": 5.266351699829102,
+      "candidates_by_device": {
+        "b8:96:74:02:a1:58": {
+          "requests": [],
+          "responses": [
+            {
+              "device_mac": "b8:96:74:02:a1:58",
+              "signature": "DSP->PC TCP:50675 len=12 prefix=44 44 57 00 00",
+              "count_in_step": 1,
+              "baseline_count": 1,
+              "baseline_expected_for_step": 0.66,
+              "score": 0.603,
+              "examples": [
+                {
+                  "t_after_step_s": 4.371,
+                  "frame_number": 13840,
+                  "hex": "44 44 57 00 00 00 00 aa 00 02 e0 f8",
+                  "length": 12
+                }
+              ],
+              "variable_byte_offsets_familywide": [
+                7
+              ]
+            }
+          ]
+        },
+        "b8:96:74:02:d0:7d": {
+          "requests": [
+            {
+              "device_mac": "b8:96:74:02:d0:7d",
+              "signature": "PC->DSP TCP:50675 len=17 prefix=00 0c 44 4a ed",
+              "count_in_step": 1,
+              "baseline_count": 0,
+              "baseline_expected_for_step": 0.0,
+              "score": 3.0,
+              "examples": [
+                {
+                  "t_after_step_s": 2.697,
+                  "frame_number": 13619,
+                  "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 9f 0f fd 00 ff 20 36",
+                  "length": 17
+                }
+              ],
+              "variable_byte_offsets_familywide": [
+                10,
+                11,
+                15,
+                16
+              ]
+            }
+          ],
+          "responses": [
+            {
+              "device_mac": "b8:96:74:02:d0:7d",
+              "signature": "DSP->PC TCP:50675 len=49 prefix=44 44 57 00 00",
+              "count_in_step": 1,
+              "baseline_count": 0,
+              "baseline_expected_for_step": 0.0,
+              "score": 3.0,
+              "examples": [
+                {
+                  "t_after_step_s": 2.698,
+                  "frame_number": 13621,
+                  "hex": "44 44 57 00 00 00 00 20 00 27 e8 2b c0 78 d5 85 61 11 26 10 6d 30 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 1d 40 17 56 f3 01 36 22 e9 d1 7a de 4d",
+                  "length": 49
+                }
+              ],
+              "variable_byte_offsets_familywide": [
+                7,
+                12,
+                13,
+                14,
+                15,
+                18,
+                19,
+                20,
+                21,
+                36,
+                37,
+                38,
+                45,
+                46,
+                48
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "AD442 input1 -10 to -11 dB",
+      "start": 1789816237.8980398,
+      "end": 1789816243.560868,
+      "duration_seconds": 5.662828207015991,
+      "candidates_by_device": {
+        "b8:96:74:02:a1:58": {
+          "requests": [
+            {
+              "device_mac": "b8:96:74:02:a1:58",
+              "signature": "PC->DSP TCP:50675 len=17 prefix=00 0c 44 4a ed",
+              "count_in_step": 1,
+              "baseline_count": 0,
+              "baseline_expected_for_step": 0.0,
+              "score": 3.0,
+              "examples": [
+                {
+                  "t_after_step_s": 2.645,
+                  "frame_number": 18386,
+                  "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff de 63",
+                  "length": 17
+                }
+              ],
+              "variable_byte_offsets_familywide": []
+            }
+          ],
+          "responses": [
+            {
+              "device_mac": "b8:96:74:02:a1:58",
+              "signature": "DSP->PC TCP:50675 len=49 prefix=44 44 57 00 00",
+              "count_in_step": 1,
+              "baseline_count": 0,
+              "baseline_expected_for_step": 0.0,
+              "score": 3.0,
+              "examples": [
+                {
+                  "t_after_step_s": 2.655,
+                  "frame_number": 18388,
+                  "hex": "44 44 57 00 00 00 00 de 00 27 e8 2b c4 72 d4 84 61 11 20 16 40 0e 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 25 40 17 56 f3 01 36 22 e9 d6 d6 de c3",
+                  "length": 49
+                }
+              ],
+              "variable_byte_offsets_familywide": []
+            }
+          ]
+        },
+        "b8:96:74:02:d0:7d": {
+          "requests": [],
+          "responses": [
+            {
+              "device_mac": "b8:96:74:02:d0:7d",
+              "signature": "DSP->PC TCP:50675 len=51 prefix=44 44 57 00 00",
+              "count_in_step": 2,
+              "baseline_count": 2,
+              "baseline_expected_for_step": 1.42,
+              "score": 0.8279,
+              "examples": [
+                {
+                  "t_after_step_s": 3.75,
+                  "frame_number": 18533,
+                  "hex": "44 44 57 00 00 00 00 81 00 29 e8 2b c7 79 d5 85 61 11 24 12 6d 30 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 1b 58 17 56 f1 0c 13 22 e9 2d 62 d7 63 23 9b",
+                  "length": 51
+                },
+                {
+                  "t_after_step_s": 4.961,
+                  "frame_number": 18691,
+                  "hex": "44 44 57 00 00 00 00 94 00 29 e8 2b c7 67 d5 9a 61 11 21 17 6d 30 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 00 0b 01 56 f1 0c 13 22 e9 2d 62 d7 6c 23 cb",
+                  "length": 51
+                }
+              ],
+              "variable_byte_offsets_familywide": [
+                7,
+                12,
+                13,
+                14,
+                15,
+                18,
+                19,
+                20,
+                21,
+                36,
+                37,
+                38,
+                42,
+                47,
+                48,
+                50
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "tcp_streams": [
+    {
+      "src_ip": "169.254.107.75",
+      "dst_ip": "169.254.90.203",
+      "src_port": 50675,
+      "dst_port": 59137,
+      "direction": "DSP->PC",
+      "segments": 4617,
+      "reassembled_bytes": 94645,
+      "sequence_gap_bytes": 0,
+      "overlapping_segments": 2310,
+      "stream_truncated_at_bytes": null,
+      "first_payload_utc": "2026-09-19T11:08:21.329+00:00",
+      "first_64_bytes_hex": "00 00 00 00 00 00 00 8b 00 1f e8 2b c7 78 cb 84 61 11 25 13 6e 33 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 1b 57 17 5a 2d 00 00 00 00 00 00 00 8c 00 1f e8 2b c7 67 d4 84 61 11 25 13 6e 33 63",
+      "contiguous_runs": 1,
+      "candidate_marker_0004444afd_count": 0,
+      "first_128_bytes_printable": "...........+.x..a.%.n3c4M+6Z.-{...S..W.Z-...........+.g..a.%.n3c4M+6Z.-{...S..@.Z8...........+.g..a.%.n3c4M+6Z.-{...S..@.Z>....."
+    },
+    {
+      "src_ip": "169.254.247.227",
+      "dst_ip": "169.254.90.203",
+      "src_port": 50675,
+      "dst_port": 59097,
+      "direction": "DSP->PC",
+      "segments": 4629,
+      "reassembled_bytes": 94496,
+      "sequence_gap_bytes": 0,
+      "overlapping_segments": 2316,
+      "stream_truncated_at_bytes": null,
+      "first_payload_utc": "2026-09-19T11:08:21.329+00:00",
+      "first_64_bytes_hex": "00 00 00 00 00 00 00 f5 00 1f e8 2b d2 67 d4 9a 61 11 27 11 40 01 63 34 4d 2b 36 5a 17 2d 7b ea d3 b1 53 80 11 c1 31 5a 80 00 00 00 00 00 00 00 f6 00 1f e8 2b d2 67 d4 9a 61 11 27 11 40 01 63",
+      "contiguous_runs": 1,
+      "candidate_marker_0004444afd_count": 0,
+      "first_128_bytes_printable": "...........+.g..a.'.@.c4M+6Z.-{...S...1Z............+.g..a.'.@.c4M+6Z.-{...S...FZ............+.g..a.&.@.c4M+6Z.-{...S..^.Z......"
+    },
+    {
+      "src_ip": "169.254.90.203",
+      "dst_ip": "169.254.247.227",
+      "src_port": 59097,
+      "dst_port": 50675,
+      "direction": "PC->DSP",
+      "segments": 2315,
+      "reassembled_bytes": 21032,
+      "sequence_gap_bytes": 0,
+      "overlapping_segments": 2,
+      "stream_truncated_at_bytes": null,
+      "first_payload_utc": "2026-09-19T11:08:21.329+00:00",
+      "first_64_bytes_hex": "00 04 44 4a fd 00 ff f5 57 00 04 44 4a fd 00 ff f6 54 00 04 44 4a fd 00 ff f7 55 00 04 44 4a fd 00 ff f8 5a 00 04 44 4a fd 00 ff f9 5b 00 04 44 4a fd 00 ff fa 58 00 27 44 4a ea 2a 6f f4 7b 2a",
+      "contiguous_runs": 1,
+      "candidate_marker_0004444afd_count": 2306,
+      "first_128_bytes_printable": "..DJ....W..DJ....T..DJ....U..DJ....Z..DJ....[..DJ....X.'DJ.*o.{*......dXN,1T.+....O..*.T...-........DJ....^..DJ...._..DJ....\\..D"
+    },
+    {
+      "src_ip": "169.254.90.203",
+      "dst_ip": "169.254.107.75",
+      "src_port": 59137,
+      "dst_port": 50675,
+      "direction": "PC->DSP",
+      "segments": 2309,
+      "reassembled_bytes": 20926,
+      "sequence_gap_bytes": 0,
+      "overlapping_segments": 2,
+      "stream_truncated_at_bytes": null,
+      "first_payload_utc": "2026-09-19T11:08:21.329+00:00",
+      "first_64_bytes_hex": "00 04 44 4a fd 00 ff 8b 29 00 04 44 4a fd 00 ff 8c 2e 00 04 44 4a fd 00 ff 8d 2f 00 04 44 4a fd 00 ff 8e 2c 00 04 44 4a fd 00 ff 8f 2d 00 04 44 4a fd 00 ff 90 32 00 04 44 4a fd 00 ff 91 33 00",
+      "contiguous_runs": 1,
+      "candidate_marker_0004444afd_count": 2301,
+      "first_128_bytes_printable": "..DJ....)..DJ.......DJ..../..DJ....,..DJ....-..DJ....2..DJ....3..DJ....0..DJ....1..DJ....6..DJ....7..DJ....4..DJ....5..DJ....:.."
+    }
+  ],
+  "limitations": [
+    "Passive, offline only.",
+    "TCP segment boundaries are not application message boundaries.",
+    "Reported counter/XOR relationship does not establish checksum semantics.",
+    "GUI actions can generate unrelated synchronization traffic on both devices.",
+    "Model assignments are unconfirmed."
+  ]
+}

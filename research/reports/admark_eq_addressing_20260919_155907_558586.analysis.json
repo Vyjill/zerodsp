@@ -1,0 +1,486 @@
+{
+  "mapper_version": "1.0",
+  "experiment": "inventory_guided_passive",
+  "pcap": "C:\\Users\\user\\Documents\\prog\\project\\admark_eq_addressing_20260919_155907_558586.pcap",
+  "model_selected": "AD42",
+  "target_ip": "169.254.107.75",
+  "target_mac": "b8:96:74:02:d0:7d",
+  "target_selection_basis": "explicit IP; matching previously observed MAC if present",
+  "preflight": {
+    "pc_to_dsp_frames": 105,
+    "polls": 53,
+    "polling_peers": {
+      "169.254.107.75": "b8:96:74:02:d0:7d",
+      "169.254.247.227": "b8:96:74:02:a1:58"
+    },
+    "dropped_from_memory": 0
+  },
+  "capture_stats": {
+    "ethernet_frames_read": 5027,
+    "pc_to_dsp_payload_frames": 1202,
+    "flows": [
+      {
+        "dst_ip": "169.254.107.75",
+        "dst_mac": "b8:96:74:02:d0:7d",
+        "source_port": 51702,
+        "tcp_segments": 1103,
+        "overlap_bytes": 0,
+        "tcp_gap_events": 0,
+        "parsed_messages": 1103
+      },
+      {
+        "dst_ip": "169.254.247.227",
+        "dst_mac": "b8:96:74:02:a1:58",
+        "source_port": 50274,
+        "tcp_segments": 99,
+        "overlap_bytes": 0,
+        "tcp_gap_events": 0,
+        "parsed_messages": 99
+      }
+    ],
+    "parsed_requests": 1202,
+    "poll_requests": 1191,
+    "other_requests": 11
+  },
+  "steps": [
+    {
+      "baseline": true,
+      "name": "Idle baseline; do not touch GUI",
+      "start_unix_s": 1789826404.9262671,
+      "end_unix_s": 1789826406.9266803,
+      "captured_frames": 146,
+      "dropped_from_memory": 0,
+      "performed": false,
+      "polls_all_devices": 35,
+      "nonpoll_by_ip": {},
+      "target_nonpoll": [],
+      "target_message_count": 0,
+      "target_poll_count": 32,
+      "target_missing_warning": false
+    },
+    {
+      "step_index": 1,
+      "parameter_path": "outputs.1.peq.2.frequency",
+      "instruction": "OUTPUT 1 -> EQ BAND 2: set FREQUENCY from 1000 Hz to 1200 Hz. Press Enter once.",
+      "intended_value": 1200,
+      "link_state_intended": "All output channels unlinked; target EQ band enabled",
+      "value_kind": "number",
+      "name": "action 1: outputs.1.peq.2.frequency",
+      "start_unix_s": 1789826406.9287224,
+      "end_unix_s": 1789826416.5260227,
+      "captured_frames": 711,
+      "dropped_from_memory": 0,
+      "performed": true,
+      "status": "performed",
+      "polls_all_devices": 169,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 2
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789826410.422855,
+          "frame_number": 650,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xea",
+          "length": 44,
+          "hex": "00 27 44 4a ea 2a 6f f4 7b 2a 09 14 b5 83 c6 96 64 58 4e 2c 31 54 1e 2b 11 e9 d4 b6 4f 87 03 2a 14 54 fc 0f ea 2d 08 fd 00 ff d9 20",
+          "selector_byte_8": "7b",
+          "xor_all": "aa",
+          "xor_aa_matches": true,
+          "is_poll": false
+        },
+        {
+          "timestamp": 1789826413.80616,
+          "frame_number": 898,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 67 d6 fb 2b 67 a7 fd 00 ff 12 d1",
+          "selector_byte_8": "fb",
+          "xor_all": "aa",
+          "xor_aa_matches": true,
+          "is_poll": false,
+          "value_10_11_hex": "67 a7",
+          "value_10_13_hex": "67 a7 fd 00",
+          "gain_centidb_candidate": 1200,
+          "gain_db_candidate": 12.0,
+          "delay_ms_candidate": 78663.556
+        }
+      ],
+      "target_message_count": 2,
+      "target_poll_count": 155,
+      "target_missing_warning": false
+    },
+    {
+      "step_index": 2,
+      "parameter_path": "outputs.1.peq.2.frequency",
+      "instruction": "OUTPUT 1 -> EQ BAND 2: return FREQUENCY to 1000 Hz. Press Enter once.",
+      "intended_value": 1000,
+      "link_state_intended": "All output channels unlinked; target EQ band enabled",
+      "value_kind": "number",
+      "name": "action 2: outputs.1.peq.2.frequency",
+      "start_unix_s": 1789826416.529954,
+      "end_unix_s": 1789826426.9814737,
+      "captured_frames": 768,
+      "dropped_from_memory": 0,
+      "performed": true,
+      "status": "performed",
+      "polls_all_devices": 182,
+      "nonpoll_by_ip": {
+        "169.254.247.227": 1,
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789826424.826422,
+          "frame_number": 1708,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 67 d6 fb 2b 60 ff fd 00 ff c3 5f",
+          "selector_byte_8": "fb",
+          "xor_all": "aa",
+          "xor_aa_matches": true,
+          "is_poll": false,
+          "value_10_11_hex": "60 ff",
+          "value_10_13_hex": "60 ff fd 00",
+          "gain_centidb_candidate": 1000,
+          "gain_db_candidate": 10.0,
+          "delay_ms_candidate": 65556.356
+        }
+      ],
+      "target_message_count": 1,
+      "target_poll_count": 167,
+      "target_missing_warning": false
+    },
+    {
+      "step_index": 3,
+      "parameter_path": "outputs.1.peq.2.type",
+      "instruction": "OUTPUT 1 -> EQ BAND 2: switch filter TYPE from Bell to Notch. Press Enter once.",
+      "intended_value": "Notch",
+      "link_state_intended": "All output channels unlinked; target EQ band enabled",
+      "value_kind": "enum",
+      "name": "action 3: outputs.1.peq.2.type",
+      "start_unix_s": 1789826426.9848337,
+      "end_unix_s": 1789826433.8135736,
+      "captured_frames": 502,
+      "dropped_from_memory": 0,
+      "performed": true,
+      "status": "performed",
+      "polls_all_devices": 118,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789826431.977146,
+          "frame_number": 2230,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 16,
+          "hex": "00 0b 44 4a ed 2a 67 d4 fb 2b e2 fd 00 ff 37 dc",
+          "selector_byte_8": "fb",
+          "xor_all": "aa",
+          "xor_aa_matches": true,
+          "is_poll": false,
+          "value_10_11_hex": "e2 fd",
+          "value_10_13_hex": "e2 fd 00 ff",
+          "gain_centidb_candidate": 33258,
+          "gain_db_candidate": -322.78,
+          "delay_ms_candidate": 2179641.979
+        }
+      ],
+      "target_message_count": 1,
+      "target_poll_count": 108,
+      "target_missing_warning": false
+    },
+    {
+      "step_index": 4,
+      "parameter_path": "outputs.1.peq.2.type",
+      "instruction": "OUTPUT 1 -> EQ BAND 2: return filter TYPE to Bell. Press Enter once. Next we will move to Output 2 / Band 1.",
+      "intended_value": "Bell",
+      "link_state_intended": "All output channels unlinked; target EQ band enabled",
+      "value_kind": "enum",
+      "name": "action 4: outputs.1.peq.2.type",
+      "start_unix_s": 1789826433.8200293,
+      "end_unix_s": 1789826439.6078696,
+      "captured_frames": 421,
+      "dropped_from_memory": 0,
+      "performed": true,
+      "status": "performed",
+      "polls_all_devices": 100,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789826437.935988,
+          "frame_number": 2665,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 16,
+          "hex": "00 0b 44 4a ed 2a 67 d4 fb 2b e3 fd 00 ff 97 7d",
+          "selector_byte_8": "fb",
+          "xor_all": "aa",
+          "xor_aa_matches": true,
+          "is_poll": false,
+          "value_10_11_hex": "e3 fd",
+          "value_10_13_hex": "e3 fd 00 ff",
+          "gain_centidb_candidate": 33002,
+          "gain_db_candidate": -325.34,
+          "delay_ms_candidate": 2162864.763
+        }
+      ],
+      "target_message_count": 1,
+      "target_poll_count": 92,
+      "target_missing_warning": false
+    },
+    {
+      "step_index": 5,
+      "parameter_path": "outputs.2.peq.1.frequency",
+      "instruction": "Now SELECT OUTPUT 2 -> EQ BAND 1 (do not adjust other controls). Set FREQUENCY from 1000 Hz to 1200 Hz. Press Enter once.",
+      "intended_value": 1200,
+      "link_state_intended": "All output channels unlinked; target EQ band enabled",
+      "value_kind": "number",
+      "name": "action 5: outputs.2.peq.1.frequency",
+      "start_unix_s": 1789826439.6121628,
+      "end_unix_s": 1789826451.203441,
+      "captured_frames": 853,
+      "dropped_from_memory": 0,
+      "performed": true,
+      "status": "performed",
+      "polls_all_devices": 202,
+      "nonpoll_by_ip": {
+        "169.254.247.227": 1,
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789826449.107234,
+          "frame_number": 3488,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 67 d6 fa 2a 67 a7 fd 00 ff 4c 8f",
+          "selector_byte_8": "fa",
+          "xor_all": "aa",
+          "xor_aa_matches": true,
+          "is_poll": false,
+          "value_10_11_hex": "67 a7",
+          "value_10_13_hex": "67 a7 fd 00",
+          "gain_centidb_candidate": 1200,
+          "gain_db_candidate": 12.0,
+          "delay_ms_candidate": 78663.556
+        }
+      ],
+      "target_message_count": 1,
+      "target_poll_count": 185,
+      "target_missing_warning": false
+    },
+    {
+      "step_index": 6,
+      "parameter_path": "outputs.2.peq.1.frequency",
+      "instruction": "OUTPUT 2 -> EQ BAND 1: return FREQUENCY to 1000 Hz. Press Enter once.",
+      "intended_value": 1000,
+      "link_state_intended": "All output channels unlinked; target EQ band enabled",
+      "value_kind": "number",
+      "name": "action 6: outputs.2.peq.1.frequency",
+      "start_unix_s": 1789826451.209756,
+      "end_unix_s": 1789826457.5872624,
+      "captured_frames": 461,
+      "dropped_from_memory": 0,
+      "performed": true,
+      "status": "performed",
+      "polls_all_devices": 110,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789826455.52747,
+          "frame_number": 3958,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 67 d6 fa 2a 60 ff fd 00 ff b3 2f",
+          "selector_byte_8": "fa",
+          "xor_all": "aa",
+          "xor_aa_matches": true,
+          "is_poll": false,
+          "value_10_11_hex": "60 ff",
+          "value_10_13_hex": "60 ff fd 00",
+          "gain_centidb_candidate": 1000,
+          "gain_db_candidate": 10.0,
+          "delay_ms_candidate": 65556.356
+        }
+      ],
+      "target_message_count": 1,
+      "target_poll_count": 101,
+      "target_missing_warning": false
+    },
+    {
+      "step_index": 7,
+      "parameter_path": "outputs.2.peq.1.type",
+      "instruction": "OUTPUT 2 -> EQ BAND 1: switch filter TYPE from Bell to Notch. Press Enter once.",
+      "intended_value": "Notch",
+      "link_state_intended": "All output channels unlinked; target EQ band enabled",
+      "value_kind": "enum",
+      "name": "action 7: outputs.2.peq.1.type",
+      "start_unix_s": 1789826457.5908608,
+      "end_unix_s": 1789826466.4228196,
+      "captured_frames": 645,
+      "dropped_from_memory": 0,
+      "performed": true,
+      "status": "performed",
+      "polls_all_devices": 153,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789826464.624209,
+          "frame_number": 4623,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 16,
+          "hex": "00 0b 44 4a ed 2a 67 d4 fa 2a e2 fd 00 ff 47 ac",
+          "selector_byte_8": "fa",
+          "xor_all": "aa",
+          "xor_aa_matches": true,
+          "is_poll": false,
+          "value_10_11_hex": "e2 fd",
+          "value_10_13_hex": "e2 fd 00 ff",
+          "gain_centidb_candidate": 33258,
+          "gain_db_candidate": -322.78,
+          "delay_ms_candidate": 2179641.979
+        }
+      ],
+      "target_message_count": 1,
+      "target_poll_count": 141,
+      "target_missing_warning": false
+    },
+    {
+      "step_index": 8,
+      "parameter_path": "outputs.2.peq.1.type",
+      "instruction": "OUTPUT 2 -> EQ BAND 1: return filter TYPE to Bell. Press Enter once; then stop changing settings until the capture is saved.",
+      "intended_value": "Bell",
+      "link_state_intended": "All output channels unlinked; target EQ band enabled",
+      "value_kind": "enum",
+      "name": "action 8: outputs.2.peq.1.type",
+      "start_unix_s": 1789826466.4279568,
+      "end_unix_s": 1789826470.0945206,
+      "captured_frames": 271,
+      "dropped_from_memory": 0,
+      "performed": true,
+      "status": "performed",
+      "polls_all_devices": 64,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789826468.382661,
+          "frame_number": 4900,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 16,
+          "hex": "00 0b 44 4a ed 2a 67 d4 fa 2a e3 fd 00 ff 84 6e",
+          "selector_byte_8": "fa",
+          "xor_all": "aa",
+          "xor_aa_matches": true,
+          "is_poll": false,
+          "value_10_11_hex": "e3 fd",
+          "value_10_13_hex": "e3 fd 00 ff",
+          "gain_centidb_candidate": 33002,
+          "gain_db_candidate": -325.34,
+          "delay_ms_candidate": 2162864.763
+        }
+      ],
+      "target_message_count": 1,
+      "target_poll_count": 59,
+      "target_missing_warning": false
+    }
+  ],
+  "candidate_changes": [
+    {
+      "parameter_path": "outputs.1.peq.2.type",
+      "length": 16,
+      "opcode": "0xed",
+      "selector_byte_8": "fb",
+      "candidate_varying_offsets": [
+        10
+      ],
+      "observations": [
+        {
+          "intended_value": "Notch",
+          "hex": "00 0b 44 4a ed 2a 67 d4 fb 2b e2 fd 00 ff 37 dc"
+        },
+        {
+          "intended_value": "Bell",
+          "hex": "00 0b 44 4a ed 2a 67 d4 fb 2b e3 fd 00 ff 97 7d"
+        }
+      ],
+      "confidence": "candidate_only",
+      "warning": "Correlation is not an established semantic field; EQ changes may send coefficient bundles."
+    },
+    {
+      "parameter_path": "outputs.2.peq.1.frequency",
+      "length": 17,
+      "opcode": "0xed",
+      "selector_byte_8": "fa",
+      "candidate_varying_offsets": [
+        10,
+        11
+      ],
+      "observations": [
+        {
+          "intended_value": 1200,
+          "hex": "00 0c 44 4a ed 25 67 d6 fa 2a 67 a7 fd 00 ff 4c 8f"
+        },
+        {
+          "intended_value": 1000,
+          "hex": "00 0c 44 4a ed 25 67 d6 fa 2a 60 ff fd 00 ff b3 2f"
+        }
+      ],
+      "confidence": "candidate_only",
+      "warning": "Correlation is not an established semantic field; EQ changes may send coefficient bundles."
+    },
+    {
+      "parameter_path": "outputs.2.peq.1.type",
+      "length": 16,
+      "opcode": "0xed",
+      "selector_byte_8": "fa",
+      "candidate_varying_offsets": [
+        10
+      ],
+      "observations": [
+        {
+          "intended_value": "Notch",
+          "hex": "00 0b 44 4a ed 2a 67 d4 fa 2a e2 fd 00 ff 47 ac"
+        },
+        {
+          "intended_value": "Bell",
+          "hex": "00 0b 44 4a ed 2a 67 d4 fa 2a e3 fd 00 ff 84 6e"
+        }
+      ],
+      "confidence": "candidate_only",
+      "warning": "Correlation is not an established semantic field; EQ changes may send coefficient bundles."
+    }
+  ],
+  "caveats": [
+    "All GUI settings and link states are operator-intended, not DSP readback.",
+    "Candidate values at bytes 10..13 are shown for recognition only, not assigned to unknown parameters.",
+    "Variable final two bytes are excluded from candidate parameter offset comparisons.",
+    "Byte-difference clues from a packet with embedded coefficients need independent verification.",
+    "This tool is passive: the PC GUI, not this tool, made any control changes."
+  ]
+}

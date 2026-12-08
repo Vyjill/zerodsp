@@ -1,0 +1,1448 @@
+{
+  "version": "0.3",
+  "model_selected_in_gui": "AD42",
+  "model_identity_verified": false,
+  "pc_mac": "02:00:00:00:00:01",
+  "target_ip": "169.254.107.75",
+  "target_selection_basis": "17-byte ED candidates during 15 labeled actions; tentative",
+  "pcap": "admark_gain_20260919_134538.pcap",
+  "capture_statistics": {
+    "ethernet_frames_read": 20569,
+    "pc_to_dsp_payload_frames": 5025,
+    "flows": [
+      {
+        "dst_ip": "169.254.247.227",
+        "dst_mac": "b8:96:74:02:a1:58",
+        "source_port": 56153,
+        "tcp_segments": 2531,
+        "overlap_bytes": 0,
+        "tcp_gap_events": 0,
+        "parsed_messages": 2531
+      },
+      {
+        "dst_ip": "169.254.107.75",
+        "dst_mac": "b8:96:74:02:d0:7d",
+        "source_port": 56071,
+        "tcp_segments": 2494,
+        "overlap_bytes": 0,
+        "tcp_gap_events": 0,
+        "parsed_messages": 2494
+      }
+    ],
+    "parsed_requests": 5025,
+    "poll_requests": 5004,
+    "other_requests": 21
+  },
+  "network_inventory": [
+    {
+      "mac": "b8:96:74:02:a1:58",
+      "ips": [
+        "169.254.247.227"
+      ],
+      "has_apipa": true,
+      "tx_frames": 5233,
+      "rx_frames": 5045
+    },
+    {
+      "mac": "b8:96:74:02:d0:7d",
+      "ips": [
+        "169.254.107.75"
+      ],
+      "has_apipa": true,
+      "tx_frames": 5159,
+      "rx_frames": 4967
+    }
+  ],
+  "experiment_windows": [
+    {
+      "name": "IDLE baseline",
+      "channel": null,
+      "gain_db": null,
+      "start_unix_s": 1789818481.0263867,
+      "end_unix_s": 1789818486.026837,
+      "captured_frames": 669,
+      "dropped_from_memory": 0
+    },
+    {
+      "name": "AD42 Input1 -10 -> -11 dB",
+      "channel": 1,
+      "gain_db": -11.0,
+      "previous_gain_db": -10.0,
+      "start_unix_s": 1789818492.6950297,
+      "gui_applied_unix_s": 1789818500.5767307,
+      "end_unix_s": 1789818502.076972,
+      "captured_frames": 1250,
+      "dropped_from_memory": 0
+    },
+    {
+      "name": "AD42 Input1 -11 -> -12 dB",
+      "channel": 1,
+      "gain_db": -12.0,
+      "previous_gain_db": -11.0,
+      "start_unix_s": 1789818506.0764916,
+      "gui_applied_unix_s": 1789818510.2105243,
+      "end_unix_s": 1789818511.710658,
+      "captured_frames": 752,
+      "dropped_from_memory": 0
+    },
+    {
+      "name": "AD42 Input1 -12 -> -13 dB",
+      "channel": 1,
+      "gain_db": -13.0,
+      "previous_gain_db": -12.0,
+      "start_unix_s": 1789818525.463274,
+      "gui_applied_unix_s": 1789818530.3727884,
+      "end_unix_s": 1789818531.8739007,
+      "captured_frames": 860,
+      "dropped_from_memory": 0
+    },
+    {
+      "name": "AD42 Input1 -13 -> -14 dB",
+      "channel": 1,
+      "gain_db": -14.0,
+      "previous_gain_db": -13.0,
+      "start_unix_s": 1789818534.9541037,
+      "gui_applied_unix_s": 1789818539.151482,
+      "end_unix_s": 1789818540.6517289,
+      "captured_frames": 764,
+      "dropped_from_memory": 0
+    },
+    {
+      "name": "AD42 Input1 -14 -> -15 dB",
+      "channel": 1,
+      "gain_db": -15.0,
+      "previous_gain_db": -14.0,
+      "start_unix_s": 1789818549.4978573,
+      "gui_applied_unix_s": 1789818553.8480213,
+      "end_unix_s": 1789818555.3485193,
+      "captured_frames": 785,
+      "dropped_from_memory": 0
+    },
+    {
+      "name": "AD42 Input1 -15 -> -10 dB",
+      "channel": 1,
+      "gain_db": -10.0,
+      "previous_gain_db": -15.0,
+      "start_unix_s": 1789818558.1518714,
+      "gui_applied_unix_s": 1789818561.4605763,
+      "end_unix_s": 1789818562.9609685,
+      "captured_frames": 646,
+      "dropped_from_memory": 0
+    },
+    {
+      "name": "AD42 Input1 -10 -> -11 dB",
+      "channel": 1,
+      "gain_db": -11.0,
+      "previous_gain_db": -10.0,
+      "start_unix_s": 1789818565.96039,
+      "gui_applied_unix_s": 1789818569.048728,
+      "end_unix_s": 1789818570.5492196,
+      "captured_frames": 614,
+      "dropped_from_memory": 0
+    },
+    {
+      "name": "AD42 Input1 -11 -> -10 dB",
+      "channel": 1,
+      "gain_db": -10.0,
+      "previous_gain_db": -11.0,
+      "start_unix_s": 1789818573.2444327,
+      "gui_applied_unix_s": 1789818577.1605327,
+      "end_unix_s": 1789818578.6609378,
+      "captured_frames": 725,
+      "dropped_from_memory": 0
+    },
+    {
+      "name": "AD42 Input1 -10 -> 0 dB",
+      "channel": 1,
+      "gain_db": 0.0,
+      "previous_gain_db": -10.0,
+      "start_unix_s": 1789818580.163218,
+      "gui_applied_unix_s": 1789818583.1182604,
+      "end_unix_s": 1789818584.6185791,
+      "captured_frames": 589,
+      "dropped_from_memory": 0
+    },
+    {
+      "name": "AD42 Input1 0 -> -10 dB",
+      "channel": 1,
+      "gain_db": -10.0,
+      "previous_gain_db": 0.0,
+      "start_unix_s": 1789818586.404631,
+      "gui_applied_unix_s": 1789818590.5341167,
+      "end_unix_s": 1789818592.0342703,
+      "captured_frames": 756,
+      "dropped_from_memory": 0
+    },
+    {
+      "name": "AD42 Input2 -10 -> -11 dB",
+      "channel": 2,
+      "gain_db": -11.0,
+      "previous_gain_db": -10.0,
+      "start_unix_s": 1789818594.3353028,
+      "gui_applied_unix_s": 1789818597.6188402,
+      "end_unix_s": 1789818599.1194668,
+      "captured_frames": 636,
+      "dropped_from_memory": 0
+    },
+    {
+      "name": "AD42 Input2 -11 -> -12 dB",
+      "channel": 2,
+      "gain_db": -12.0,
+      "previous_gain_db": -11.0,
+      "start_unix_s": 1789818604.1650798,
+      "gui_applied_unix_s": 1789818607.1887634,
+      "end_unix_s": 1789818608.689152,
+      "captured_frames": 602,
+      "dropped_from_memory": 0
+    },
+    {
+      "name": "AD42 Input2 -12 -> -10 dB",
+      "channel": 2,
+      "gain_db": -10.0,
+      "previous_gain_db": -12.0,
+      "start_unix_s": 1789818612.7132685,
+      "gui_applied_unix_s": 1789818615.7801876,
+      "end_unix_s": 1789818617.2809682,
+      "captured_frames": 605,
+      "dropped_from_memory": 0
+    },
+    {
+      "name": "AD42 Input2 -10 -> -11 dB",
+      "channel": 2,
+      "gain_db": -11.0,
+      "previous_gain_db": -10.0,
+      "start_unix_s": 1789818621.257977,
+      "gui_applied_unix_s": 1789818624.157831,
+      "end_unix_s": 1789818625.6580303,
+      "captured_frames": 602,
+      "dropped_from_memory": 0
+    },
+    {
+      "name": "AD42 Input2 -11 -> -10 dB",
+      "channel": 2,
+      "gain_db": -10.0,
+      "previous_gain_db": -11.0,
+      "start_unix_s": 1789818629.8700118,
+      "gui_applied_unix_s": 1789818633.0930517,
+      "end_unix_s": 1789818634.5932305,
+      "captured_frames": 633,
+      "dropped_from_memory": 0
+    }
+  ],
+  "all_devices_action_summaries": [
+    {
+      "channel": null,
+      "gain_db": null,
+      "name": "IDLE baseline",
+      "start_unix_s": 1789818481.0263867,
+      "end_unix_s": 1789818486.026837,
+      "poll_count": 163,
+      "unusual_requests": 0,
+      "gain_candidate_count": 0,
+      "gain_candidates": [],
+      "other_requests": []
+    },
+    {
+      "channel": 1,
+      "gain_db": -11.0,
+      "name": "AD42 Input1 -10 -> -11 dB",
+      "start_unix_s": 1789818492.6950297,
+      "end_unix_s": 1789818502.076972,
+      "poll_count": 304,
+      "unusual_requests": 2,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818495.53758,
+          "frame_number": 1976,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff 8f 32",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "98 a3",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "8f 32"
+        }
+      ],
+      "other_requests": [
+        {
+          "timestamp": 1789818501.385164,
+          "frame_number": 2751,
+          "dst_ip": "169.254.247.227",
+          "dst_mac": "b8:96:74:02:a1:58",
+          "src_port": 56153,
+          "opcode": "0xea",
+          "length": 44,
+          "hex": "00 27 44 4a ea 2a 6f f4 7b 2a 09 14 b5 83 c6 96 64 58 4e 2c 31 54 1e 2b 11 e9 d4 b6 4f 87 03 2a 14 54 fc 0f ea 2d 08 fd 00 ff d8 21",
+          "is_poll": false,
+          "is_17byte_ed_candidate": false,
+          "value_bytes_10_11": null,
+          "fixed_prefix_0_9": null,
+          "trailer_15_16": null
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "gain_db": -12.0,
+      "name": "AD42 Input1 -11 -> -12 dB",
+      "start_unix_s": 1789818506.0764916,
+      "end_unix_s": 1789818511.710658,
+      "poll_count": 183,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818508.889234,
+          "frame_number": 3753,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 98 47 fd 00 ff 67 3e",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "98 47",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "67 3e"
+        }
+      ],
+      "other_requests": []
+    },
+    {
+      "channel": 1,
+      "gain_db": -13.0,
+      "name": "AD42 Input1 -12 -> -13 dB",
+      "start_unix_s": 1789818525.463274,
+      "end_unix_s": 1789818531.8739007,
+      "poll_count": 209,
+      "unusual_requests": 2,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818528.86923,
+          "frame_number": 6416,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 99 fb fd 00 ff ac 48",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "99 fb",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "ac 48"
+        }
+      ],
+      "other_requests": [
+        {
+          "timestamp": 1789818531.442917,
+          "frame_number": 6762,
+          "dst_ip": "169.254.247.227",
+          "dst_mac": "b8:96:74:02:a1:58",
+          "src_port": 56153,
+          "opcode": "0xea",
+          "length": 44,
+          "hex": "00 27 44 4a ea 2a 6f f4 7b 2a 09 14 b5 83 c6 96 64 58 4e 2c 31 54 1e 2b 11 e9 d4 b6 4f 87 03 2a 14 54 fc 0f ea 2d 08 fd 00 ff c9 30",
+          "is_poll": false,
+          "is_17byte_ed_candidate": false,
+          "value_bytes_10_11": null,
+          "fixed_prefix_0_9": null,
+          "trailer_15_16": null
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "gain_db": -14.0,
+      "name": "AD42 Input1 -13 -> -14 dB",
+      "start_unix_s": 1789818534.9541037,
+      "end_unix_s": 1789818540.6517289,
+      "poll_count": 185,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818537.894352,
+          "frame_number": 7620,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 99 9f fd 00 ff 3f bf",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "99 9f",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "3f bf"
+        }
+      ],
+      "other_requests": []
+    },
+    {
+      "channel": 1,
+      "gain_db": -15.0,
+      "name": "AD42 Input1 -14 -> -15 dB",
+      "start_unix_s": 1789818549.4978573,
+      "end_unix_s": 1789818555.3485193,
+      "poll_count": 191,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818552.608994,
+          "frame_number": 9605,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 99 33 fd 00 ff 34 18",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "99 33",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "34 18"
+        }
+      ],
+      "other_requests": []
+    },
+    {
+      "channel": 1,
+      "gain_db": -10.0,
+      "name": "AD42 Input1 -15 -> -10 dB",
+      "start_unix_s": 1789818558.1518714,
+      "end_unix_s": 1789818562.9609685,
+      "poll_count": 156,
+      "unusual_requests": 2,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818560.229809,
+          "frame_number": 10618,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 9f 0f fd 00 ff b0 a6",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "9f 0f",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "b0 a6"
+        }
+      ],
+      "other_requests": [
+        {
+          "timestamp": 1789818561.511997,
+          "frame_number": 10792,
+          "dst_ip": "169.254.247.227",
+          "dst_mac": "b8:96:74:02:a1:58",
+          "src_port": 56153,
+          "opcode": "0xea",
+          "length": 44,
+          "hex": "00 27 44 4a ea 2a 6f f4 7b 2a 09 14 b5 83 c6 96 64 58 4e 2c 31 54 1e 2b 11 e9 d4 b6 4f 87 03 2a 14 54 fc 0f ea 2d 08 fd 00 ff bb 42",
+          "is_poll": false,
+          "is_17byte_ed_candidate": false,
+          "value_bytes_10_11": null,
+          "fixed_prefix_0_9": null,
+          "trailer_15_16": null
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "gain_db": -11.0,
+      "name": "AD42 Input1 -10 -> -11 dB",
+      "start_unix_s": 1789818565.96039,
+      "end_unix_s": 1789818570.5492196,
+      "poll_count": 148,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818567.976307,
+          "frame_number": 11649,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff 2e 93",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "98 a3",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "2e 93"
+        }
+      ],
+      "other_requests": []
+    },
+    {
+      "channel": 1,
+      "gain_db": -10.0,
+      "name": "AD42 Input1 -11 -> -10 dB",
+      "start_unix_s": 1789818573.2444327,
+      "end_unix_s": 1789818578.6609378,
+      "poll_count": 176,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818576.042468,
+          "frame_number": 12726,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 9f 0f fd 00 ff b0 a6",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "9f 0f",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "b0 a6"
+        }
+      ],
+      "other_requests": []
+    },
+    {
+      "channel": 1,
+      "gain_db": 0.0,
+      "name": "AD42 Input1 -10 -> 0 dB",
+      "start_unix_s": 1789818580.163218,
+      "end_unix_s": 1789818584.6185791,
+      "poll_count": 143,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818582.072953,
+          "frame_number": 13526,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 63 17 fd 00 ff 13 e1",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "63 17",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "13 e1"
+        }
+      ],
+      "other_requests": []
+    },
+    {
+      "channel": 1,
+      "gain_db": -10.0,
+      "name": "AD42 Input1 0 -> -10 dB",
+      "start_unix_s": 1789818586.404631,
+      "end_unix_s": 1789818592.0342703,
+      "poll_count": 183,
+      "unusual_requests": 2,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818589.477661,
+          "frame_number": 14501,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 9f 0f fd 00 ff 89 9f",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "9f 0f",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "89 9f"
+        }
+      ],
+      "other_requests": [
+        {
+          "timestamp": 1789818591.544524,
+          "frame_number": 14780,
+          "dst_ip": "169.254.247.227",
+          "dst_mac": "b8:96:74:02:a1:58",
+          "src_port": 56153,
+          "opcode": "0xea",
+          "length": 44,
+          "hex": "00 27 44 4a ea 2a 6f f4 7b 2a 09 14 b5 83 c6 96 64 58 4e 2c 31 54 1e 2b 11 e9 d4 b6 4f 87 03 2a 14 54 fc 0f ea 2d 08 fd 00 ff ab 52",
+          "is_poll": false,
+          "is_17byte_ed_candidate": false,
+          "value_bytes_10_11": null,
+          "fixed_prefix_0_9": null,
+          "trailer_15_16": null
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "gain_db": -11.0,
+      "name": "AD42 Input2 -10 -> -11 dB",
+      "start_unix_s": 1789818594.3353028,
+      "end_unix_s": 1789818599.1194668,
+      "poll_count": 154,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818596.461189,
+          "frame_number": 15435,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff f9 44",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "98 a3",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "f9 44"
+        }
+      ],
+      "other_requests": []
+    },
+    {
+      "channel": 2,
+      "gain_db": -12.0,
+      "name": "AD42 Input2 -11 -> -12 dB",
+      "start_unix_s": 1789818604.1650798,
+      "end_unix_s": 1789818608.689152,
+      "poll_count": 146,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818606.160808,
+          "frame_number": 16719,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 98 47 fd 00 ff 97 ce",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "98 47",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "97 ce"
+        }
+      ],
+      "other_requests": []
+    },
+    {
+      "channel": 2,
+      "gain_db": -10.0,
+      "name": "AD42 Input2 -12 -> -10 dB",
+      "start_unix_s": 1789818612.7132685,
+      "end_unix_s": 1789818617.2809682,
+      "poll_count": 147,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818614.644895,
+          "frame_number": 17843,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 9f 0f fd 00 ff 21 37",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "9f 0f",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "21 37"
+        }
+      ],
+      "other_requests": []
+    },
+    {
+      "channel": 2,
+      "gain_db": -11.0,
+      "name": "AD42 Input2 -10 -> -11 dB",
+      "start_unix_s": 1789818621.257977,
+      "end_unix_s": 1789818625.6580303,
+      "poll_count": 146,
+      "unusual_requests": 2,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818622.931243,
+          "frame_number": 18946,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff a6 1b",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "98 a3",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "a6 1b"
+        }
+      ],
+      "other_requests": [
+        {
+          "timestamp": 1789818621.601704,
+          "frame_number": 18763,
+          "dst_ip": "169.254.247.227",
+          "dst_mac": "b8:96:74:02:a1:58",
+          "src_port": 56153,
+          "opcode": "0xea",
+          "length": 44,
+          "hex": "00 27 44 4a ea 2a 6f f4 7b 2a 09 14 b5 83 c6 96 64 58 4e 2c 31 54 1e 2b 11 e9 d4 b6 4f 87 03 2a 14 54 fc 0f ea 2d 08 fd 00 ff 9b 62",
+          "is_poll": false,
+          "is_17byte_ed_candidate": false,
+          "value_bytes_10_11": null,
+          "fixed_prefix_0_9": null,
+          "trailer_15_16": null
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "gain_db": -10.0,
+      "name": "AD42 Input2 -11 -> -10 dB",
+      "start_unix_s": 1789818629.8700118,
+      "end_unix_s": 1789818634.5932305,
+      "poll_count": 153,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818631.943294,
+          "frame_number": 20145,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 9f 0f fd 00 ff 3a 2c",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "9f 0f",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "3a 2c"
+        }
+      ],
+      "other_requests": []
+    }
+  ],
+  "selected_device_action_summaries": [
+    {
+      "channel": null,
+      "gain_db": null,
+      "name": "IDLE baseline",
+      "start_unix_s": 1789818481.0263867,
+      "end_unix_s": 1789818486.026837,
+      "poll_count": 81,
+      "unusual_requests": 0,
+      "gain_candidate_count": 0,
+      "gain_candidates": [],
+      "other_requests": []
+    },
+    {
+      "channel": 1,
+      "gain_db": -11.0,
+      "name": "AD42 Input1 -10 -> -11 dB",
+      "start_unix_s": 1789818492.6950297,
+      "end_unix_s": 1789818502.076972,
+      "poll_count": 150,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818495.53758,
+          "frame_number": 1976,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff 8f 32",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "98 a3",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "8f 32"
+        }
+      ],
+      "other_requests": []
+    },
+    {
+      "channel": 1,
+      "gain_db": -12.0,
+      "name": "AD42 Input1 -11 -> -12 dB",
+      "start_unix_s": 1789818506.0764916,
+      "end_unix_s": 1789818511.710658,
+      "poll_count": 91,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818508.889234,
+          "frame_number": 3753,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 98 47 fd 00 ff 67 3e",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "98 47",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "67 3e"
+        }
+      ],
+      "other_requests": []
+    },
+    {
+      "channel": 1,
+      "gain_db": -13.0,
+      "name": "AD42 Input1 -12 -> -13 dB",
+      "start_unix_s": 1789818525.463274,
+      "end_unix_s": 1789818531.8739007,
+      "poll_count": 103,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818528.86923,
+          "frame_number": 6416,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 99 fb fd 00 ff ac 48",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "99 fb",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "ac 48"
+        }
+      ],
+      "other_requests": []
+    },
+    {
+      "channel": 1,
+      "gain_db": -14.0,
+      "name": "AD42 Input1 -13 -> -14 dB",
+      "start_unix_s": 1789818534.9541037,
+      "end_unix_s": 1789818540.6517289,
+      "poll_count": 93,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818537.894352,
+          "frame_number": 7620,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 99 9f fd 00 ff 3f bf",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "99 9f",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "3f bf"
+        }
+      ],
+      "other_requests": []
+    },
+    {
+      "channel": 1,
+      "gain_db": -15.0,
+      "name": "AD42 Input1 -14 -> -15 dB",
+      "start_unix_s": 1789818549.4978573,
+      "end_unix_s": 1789818555.3485193,
+      "poll_count": 96,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818552.608994,
+          "frame_number": 9605,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 99 33 fd 00 ff 34 18",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "99 33",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "34 18"
+        }
+      ],
+      "other_requests": []
+    },
+    {
+      "channel": 1,
+      "gain_db": -10.0,
+      "name": "AD42 Input1 -15 -> -10 dB",
+      "start_unix_s": 1789818558.1518714,
+      "end_unix_s": 1789818562.9609685,
+      "poll_count": 77,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818560.229809,
+          "frame_number": 10618,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 9f 0f fd 00 ff b0 a6",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "9f 0f",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "b0 a6"
+        }
+      ],
+      "other_requests": []
+    },
+    {
+      "channel": 1,
+      "gain_db": -11.0,
+      "name": "AD42 Input1 -10 -> -11 dB",
+      "start_unix_s": 1789818565.96039,
+      "end_unix_s": 1789818570.5492196,
+      "poll_count": 73,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818567.976307,
+          "frame_number": 11649,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff 2e 93",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "98 a3",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "2e 93"
+        }
+      ],
+      "other_requests": []
+    },
+    {
+      "channel": 1,
+      "gain_db": -10.0,
+      "name": "AD42 Input1 -11 -> -10 dB",
+      "start_unix_s": 1789818573.2444327,
+      "end_unix_s": 1789818578.6609378,
+      "poll_count": 87,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818576.042468,
+          "frame_number": 12726,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 9f 0f fd 00 ff b0 a6",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "9f 0f",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "b0 a6"
+        }
+      ],
+      "other_requests": []
+    },
+    {
+      "channel": 1,
+      "gain_db": 0.0,
+      "name": "AD42 Input1 -10 -> 0 dB",
+      "start_unix_s": 1789818580.163218,
+      "end_unix_s": 1789818584.6185791,
+      "poll_count": 71,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818582.072953,
+          "frame_number": 13526,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 63 17 fd 00 ff 13 e1",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "63 17",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "13 e1"
+        }
+      ],
+      "other_requests": []
+    },
+    {
+      "channel": 1,
+      "gain_db": -10.0,
+      "name": "AD42 Input1 0 -> -10 dB",
+      "start_unix_s": 1789818586.404631,
+      "end_unix_s": 1789818592.0342703,
+      "poll_count": 90,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818589.477661,
+          "frame_number": 14501,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 9f 0f fd 00 ff 89 9f",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "9f 0f",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "89 9f"
+        }
+      ],
+      "other_requests": []
+    },
+    {
+      "channel": 2,
+      "gain_db": -11.0,
+      "name": "AD42 Input2 -10 -> -11 dB",
+      "start_unix_s": 1789818594.3353028,
+      "end_unix_s": 1789818599.1194668,
+      "poll_count": 77,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818596.461189,
+          "frame_number": 15435,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff f9 44",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "98 a3",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "f9 44"
+        }
+      ],
+      "other_requests": []
+    },
+    {
+      "channel": 2,
+      "gain_db": -12.0,
+      "name": "AD42 Input2 -11 -> -12 dB",
+      "start_unix_s": 1789818604.1650798,
+      "end_unix_s": 1789818608.689152,
+      "poll_count": 72,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818606.160808,
+          "frame_number": 16719,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 98 47 fd 00 ff 97 ce",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "98 47",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "97 ce"
+        }
+      ],
+      "other_requests": []
+    },
+    {
+      "channel": 2,
+      "gain_db": -10.0,
+      "name": "AD42 Input2 -12 -> -10 dB",
+      "start_unix_s": 1789818612.7132685,
+      "end_unix_s": 1789818617.2809682,
+      "poll_count": 73,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818614.644895,
+          "frame_number": 17843,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 9f 0f fd 00 ff 21 37",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "9f 0f",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "21 37"
+        }
+      ],
+      "other_requests": []
+    },
+    {
+      "channel": 2,
+      "gain_db": -11.0,
+      "name": "AD42 Input2 -10 -> -11 dB",
+      "start_unix_s": 1789818621.257977,
+      "end_unix_s": 1789818625.6580303,
+      "poll_count": 72,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818622.931243,
+          "frame_number": 18946,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff a6 1b",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "98 a3",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "a6 1b"
+        }
+      ],
+      "other_requests": []
+    },
+    {
+      "channel": 2,
+      "gain_db": -10.0,
+      "name": "AD42 Input2 -11 -> -10 dB",
+      "start_unix_s": 1789818629.8700118,
+      "end_unix_s": 1789818634.5932305,
+      "poll_count": 76,
+      "unusual_requests": 1,
+      "gain_candidate_count": 1,
+      "gain_candidates": [
+        {
+          "timestamp": 1789818631.943294,
+          "frame_number": 20145,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "src_port": 56071,
+          "opcode": "0xed",
+          "length": 17,
+          "hex": "00 0c 44 4a ed 25 62 d7 7b 2a 9f 0f fd 00 ff 3a 2c",
+          "is_poll": false,
+          "is_17byte_ed_candidate": true,
+          "value_bytes_10_11": "9f 0f",
+          "fixed_prefix_0_9": "00 0c 44 4a ed 25 62 d7 7b 2a",
+          "trailer_15_16": "3a 2c"
+        }
+      ],
+      "other_requests": []
+    }
+  ],
+  "candidate_field_clues": [
+    {
+      "channel": 1,
+      "offset": 11,
+      "width": 1,
+      "distinct_tokens": 7,
+      "gain_to_hex": {
+        "-15": "33",
+        "-14": "9f",
+        "-13": "fb",
+        "-12": "47",
+        "-11": "a3",
+        "-10": "0f",
+        "0": "17"
+      },
+      "monotonic_unsigned_be": false,
+      "monotonic_unsigned_le": false
+    },
+    {
+      "channel": 1,
+      "offset": 10,
+      "width": 2,
+      "distinct_tokens": 7,
+      "gain_to_hex": {
+        "-15": "99 33",
+        "-14": "99 9f",
+        "-13": "99 fb",
+        "-12": "98 47",
+        "-11": "98 a3",
+        "-10": "9f 0f",
+        "0": "63 17"
+      },
+      "monotonic_unsigned_be": false,
+      "monotonic_unsigned_le": false
+    },
+    {
+      "channel": 1,
+      "offset": 11,
+      "width": 2,
+      "distinct_tokens": 7,
+      "gain_to_hex": {
+        "-15": "33 fd",
+        "-14": "9f fd",
+        "-13": "fb fd",
+        "-12": "47 fd",
+        "-11": "a3 fd",
+        "-10": "0f fd",
+        "0": "17 fd"
+      },
+      "monotonic_unsigned_be": false,
+      "monotonic_unsigned_le": false
+    },
+    {
+      "channel": 1,
+      "offset": 8,
+      "width": 4,
+      "distinct_tokens": 7,
+      "gain_to_hex": {
+        "-15": "7b 2a 99 33",
+        "-14": "7b 2a 99 9f",
+        "-13": "7b 2a 99 fb",
+        "-12": "7b 2a 98 47",
+        "-11": "7b 2a 98 a3",
+        "-10": "7b 2a 9f 0f",
+        "0": "7b 2a 63 17"
+      },
+      "monotonic_unsigned_be": false,
+      "monotonic_unsigned_le": false
+    },
+    {
+      "channel": 1,
+      "offset": 9,
+      "width": 4,
+      "distinct_tokens": 7,
+      "gain_to_hex": {
+        "-15": "2a 99 33 fd",
+        "-14": "2a 99 9f fd",
+        "-13": "2a 99 fb fd",
+        "-12": "2a 98 47 fd",
+        "-11": "2a 98 a3 fd",
+        "-10": "2a 9f 0f fd",
+        "0": "2a 63 17 fd"
+      },
+      "monotonic_unsigned_be": false,
+      "monotonic_unsigned_le": false
+    },
+    {
+      "channel": 1,
+      "offset": 10,
+      "width": 4,
+      "distinct_tokens": 7,
+      "gain_to_hex": {
+        "-15": "99 33 fd 00",
+        "-14": "99 9f fd 00",
+        "-13": "99 fb fd 00",
+        "-12": "98 47 fd 00",
+        "-11": "98 a3 fd 00",
+        "-10": "9f 0f fd 00",
+        "0": "63 17 fd 00"
+      },
+      "monotonic_unsigned_be": false,
+      "monotonic_unsigned_le": false
+    },
+    {
+      "channel": 1,
+      "offset": 11,
+      "width": 4,
+      "distinct_tokens": 7,
+      "gain_to_hex": {
+        "-15": "33 fd 00 ff",
+        "-14": "9f fd 00 ff",
+        "-13": "fb fd 00 ff",
+        "-12": "47 fd 00 ff",
+        "-11": "a3 fd 00 ff",
+        "-10": "0f fd 00 ff",
+        "0": "17 fd 00 ff"
+      },
+      "monotonic_unsigned_be": false,
+      "monotonic_unsigned_le": false
+    },
+    {
+      "channel": 1,
+      "offset": 10,
+      "width": 1,
+      "distinct_tokens": 4,
+      "gain_to_hex": {
+        "-15": "99",
+        "-14": "99",
+        "-13": "99",
+        "-12": "98",
+        "-11": "98",
+        "-10": "9f",
+        "0": "63"
+      },
+      "monotonic_unsigned_be": false,
+      "monotonic_unsigned_le": false
+    },
+    {
+      "channel": 1,
+      "offset": 9,
+      "width": 2,
+      "distinct_tokens": 4,
+      "gain_to_hex": {
+        "-15": "2a 99",
+        "-14": "2a 99",
+        "-13": "2a 99",
+        "-12": "2a 98",
+        "-11": "2a 98",
+        "-10": "2a 9f",
+        "0": "2a 63"
+      },
+      "monotonic_unsigned_be": false,
+      "monotonic_unsigned_le": false
+    },
+    {
+      "channel": 1,
+      "offset": 7,
+      "width": 4,
+      "distinct_tokens": 4,
+      "gain_to_hex": {
+        "-15": "d7 7b 2a 99",
+        "-14": "d7 7b 2a 99",
+        "-13": "d7 7b 2a 99",
+        "-12": "d7 7b 2a 98",
+        "-11": "d7 7b 2a 98",
+        "-10": "d7 7b 2a 9f",
+        "0": "d7 7b 2a 63"
+      },
+      "monotonic_unsigned_be": false,
+      "monotonic_unsigned_le": false
+    },
+    {
+      "channel": 2,
+      "offset": 11,
+      "width": 1,
+      "distinct_tokens": 3,
+      "gain_to_hex": {
+        "-12": "47",
+        "-11": "a3",
+        "-10": "0f"
+      },
+      "monotonic_unsigned_be": false,
+      "monotonic_unsigned_le": false
+    },
+    {
+      "channel": 2,
+      "offset": 10,
+      "width": 2,
+      "distinct_tokens": 3,
+      "gain_to_hex": {
+        "-12": "98 47",
+        "-11": "98 a3",
+        "-10": "9f 0f"
+      },
+      "monotonic_unsigned_be": true,
+      "monotonic_unsigned_le": false
+    },
+    {
+      "channel": 2,
+      "offset": 11,
+      "width": 2,
+      "distinct_tokens": 3,
+      "gain_to_hex": {
+        "-12": "47 fd",
+        "-11": "a3 fd",
+        "-10": "0f fd"
+      },
+      "monotonic_unsigned_be": false,
+      "monotonic_unsigned_le": false
+    },
+    {
+      "channel": 2,
+      "offset": 8,
+      "width": 4,
+      "distinct_tokens": 3,
+      "gain_to_hex": {
+        "-12": "7b 2a 98 47",
+        "-11": "7b 2a 98 a3",
+        "-10": "7b 2a 9f 0f"
+      },
+      "monotonic_unsigned_be": true,
+      "monotonic_unsigned_le": false
+    },
+    {
+      "channel": 2,
+      "offset": 9,
+      "width": 4,
+      "distinct_tokens": 3,
+      "gain_to_hex": {
+        "-12": "2a 98 47 fd",
+        "-11": "2a 98 a3 fd",
+        "-10": "2a 9f 0f fd"
+      },
+      "monotonic_unsigned_be": true,
+      "monotonic_unsigned_le": false
+    },
+    {
+      "channel": 2,
+      "offset": 10,
+      "width": 4,
+      "distinct_tokens": 3,
+      "gain_to_hex": {
+        "-12": "98 47 fd 00",
+        "-11": "98 a3 fd 00",
+        "-10": "9f 0f fd 00"
+      },
+      "monotonic_unsigned_be": true,
+      "monotonic_unsigned_le": false
+    },
+    {
+      "channel": 2,
+      "offset": 11,
+      "width": 4,
+      "distinct_tokens": 3,
+      "gain_to_hex": {
+        "-12": "47 fd 00 ff",
+        "-11": "a3 fd 00 ff",
+        "-10": "0f fd 00 ff"
+      },
+      "monotonic_unsigned_be": false,
+      "monotonic_unsigned_le": false
+    }
+  ],
+  "hypotheses": [
+    "00 0c 44 4a ed ... is a candidate gain command, not established.",
+    "Bytes 10-11 are a candidate gain field, not established.",
+    "Bytes 15-16 may contain validation, sequence, or a checksum."
+  ]
+}

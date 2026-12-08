@@ -1,0 +1,31 @@
+name: Docs
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**", Makefile, .github/workflows/docs.yml]
+  pull_request:
+    paths: ["docs/**", Makefile, .github/workflows/docs.yml]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  pdf:
+    name: Build the PDF
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      # The packages whose files pdflatex reads for this page, found with pdflatex -recorder.
+      - name: Install pandoc and LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pandoc lmodern texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-plain-generic
+      - run: make docs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wire-format-pdf
+          path: docs/wire-format.pdf
+          if-no-files-found: error

@@ -1,0 +1,43 @@
+ADMARK OUTPUT 1/2 LINK DIAGNOSTIC (passive capture)
+Capture: admark_output_link_20260919_151800.pcap; frames=6185; requests=1479; polls=1469
+Selected GUI model: AD42; DSP destination: 169.254.107.75
+Target basis: prior device/MAC association; model label tentative
+GUI values and link state are operator-intended, NOT read back from DSP.
+Offsets are zero-based. Known delay field @10:14 is BE microseconds XOR 0x6317B284.
+The secondary field @22:24, when present, is an UNVERIFIED semantic mapping.
+
+BASELINE: 0 nonpoll messages; by IP: {}
+1. [unlinked] output_1_delay -> 1 ms | performed=True | candidate messages=1 | nonpoll by IP={'169.254.247.227': 1, '169.254.107.75': 1}
+ frame#1098 dst=169.254.107.75 type=0xed len=19 xor=aa selector[8]=fb primary[10:14]=63 17 b1 6c primary_decoded=1ms
+    00 0e 44 4a ed 27 60 df fb 2a 63 17 b1 6c fd 00 ff b0 15
+
+2. [unlinked] output_2_delay -> 2 ms | performed=True | candidate messages=1 | nonpoll by IP={'169.254.107.75': 1}
+ frame#1803 dst=169.254.107.75 type=0xed len=19 xor=aa selector[8]=fa primary[10:14]=63 17 b5 54 primary_decoded=2ms
+    00 0e 44 4a ed 27 60 df fa 2a 63 17 b5 54 fd 00 ff 4c d4
+
+3. [unlinked] output_1_delay -> 0 ms | performed=True | candidate messages=1 | nonpoll by IP={'169.254.107.75': 1, '169.254.247.227': 1}
+ frame#2442 dst=169.254.107.75 type=0xed len=19 xor=aa selector[8]=fb primary[10:14]=63 17 b2 84 primary_decoded=0ms
+    00 0e 44 4a ed 27 60 df fb 2a 63 17 b2 84 fd 00 ff d9 97
+
+4. [unlinked] output_2_delay -> 0 ms | performed=True | candidate messages=1 | nonpoll by IP={'169.254.107.75': 1}
+ frame#3230 dst=169.254.107.75 type=0xed len=19 xor=aa selector[8]=fa primary[10:14]=63 17 b2 84 primary_decoded=0ms
+    00 0e 44 4a ed 27 60 df fa 2a 63 17 b2 84 fd 00 ff 87 c8
+
+5. [link_change] output_1_2_link -> ON | performed=True | candidate messages=0 | nonpoll by IP={'169.254.107.75': 2, '169.254.247.227': 1}
+ frame#4445 dst=169.254.107.75 type=0xed len=16 xor=aa
+    00 0b 44 4a ed 2a 68 ce fb 28 62 fd 00 ff 93 ee
+ frame#4731 dst=169.254.107.75 type=0xfd len=9 xor=aa
+    00 04 44 4a fd 01 ff d1 72
+
+6. [linked] output_1_delay -> 1 ms | performed=True | candidate messages=1 | nonpoll by IP={'169.254.107.75': 1}
+ frame#5728 dst=169.254.107.75 type=0xed len=29 xor=aa selector[8]=fb primary[10:14]=63 17 b1 6c primary_decoded=1ms secondary[22:24]=1c c3 secondary_decoded=1ms
+    00 18 44 4a ed 27 60 df fb 2a 63 17 b1 6c cc 9c 66 3a cc 2b 36 5a 1c c3 fd 00 ff ae 45
+
+INTERPRETATION CHECKLIST:
+- Compare 1 ms Output 1 with 2 ms Output 2 while explicitly UNLINKED.
+- For 29-byte packets, compare primary vs secondary decoded values.
+- Link-toggle packets may be structurally different; do not label them as delays.
+- Look for an output selector or bundle-size change after link is enabled.
+- An identical packet for both GUI outputs does not establish independent addressing.
+- Tell us if changing one unlinked output changed the OTHER GUI delay readout.
+- Upload .report.txt and .analysis.json; keep the .pcap for further investigation.

@@ -1,0 +1,15 @@
+# Private: the capture PC's MAC, IP and NIC. See docs/wire-format.md, "Know what each run writes".
+# The .pcap files are excluded everywhere by the root .gitignore.
+*.session.json
+*.progress.json
+admark_[0-9]*[0-9].json
+
+# Run output the scripts leave in the working directory. Keep what matters in reports/ and captures/.
+*.report.txt
+*.analysis.json
+*.mapping.json
+admark_analysis/
+dsp_analysis/
+!/reports/*.report.txt
+!/reports/*.analysis.json
+!/captures/*.mapping.json

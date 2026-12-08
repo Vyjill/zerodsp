@@ -1,0 +1,91 @@
+ADMARK GAIN SWEEP — EXPERIMENT REPORT v0.3
+PCAP: admark_gain_20260919_134538.pcap | frames=20569 | parsed_PC_to_DSP=5025
+GUI model label (user): AD42 | PC MAC: 02:00:00:00:00:01
+Selected target IP: 169.254.107.75 | basis: 17-byte ED candidates during 15 labeled actions; tentative
+Note: model and gain-byte decoding remain UNVERIFIED.
+
+DEVICES (MAC -> observed IP):
+  b8:96:74:02:a1:58 -> 169.254.247.227
+  b8:96:74:02:d0:7d -> 169.254.107.75
+
+EXPERIMENTS (unusual requests exclude 9-byte FD periodic polling):
+01. Input 1 gain=-11 dB | polls=150 | nonpoll=1 | 17-byte ED=1
+    169.254.107.75 t=1789818495.538 frame#1976 VALUE?=98 a3 TRAILER=8f 32
+      00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff 8f 32
+02. Input 1 gain=-12 dB | polls=91 | nonpoll=1 | 17-byte ED=1
+    169.254.107.75 t=1789818508.889 frame#3753 VALUE?=98 47 TRAILER=67 3e
+      00 0c 44 4a ed 25 62 d7 7b 2a 98 47 fd 00 ff 67 3e
+03. Input 1 gain=-13 dB | polls=103 | nonpoll=1 | 17-byte ED=1
+    169.254.107.75 t=1789818528.869 frame#6416 VALUE?=99 fb TRAILER=ac 48
+      00 0c 44 4a ed 25 62 d7 7b 2a 99 fb fd 00 ff ac 48
+04. Input 1 gain=-14 dB | polls=93 | nonpoll=1 | 17-byte ED=1
+    169.254.107.75 t=1789818537.894 frame#7620 VALUE?=99 9f TRAILER=3f bf
+      00 0c 44 4a ed 25 62 d7 7b 2a 99 9f fd 00 ff 3f bf
+05. Input 1 gain=-15 dB | polls=96 | nonpoll=1 | 17-byte ED=1
+    169.254.107.75 t=1789818552.609 frame#9605 VALUE?=99 33 TRAILER=34 18
+      00 0c 44 4a ed 25 62 d7 7b 2a 99 33 fd 00 ff 34 18
+06. Input 1 gain=-10 dB | polls=77 | nonpoll=1 | 17-byte ED=1
+    169.254.107.75 t=1789818560.230 frame#10618 VALUE?=9f 0f TRAILER=b0 a6
+      00 0c 44 4a ed 25 62 d7 7b 2a 9f 0f fd 00 ff b0 a6
+07. Input 1 gain=-11 dB | polls=73 | nonpoll=1 | 17-byte ED=1
+    169.254.107.75 t=1789818567.976 frame#11649 VALUE?=98 a3 TRAILER=2e 93
+      00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff 2e 93
+08. Input 1 gain=-10 dB | polls=87 | nonpoll=1 | 17-byte ED=1
+    169.254.107.75 t=1789818576.042 frame#12726 VALUE?=9f 0f TRAILER=b0 a6
+      00 0c 44 4a ed 25 62 d7 7b 2a 9f 0f fd 00 ff b0 a6
+09. Input 1 gain=0 dB | polls=71 | nonpoll=1 | 17-byte ED=1
+    169.254.107.75 t=1789818582.073 frame#13526 VALUE?=63 17 TRAILER=13 e1
+      00 0c 44 4a ed 25 62 d7 7b 2a 63 17 fd 00 ff 13 e1
+10. Input 1 gain=-10 dB | polls=90 | nonpoll=1 | 17-byte ED=1
+    169.254.107.75 t=1789818589.478 frame#14501 VALUE?=9f 0f TRAILER=89 9f
+      00 0c 44 4a ed 25 62 d7 7b 2a 9f 0f fd 00 ff 89 9f
+11. Input 2 gain=-11 dB | polls=77 | nonpoll=1 | 17-byte ED=1
+    169.254.107.75 t=1789818596.461 frame#15435 VALUE?=98 a3 TRAILER=f9 44
+      00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff f9 44
+12. Input 2 gain=-12 dB | polls=72 | nonpoll=1 | 17-byte ED=1
+    169.254.107.75 t=1789818606.161 frame#16719 VALUE?=98 47 TRAILER=97 ce
+      00 0c 44 4a ed 25 62 d7 7b 2a 98 47 fd 00 ff 97 ce
+13. Input 2 gain=-10 dB | polls=73 | nonpoll=1 | 17-byte ED=1
+    169.254.107.75 t=1789818614.645 frame#17843 VALUE?=9f 0f TRAILER=21 37
+      00 0c 44 4a ed 25 62 d7 7b 2a 9f 0f fd 00 ff 21 37
+14. Input 2 gain=-11 dB | polls=72 | nonpoll=1 | 17-byte ED=1
+    169.254.107.75 t=1789818622.931 frame#18946 VALUE?=98 a3 TRAILER=a6 1b
+      00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff a6 1b
+15. Input 2 gain=-10 dB | polls=76 | nonpoll=1 | 17-byte ED=1
+    169.254.107.75 t=1789818631.943 frame#20145 VALUE?=9f 0f TRAILER=3a 2c
+      00 0c 44 4a ed 25 62 d7 7b 2a 9f 0f fd 00 ff 3a 2c
+
+SAME SETTING REPEATED — candidate field at absolute offsets 10-11:
+  IP=169.254.107.75 Input1 -15 dB: tokens={'99 33': 1}
+  IP=169.254.107.75 Input1 -14 dB: tokens={'99 9f': 1}
+  IP=169.254.107.75 Input1 -13 dB: tokens={'99 fb': 1}
+  IP=169.254.107.75 Input1 -12 dB: tokens={'98 47': 1}
+  IP=169.254.107.75 Input1 -11 dB: tokens={'98 a3': 2}
+  IP=169.254.107.75 Input1 -10 dB: tokens={'9f 0f': 3}
+  IP=169.254.107.75 Input1 0 dB: tokens={'63 17': 1}
+  IP=169.254.107.75 Input2 -12 dB: tokens={'98 47': 1}
+  IP=169.254.107.75 Input2 -11 dB: tokens={'98 a3': 2}
+  IP=169.254.107.75 Input2 -10 dB: tokens={'9f 0f': 2}
+  Same token at repeated gain is a correlation clue, NOT proof of decoding.
+
+CANDIDATE FIELD SEARCH (single-command steps only):
+  Input1 offset=11 width=1 distinct=7 monotonic BE/LE=False/False gain->hex={'-15': '33', '-14': '9f', '-13': 'fb', '-12': '47', '-11': 'a3', '-10': '0f', '0': '17'}
+  Input1 offset=10 width=2 distinct=7 monotonic BE/LE=False/False gain->hex={'-15': '99 33', '-14': '99 9f', '-13': '99 fb', '-12': '98 47', '-11': '98 a3', '-10': '9f 0f', '0': '63 17'}
+  Input1 offset=11 width=2 distinct=7 monotonic BE/LE=False/False gain->hex={'-15': '33 fd', '-14': '9f fd', '-13': 'fb fd', '-12': '47 fd', '-11': 'a3 fd', '-10': '0f fd', '0': '17 fd'}
+  Input1 offset=8 width=4 distinct=7 monotonic BE/LE=False/False gain->hex={'-15': '7b 2a 99 33', '-14': '7b 2a 99 9f', '-13': '7b 2a 99 fb', '-12': '7b 2a 98 47', '-11': '7b 2a 98 a3', '-10': '7b 2a 9f 0f', '0': '7b 2a 63 17'}
+  Input1 offset=9 width=4 distinct=7 monotonic BE/LE=False/False gain->hex={'-15': '2a 99 33 fd', '-14': '2a 99 9f fd', '-13': '2a 99 fb fd', '-12': '2a 98 47 fd', '-11': '2a 98 a3 fd', '-10': '2a 9f 0f fd', '0': '2a 63 17 fd'}
+  Input1 offset=10 width=4 distinct=7 monotonic BE/LE=False/False gain->hex={'-15': '99 33 fd 00', '-14': '99 9f fd 00', '-13': '99 fb fd 00', '-12': '98 47 fd 00', '-11': '98 a3 fd 00', '-10': '9f 0f fd 00', '0': '63 17 fd 00'}
+  Input1 offset=11 width=4 distinct=7 monotonic BE/LE=False/False gain->hex={'-15': '33 fd 00 ff', '-14': '9f fd 00 ff', '-13': 'fb fd 00 ff', '-12': '47 fd 00 ff', '-11': 'a3 fd 00 ff', '-10': '0f fd 00 ff', '0': '17 fd 00 ff'}
+  Input1 offset=10 width=1 distinct=4 monotonic BE/LE=False/False gain->hex={'-15': '99', '-14': '99', '-13': '99', '-12': '98', '-11': '98', '-10': '9f', '0': '63'}
+  Input1 offset=9 width=2 distinct=4 monotonic BE/LE=False/False gain->hex={'-15': '2a 99', '-14': '2a 99', '-13': '2a 99', '-12': '2a 98', '-11': '2a 98', '-10': '2a 9f', '0': '2a 63'}
+  Input1 offset=7 width=4 distinct=4 monotonic BE/LE=False/False gain->hex={'-15': 'd7 7b 2a 99', '-14': 'd7 7b 2a 99', '-13': 'd7 7b 2a 99', '-12': 'd7 7b 2a 98', '-11': 'd7 7b 2a 98', '-10': 'd7 7b 2a 9f', '0': 'd7 7b 2a 63'}
+  Input2 offset=11 width=1 distinct=3 monotonic BE/LE=False/False gain->hex={'-12': '47', '-11': 'a3', '-10': '0f'}
+  Input2 offset=10 width=2 distinct=3 monotonic BE/LE=True/False gain->hex={'-12': '98 47', '-11': '98 a3', '-10': '9f 0f'}
+  ... 5 more in analysis JSON
+
+CAPTURE HEALTH:
+  169.254.247.227 source_port=56153: TCP_gaps=0 retransmitted_overlap_bytes=0 parsed=2531
+  169.254.107.75 source_port=56071: TCP_gaps=0 retransmitted_overlap_bytes=0 parsed=2494
+
+NEXT: Upload this .report.txt and, if needed, the matching .session.json.
+Retain .pcap for inspection of exact timings and DSP->PC responses.

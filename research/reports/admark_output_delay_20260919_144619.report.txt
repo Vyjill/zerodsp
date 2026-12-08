@@ -1,0 +1,59 @@
+ADMARK OUTPUT DELAY mini-probe: admark_output_delay_20260919_144619.pcap
+Model selected in GUI: AD42 | selected DSP IP: 169.254.107.75 (previous capture MAC association (tentative))
+Capture: 7577 frames; 1821 parsed requests; 1802 polls
+GUI settings are operator-intended, not measured by the script.
+
+PER OUTPUT (three adjustments each: 1, 2, 0 ms):
+  OUT1 -> 1 ms: FOUND; nonpoll_by_ip={'169.254.107.75': 1}
+    type=0xed len=29 frame#849 XOR(all)=aa
+    payload: 00 18 44 4a ed 27 60 df fb 2a 63 17 b1 6c cc 9c 66 3a cc 2b 36 5a 1c c3 fd 00 ff 9f 74
+    bytes[8]=fb bytes[10:14]=63 17 b1 6c
+  OUT1 -> 2 ms: FOUND; nonpoll_by_ip={'169.254.107.75': 1}
+    type=0xed len=29 frame#1237 XOR(all)=aa
+    payload: 00 18 44 4a ed 27 60 df fb 2a 63 17 b5 54 cc 9c 66 3a cc 2b 36 5a 18 fb fd 00 ff f5 1e
+    bytes[8]=fb bytes[10:14]=63 17 b5 54
+  OUT1 -> 0 ms: FOUND; nonpoll_by_ip={'169.254.107.75': 1}
+    type=0xed len=29 frame#1595 XOR(all)=aa
+    payload: 00 18 44 4a ed 27 60 df fb 2a 63 17 b2 84 cc 9c 66 3a cc 2b 36 5a 1f 2b fd 00 ff 46 ad
+    bytes[8]=fb bytes[10:14]=63 17 b2 84
+  OUT2 -> 1 ms: FOUND; nonpoll_by_ip={'169.254.107.75': 1, '169.254.247.227': 1}
+    type=0xed len=29 frame#2270 XOR(all)=aa
+    payload: 00 18 44 4a ed 27 60 df fb 2a 63 17 b1 6c cc 9c 66 3a cc 2b 36 5a 1c c3 fd 00 ff da 31
+    bytes[8]=fb bytes[10:14]=63 17 b1 6c
+  OUT2 -> 2 ms: FOUND; nonpoll_by_ip={'169.254.107.75': 1}
+    type=0xed len=29 frame#2514 XOR(all)=aa
+    payload: 00 18 44 4a ed 27 60 df fb 2a 63 17 b5 54 cc 9c 66 3a cc 2b 36 5a 18 fb fd 00 ff 11 fa
+    bytes[8]=fb bytes[10:14]=63 17 b5 54
+  OUT2 -> 0 ms: FOUND; nonpoll_by_ip={'169.254.107.75': 1}
+    type=0xed len=29 frame#2927 XOR(all)=aa
+    payload: 00 18 44 4a ed 27 60 df fb 2a 63 17 b2 84 cc 9c 66 3a cc 2b 36 5a 1f 2b fd 00 ff 6c 87
+    bytes[8]=fb bytes[10:14]=63 17 b2 84
+  OUT3 -> 1 ms: FOUND; nonpoll_by_ip={'169.254.107.75': 1}
+    type=0xed len=19 frame#3565 XOR(all)=aa
+    payload: 00 0e 44 4a ed 27 60 df f9 2a 63 17 b1 6c fd 00 ff f8 5f
+    bytes[8]=f9 bytes[10:14]=63 17 b1 6c
+  OUT3 -> 2 ms: FOUND; nonpoll_by_ip={'169.254.107.75': 1}
+    type=0xed len=19 frame#3900 XOR(all)=aa
+    payload: 00 0e 44 4a ed 27 60 df f9 2a 63 17 b5 54 fd 00 ff 43 d8
+    bytes[8]=f9 bytes[10:14]=63 17 b5 54
+  OUT3 -> 0 ms: NO UNIQUE COMMAND; nonpoll_by_ip={'169.254.107.75': 2, '169.254.247.227': 1}
+    OTHER: 00 0e 44 4a ed 27 60 df f9 2a 63 17 b9 3c fd 00 ff 8e 71
+    OTHER: 00 0e 44 4a ed 27 60 df f9 2a 63 17 b2 84 fd 00 ff bb f7
+  OUT4 -> 1 ms: FOUND; nonpoll_by_ip={'169.254.107.75': 2, '169.254.247.227': 1}
+    type=0xed len=19 frame#6665 XOR(all)=aa
+    payload: 00 0e 44 4a ed 27 60 df f8 2a 63 17 b1 6c fd 00 ff a6 00
+    bytes[8]=f8 bytes[10:14]=63 17 b1 6c
+  OUT4 -> 2 ms: FOUND; nonpoll_by_ip={'169.254.107.75': 1}
+    type=0xed len=19 frame#7069 XOR(all)=aa
+    payload: 00 0e 44 4a ed 27 60 df f8 2a 63 17 b5 54 fd 00 ff fe 64
+    bytes[8]=f8 bytes[10:14]=63 17 b5 54
+  OUT4 -> 0 ms: NO UNIQUE COMMAND; nonpoll_by_ip={'169.254.107.75': 2}
+    OTHER: 00 0e 44 4a ed 27 60 df f8 2a 63 17 b2 84 fd 00 ff 45 08
+    OTHER: 00 0e 44 4a ed 27 60 df f8 2a 63 17 b2 84 fd 00 ff 5d 10
+
+EXACT XOR MASK CANDIDATES (0/1/2 ms):
+  {"byteorder": "big", "matches_input_delay_mask": false, "offset": 10, "per_output_masks": {"1": "0x6317b284", "2": "0x6317b284"}, "same_mask_all_4_outputs": false, "scale": 1000, "unit": "microseconds", "width_bytes": 4}
+  {"byteorder": "big", "matches_input_delay_mask": false, "offset": 12, "per_output_masks": {"1": "0xb284", "2": "0xb284"}, "same_mask_all_4_outputs": false, "scale": 1000, "unit": "microseconds", "width_bytes": 2}
+
+IMPORTANT: A 0/1/2 ms sweep CANNOT prove 32-bit integer encoding (upper 16 bits may be constant). It does compare output IDs and possible XOR masks.
+Upload .report.txt and .analysis.json; keep .pcap locally.

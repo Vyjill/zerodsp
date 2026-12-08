@@ -1,0 +1,122 @@
+ADMARK DECIMAL GAIN / CHANNEL / ENDPOINT REPORT v0.4
+PCAP: admark_decimal_20260919_140516.pcap | frames=27573 | PC->DSP messages=6731 | polls=6701
+PC: 02:00:00:00:00:01 (169.254.90.203) | NIC: Ethernet
+GUI device label: AD42 (human-selected, not independently verified)
+Target: 169.254.107.75 | 17-byte ED candidates during 22 labeled actions; tentative
+Note: channel and read-back confirmation are USER-REPORTED, not independently sensed.
+
+PREFLIGHT / STREAM HEALTH:
+  {"dst_ip_counts": {"169.254.107.75": 47, "169.254.247.227": 49}, "passed": true, "pc_to_apipa_dsp_tcp_payload_frames": 96, "poll_candidate_frames": 96}
+  169.254.247.227 tcp srcport=56153 parsed=3376 gaps=0 overlaps=0
+  169.254.107.75 tcp srcport=56071 parsed=3355 gaps=0 overlaps=0
+
+EACH ACTION — full candidate 17-byte ED hex; other commands included when present:
+01. [OK] IN1   -11 dB readback=-11 polls=85 ED=1 other=0
+    169.254.107.75 frame#3288 bytes10:11=98 a3 trailer=1c a1 XOR=aa xorAA=True
+      00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff 1c a1
+02. [OK] IN1 -11.1 dB readback=-11.1 polls=97 ED=0 other=0
+03. [OK] IN1 -11.2 dB readback=-11.2 polls=97 ED=1 other=0
+    169.254.107.75 frame#5735 bytes10:11=98 b7 trailer=48 e1 XOR=aa xorAA=True
+      00 0c 44 4a ed 25 62 d7 7b 2a 98 b7 fd 00 ff 48 e1
+04. [OK] IN1 -11.5 dB readback=-11.5 polls=87 ED=1 other=0
+    169.254.107.75 frame#6759 bytes10:11=98 95 trailer=c5 4e XOR=aa xorAA=True
+      00 0c 44 4a ed 25 62 d7 7b 2a 98 95 fd 00 ff c5 4e
+05. [OK] IN1   -12 dB readback=-12 polls=86 ED=1 other=0
+    169.254.107.75 frame#7889 bytes10:11=98 47 trailer=51 08 XOR=aa xorAA=True
+      00 0c 44 4a ed 25 62 d7 7b 2a 98 47 fd 00 ff 51 08
+06. [OK] IN1 -10.5 dB readback=-10.5 polls=82 ED=1 other=0
+    169.254.107.75 frame#8890 bytes10:11=98 f1 trailer=cb 24 XOR=aa xorAA=True
+      00 0c 44 4a ed 25 62 d7 7b 2a 98 f1 fd 00 ff cb 24
+07. [OK] IN1 -10.1 dB readback=-10.1 polls=84 ED=1 other=0
+    169.254.107.75 frame#9715 bytes10:11=9f 19 trailer=31 31 XOR=aa xorAA=True
+      00 0c 44 4a ed 25 62 d7 7b 2a 9f 19 fd 00 ff 31 31
+08. [OK] IN1   -10 dB readback=-10 polls=73 ED=1 other=0
+    169.254.107.75 frame#10591 bytes10:11=9f 0f trailer=9c 8a XOR=aa xorAA=True
+      00 0c 44 4a ed 25 62 d7 7b 2a 9f 0f fd 00 ff 9c 8a
+09. [OK] IN1   -11 dB readback=-11 polls=90 ED=1 other=0
+    169.254.107.75 frame#11719 bytes10:11=98 a3 trailer=27 9a XOR=aa xorAA=True
+      00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff 27 9a
+10. [OK] IN1   -48 dB readback=-48 polls=108 ED=1 other=0
+    169.254.107.75 frame#12769 bytes10:11=8e 57 trailer=a6 f9 XOR=aa xorAA=True
+      00 0c 44 4a ed 25 62 d7 7b 2a 8e 57 fd 00 ff a6 f9
+11. [OK] IN1 -47.9 dB readback=-47.9 polls=101 ED=1 other=0
+    169.254.107.75 frame#14092 bytes10:11=8e 5d trailer=49 1c XOR=aa xorAA=True
+      00 0c 44 4a ed 25 62 d7 7b 2a 8e 5d fd 00 ff 49 1c
+12. [OK] IN1 -47.5 dB readback=-47.5 polls=122 ED=1 other=0
+    169.254.107.75 frame#15353 bytes10:11=8e 65 trailer=e3 8e XOR=aa xorAA=True
+      00 0c 44 4a ed 25 62 d7 7b 2a 8e 65 fd 00 ff e3 8e
+13. [OK] IN1     0 dB readback=0 polls=71 ED=1 other=0
+    169.254.107.75 frame#16146 bytes10:11=63 17 trailer=45 b7 XOR=aa xorAA=True
+      00 0c 44 4a ed 25 62 d7 7b 2a 63 17 fd 00 ff 45 b7
+14. [OK] IN1   0.1 dB readback=0.1 polls=16 ED=0 other=0
+15. [OK] IN1  11.9 dB readback=11.9 polls=87 ED=1 other=0
+    169.254.107.75 frame#17793 bytes10:11=67 b1 trailer=10 40 XOR=aa xorAA=True
+      00 0c 44 4a ed 25 62 d7 7b 2a 67 b1 fd 00 ff 10 40
+16. [OK] IN1    12 dB readback=12 polls=78 ED=1 other=0
+    169.254.107.75 frame#18596 bytes10:11=67 a7 trailer=71 37 XOR=aa xorAA=True
+      00 0c 44 4a ed 25 62 d7 7b 2a 67 a7 fd 00 ff 71 37
+17. [OK] IN1   -10 dB readback=-10 polls=77 ED=1 other=0
+    169.254.107.75 frame#19690 bytes10:11=9f 0f trailer=f5 e3 XOR=aa xorAA=True
+      00 0c 44 4a ed 25 62 d7 7b 2a 9f 0f fd 00 ff f5 e3
+18. [OK] IN2   -11 dB readback=-11 polls=79 ED=1 other=0
+    169.254.107.75 frame#21827 bytes10:11=98 a3 trailer=fb 47 XOR=aa xorAA=True
+      00 0c 44 4a ed 25 62 d7 7a 2a 98 a3 fd 00 ff fb 47
+19. [OK] IN2 -11.1 dB readback=-11.1 polls=68 ED=1 other=0
+    169.254.107.75 frame#22649 bytes10:11=98 bd trailer=61 c3 XOR=aa xorAA=True
+      00 0c 44 4a ed 25 62 d7 7a 2a 98 bd fd 00 ff 61 c3
+20. [OK] IN2 -11.5 dB readback=-11.5 polls=82 ED=1 other=0
+    169.254.107.75 frame#23608 bytes10:11=98 95 trailer=d6 5c XOR=aa xorAA=True
+      00 0c 44 4a ed 25 62 d7 7a 2a 98 95 fd 00 ff d6 5c
+21. [OK] IN2   -10 dB readback=-10 polls=74 ED=1 other=0
+    169.254.107.75 frame#24472 bytes10:11=9f 0f trailer=41 56 XOR=aa xorAA=True
+      00 0c 44 4a ed 25 62 d7 7a 2a 9f 0f fd 00 ff 41 56
+22. [OK] IN2   -48 dB readback=-48 polls=86 ED=1 other=0
+    169.254.107.75 frame#25351 bytes10:11=8e 57 trailer=ac f2 XOR=aa xorAA=True
+      00 0c 44 4a ed 25 62 d7 7a 2a 8e 57 fd 00 ff ac f2
+23. [OK] IN2    12 dB readback=12 polls=90 ED=1 other=0
+    169.254.107.75 frame#26212 bytes10:11=67 a7 trailer=16 51 XOR=aa xorAA=True
+      00 0c 44 4a ed 25 62 d7 7a 2a 67 a7 fd 00 ff 16 51
+24. [OK] IN2   -10 dB readback=-10 polls=77 ED=1 other=0
+    169.254.107.75 frame#27258 bytes10:11=9f 0f trailer=96 81 XOR=aa xorAA=True
+      00 0c 44 4a ed 25 62 d7 7a 2a 9f 0f fd 00 ff 96 81
+
+GAIN FIELD TABLE (ONLY VALID USER-CONFIRMED SINGLE-ED ACTIONS):
+  Input1   -48 dB -> 8e 57 (n=1; repeat-stable=True; trailers=a6 f9)
+  Input1 -47.9 dB -> 8e 5d (n=1; repeat-stable=True; trailers=49 1c)
+  Input1 -47.5 dB -> 8e 65 (n=1; repeat-stable=True; trailers=e3 8e)
+  Input1   -12 dB -> 98 47 (n=1; repeat-stable=True; trailers=51 08)
+  Input1 -11.5 dB -> 98 95 (n=1; repeat-stable=True; trailers=c5 4e)
+  Input1 -11.2 dB -> 98 b7 (n=1; repeat-stable=True; trailers=48 e1)
+  Input1   -11 dB -> 98 a3 (n=2; repeat-stable=True; trailers=1c a1,27 9a)
+  Input1 -10.5 dB -> 98 f1 (n=1; repeat-stable=True; trailers=cb 24)
+  Input1 -10.1 dB -> 9f 19 (n=1; repeat-stable=True; trailers=31 31)
+  Input1   -10 dB -> 9f 0f (n=2; repeat-stable=True; trailers=9c 8a,f5 e3)
+  Input1     0 dB -> 63 17 (n=1; repeat-stable=True; trailers=45 b7)
+  Input1  11.9 dB -> 67 b1 (n=1; repeat-stable=True; trailers=10 40)
+  Input1    12 dB -> 67 a7 (n=1; repeat-stable=True; trailers=71 37)
+  Input2   -48 dB -> 8e 57 (n=1; repeat-stable=True; trailers=ac f2)
+  Input2 -11.5 dB -> 98 95 (n=1; repeat-stable=True; trailers=d6 5c)
+  Input2 -11.1 dB -> 98 bd (n=1; repeat-stable=True; trailers=61 c3)
+  Input2   -11 dB -> 98 a3 (n=1; repeat-stable=True; trailers=fb 47)
+  Input2   -10 dB -> 9f 0f (n=2; repeat-stable=True; trailers=41 56,96 81)
+  Input2    12 dB -> 67 a7 (n=1; repeat-stable=True; trailers=16 51)
+
+ENDPOINT HYPOTHESIS (-48=0000, +12=ffff):
+  Input1 -48 dB -> ['8e 57'] | proposed=00 00 | DIFFERENT
+  Input1  12 dB -> ['67 a7'] | proposed=ff ff | DIFFERENT
+  Input2 -48 dB -> ['8e 57'] | proposed=00 00 | DIFFERENT
+  Input2  12 dB -> ['67 a7'] | proposed=ff ff | DIFFERENT
+
+CROSS-CHANNEL COMPARISON (USER-CONFIRMED CHANNELS):
+    -48 dB: Input1=['8e 57'] Input2=['8e 57'] identical=True
+  -11.5 dB: Input1=['98 95'] Input2=['98 95'] identical=True
+    -11 dB: Input1=['98 a3'] Input2=['98 a3'] identical=True
+    -10 dB: Input1=['9f 0f'] Input2=['9f 0f'] identical=True
+     12 dB: Input1=['67 a7'] Input2=['67 a7'] identical=True
+
+INTERPRETATION NOTES:
+  ED gain field 10:11 is a hypothesis based on previous captures; additional
+  nonpoll request(s), including channel-selection commands, may be relevant.
+  Trailers can contain session/channel/counter information; never assume
+  that equality of bytes 10:11 proves identical channel addressing.
+  Upload this report and, if possible, the analysis JSON; keep PCAP locally.

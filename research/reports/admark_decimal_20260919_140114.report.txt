@@ -1,0 +1,35 @@
+ADMARK DECIMAL GAIN / CHANNEL / ENDPOINT REPORT v0.4
+PCAP: admark_decimal_20260919_140114.pcap | frames=10681 | PC->DSP messages=2607 | polls=2601
+PC: 02:00:00:00:00:01 (169.254.90.203) | NIC: Ethernet
+GUI device label: AD42 (human-selected, not independently verified)
+Target: 169.254.107.75 | 17-byte ED candidates during 1 labeled actions; tentative
+Note: channel and read-back confirmation are USER-REPORTED, not independently sensed.
+
+PREFLIGHT / STREAM HEALTH:
+  {"dst_ip_counts": {"169.254.107.75": 49, "169.254.247.227": 49}, "passed": true, "pc_to_apipa_dsp_tcp_payload_frames": 98, "poll_candidate_frames": 98}
+  169.254.107.75 tcp srcport=56071 parsed=1305 gaps=0 overlaps=0
+  169.254.247.227 tcp srcport=56153 parsed=1302 gaps=0 overlaps=0
+
+EACH ACTION — full candidate 17-byte ED hex; other commands included when present:
+01. [OK] IN1   -11 dB readback=-11 polls=216 ED=1 other=0
+    169.254.107.75 frame#9106 bytes10:11=98 a3 trailer=08 b5 XOR=aa xorAA=True
+      00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff 08 b5
+
+GAIN FIELD TABLE (ONLY VALID USER-CONFIRMED SINGLE-ED ACTIONS):
+  Input1   -11 dB -> 98 a3 (n=1; repeat-stable=True; trailers=08 b5)
+
+ENDPOINT HYPOTHESIS (-48=0000, +12=ffff):
+  Input1 -48 dB -> NOT CAPTURED | proposed=00 00 | NO_VALID_OBSERVATION
+  Input1  12 dB -> NOT CAPTURED | proposed=ff ff | NO_VALID_OBSERVATION
+  Input2 -48 dB -> NOT CAPTURED | proposed=00 00 | NO_VALID_OBSERVATION
+  Input2  12 dB -> NOT CAPTURED | proposed=ff ff | NO_VALID_OBSERVATION
+
+CROSS-CHANNEL COMPARISON (USER-CONFIRMED CHANNELS):
+  No overlapping valid measurements for both inputs.
+
+INTERPRETATION NOTES:
+  ED gain field 10:11 is a hypothesis based on previous captures; additional
+  nonpoll request(s), including channel-selection commands, may be relevant.
+  Trailers can contain session/channel/counter information; never assume
+  that equality of bytes 10:11 proves identical channel addressing.
+  Upload this report and, if possible, the analysis JSON; keep PCAP locally.

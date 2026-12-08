@@ -1,0 +1,60 @@
+# Documentation
+
+For anyone looking for a page about the project. It says which page answers which question, and what each file here holds.
+
+## Which page answers my question
+
+| Question | Page |
+|:--|:--|
+| What do the bytes on TCP port 50675 mean? | [wire-format.md](wire-format.md) |
+| How do I run a capture experiment? | [wire-format.md](wire-format.md#how-to-run-a-capture-experiment) |
+| What is in `research/`? | [wire-format.md](wire-format.md#where-things-are-in-the-folder) |
+| How do the library, the CLI and the GUI fit together, and why? | [architecture.md](architecture.md) |
+| What must I check on a unit before trusting the CLI? | [architecture.md](architecture.md#what-to-check-on-a-unit-before-trusting-the-cli) |
+| What does each library function promise? | [protocol-contract.md](protocol-contract.md) |
+| How do I call the library from C or Python? | [protocol-ffi.md](protocol-ffi.md) |
+| How do I build, use or change one part? | Its folder's README: [protocol](../protocol/README.md), [cli](../cli/README.md), [gui](../gui/README.md) |
+
+## What each file holds
+
+| File | Holds | For |
+|:--|:--|:--|
+| `wire-format.md` | Framing, value encodings, addressing, capture how-to, evidence, glossary | Developer decoding traffic; operator running a capture |
+| `wire-format.yaml` | Title page, table of contents and fonts of the PDF | Whoever restyles the PDF |
+| `figures/` | ALLControl screenshots shown in `wire-format.md` | Anyone reading `wire-format.md` |
+| `architecture.md` | Parts of the library and the CLI, design choices, unit checks | Developer extending the tools |
+| `protocol-contract.md` | What the Rust API of `admark-protocol` promises | Developer calling the library |
+| `protocol-ffi.md` | What the C ABI adds: names, memory rules, linking, versions | C, C++ and Python callers |
+| `notes/` | Original findings notes | Someone checking where a finding came from |
+
+## What `notes/` holds
+
+One note per experiment, kept as written. `wire-format.md` merges them and supersedes them.
+
+| Note | Topic |
+|:--|:--|
+| `admark_gain_findings.md` | Input gain |
+| `admark_delay_findings.md` | Input delay |
+| `admark_output_delay_findings.md` | Output delay |
+| `admark_output_link_findings.md` | Output 1/2 link |
+| `admark_output1_basic_and_eq_findings.md` | Output 1 basic controls, EQ band 1 |
+| `admark_eq_filter_type_findings.md` | EQ filter types |
+| `admark_eq_band_addressing_findings.md` | EQ band addressing |
+| `workspace_overview.md` | The original `docs/README.md` |
+
+- Some notes contradict each other or the folder. [wire-format.md](wire-format.md#where-the-source-notes-disagree-with-the-folder) lists each case.
+- Most paths in `workspace_overview.md` are wrong.
+
+## Rebuild the PDF
+
+```sh
+make docs    # from the root folder
+```
+
+- It writes `wire-format.pdf`, which git ignores. Each GitHub release attaches it.
+- Needs pandoc and pdflatex.
+
+## Add a page
+
+- Put a page here when it spans several folders. A page about one folder goes in that folder's README.
+- Follow the writing rules in [../CLAUDE.md](../CLAUDE.md), "Documentation".

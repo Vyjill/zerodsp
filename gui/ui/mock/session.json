@@ -1,0 +1,2872 @@
+{
+  "catalog": {
+    "access_levels": [
+      "Full control",
+      "Read only"
+    ],
+    "comp_filters": [
+      "Full Range",
+      "Low Cut",
+      "High Cut",
+      "Band Cut"
+    ],
+    "fir_taps": [
+      256,
+      512,
+      1024
+    ],
+    "input_sources": [
+      "Analog",
+      "AES A",
+      "AES B",
+      "Dante 1",
+      "Dante 2"
+    ],
+    "name_max": 24,
+    "network_modes": [
+      "Auto (APIPA)",
+      "DHCP",
+      "Static"
+    ],
+    "pass_kinds": [
+      "Butterworth 6 dB",
+      "Butterworth 12 dB",
+      "Butterworth 18 dB",
+      "Butterworth 24 dB",
+      "Linkwitz-Riley 12 dB",
+      "Linkwitz-Riley 24 dB",
+      "Linkwitz-Riley 48 dB",
+      "Bessel 12 dB",
+      "Bessel 24 dB"
+    ],
+    "peq_default": [
+      {
+        "enabled": true,
+        "freq_hz": 20.0,
+        "gain_db": 0.0,
+        "kind": "Bell",
+        "q": 1.0
+      },
+      {
+        "enabled": true,
+        "freq_hz": 40.0,
+        "gain_db": 0.0,
+        "kind": "Bell",
+        "q": 1.0
+      },
+      {
+        "enabled": true,
+        "freq_hz": 80.0,
+        "gain_db": 0.0,
+        "kind": "Bell",
+        "q": 1.0
+      },
+      {
+        "enabled": true,
+        "freq_hz": 160.0,
+        "gain_db": 0.0,
+        "kind": "Bell",
+        "q": 1.0
+      },
+      {
+        "enabled": true,
+        "freq_hz": 320.0,
+        "gain_db": 0.0,
+        "kind": "Bell",
+        "q": 1.0
+      },
+      {
+        "enabled": true,
+        "freq_hz": 640.0,
+        "gain_db": 0.0,
+        "kind": "Bell",
+        "q": 1.0
+      },
+      {
+        "enabled": true,
+        "freq_hz": 1280.0,
+        "gain_db": 0.0,
+        "kind": "Bell",
+        "q": 1.0
+      },
+      {
+        "enabled": true,
+        "freq_hz": 2560.0,
+        "gain_db": 0.0,
+        "kind": "Bell",
+        "q": 1.0
+      },
+      {
+        "enabled": true,
+        "freq_hz": 5120.0,
+        "gain_db": 0.0,
+        "kind": "Bell",
+        "q": 1.0
+      },
+      {
+        "enabled": true,
+        "freq_hz": 10240.0,
+        "gain_db": 0.0,
+        "kind": "Bell",
+        "q": 1.0
+      }
+    ],
+    "peq_types": [
+      "Bell",
+      "Notch",
+      "AllPass",
+      "Low Shelf",
+      "High Shelf",
+      "Band Pass",
+      "High Pass",
+      "Low Pass"
+    ],
+    "preset_slots": 20,
+    "ranges": {
+      "channel.delay_ms": {
+        "decimals": 2,
+        "default": 0.0,
+        "max": 100.0,
+        "min": 0.0,
+        "step": 0.01,
+        "unit": "ms",
+        "verified": false
+      },
+      "channel.gain_db": {
+        "decimals": 2,
+        "default": 0.0,
+        "max": 12.0,
+        "min": -48.0,
+        "step": 0.1,
+        "unit": "dB",
+        "verified": true
+      },
+      "comp.attack_ms": {
+        "decimals": 0,
+        "default": 50.0,
+        "max": 200.0,
+        "min": 1.0,
+        "step": 1.0,
+        "unit": "ms",
+        "verified": false
+      },
+      "comp.freq_hz": {
+        "decimals": 0,
+        "default": 1000.0,
+        "max": 20000.0,
+        "min": 20.0,
+        "step": 1.0,
+        "unit": "Hz",
+        "verified": false
+      },
+      "comp.q": {
+        "decimals": 1,
+        "default": 1.0,
+        "max": 20.0,
+        "min": 0.1,
+        "step": 0.1,
+        "unit": "",
+        "verified": false
+      },
+      "comp.ratio": {
+        "decimals": 1,
+        "default": 5.0,
+        "max": 20.0,
+        "min": 1.0,
+        "step": 0.1,
+        "unit": ":1",
+        "verified": false
+      },
+      "comp.release_ms": {
+        "decimals": 0,
+        "default": 50.0,
+        "max": 2000.0,
+        "min": 1.0,
+        "step": 1.0,
+        "unit": "ms",
+        "verified": false
+      },
+      "comp.threshold_dbu": {
+        "decimals": 2,
+        "default": 24.0,
+        "max": 24.0,
+        "min": -48.0,
+        "step": 0.1,
+        "unit": "dBu",
+        "verified": false
+      },
+      "hpf.freq_hz": {
+        "decimals": 0,
+        "default": 20.0,
+        "max": 20000.0,
+        "min": 20.0,
+        "step": 1.0,
+        "unit": "Hz",
+        "verified": false
+      },
+      "limiter.attack_ms": {
+        "decimals": 0,
+        "default": 0.0,
+        "max": 100.0,
+        "min": 0.0,
+        "step": 1.0,
+        "unit": "ms",
+        "verified": false
+      },
+      "limiter.release_ms": {
+        "decimals": 0,
+        "default": 10.0,
+        "max": 1000.0,
+        "min": 1.0,
+        "step": 1.0,
+        "unit": "ms",
+        "verified": false
+      },
+      "limiter.threshold_dbu": {
+        "decimals": 2,
+        "default": 24.0,
+        "max": 24.0,
+        "min": -20.0,
+        "step": 0.1,
+        "unit": "dBu",
+        "verified": false
+      },
+      "lpf.freq_hz": {
+        "decimals": 0,
+        "default": 20000.0,
+        "max": 20000.0,
+        "min": 20.0,
+        "step": 1.0,
+        "unit": "Hz",
+        "verified": false
+      },
+      "peq.freq_hz": {
+        "decimals": 0,
+        "default": 1000.0,
+        "max": 20000.0,
+        "min": 20.0,
+        "step": 1.0,
+        "unit": "Hz",
+        "verified": false
+      },
+      "peq.gain_db": {
+        "decimals": 2,
+        "default": 0.0,
+        "max": 18.0,
+        "min": -18.0,
+        "step": 0.1,
+        "unit": "dB",
+        "verified": false
+      },
+      "peq.q": {
+        "decimals": 1,
+        "default": 1.0,
+        "max": 20.0,
+        "min": 0.1,
+        "step": 0.1,
+        "unit": "",
+        "verified": false
+      },
+      "send.gain_db": {
+        "decimals": 2,
+        "default": 0.0,
+        "max": 0.0,
+        "min": -48.0,
+        "step": 0.1,
+        "unit": "dB",
+        "verified": false
+      },
+      "settings.auto_standby_min": {
+        "decimals": 0,
+        "default": 0.0,
+        "max": 120.0,
+        "min": 0.0,
+        "step": 5.0,
+        "unit": "min",
+        "verified": false
+      }
+    }
+  },
+  "devices": [
+    {
+      "id": "b8:96:74:02:d0:7d",
+      "ip": "169.254.107.75",
+      "model": "AD42",
+      "online": true,
+      "standby": false,
+      "synced": true,
+      "unit_name": "AD42"
+    },
+    {
+      "id": "b8:96:74:02:a1:58",
+      "ip": "169.254.247.227",
+      "model": "AD442",
+      "online": true,
+      "standby": false,
+      "synced": true,
+      "unit_name": "AD442"
+    }
+  ],
+  "views": {
+    "b8:96:74:02:a1:58": {
+      "active_preset": null,
+      "can_redo": false,
+      "can_undo": false,
+      "clipboard": null,
+      "device": {
+        "info": {
+          "firmware": "unknown",
+          "ip": "169.254.247.227",
+          "mac": "b8:96:74:02:a1:58",
+          "model": "AD442",
+          "online": true,
+          "synced": true
+        },
+        "program": {
+          "input_links": [
+            false,
+            false
+          ],
+          "inputs": [
+            {
+              "compressor": {
+                "bands": [
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  }
+                ],
+                "blc": false
+              },
+              "delay_ms": 0.0,
+              "fir": null,
+              "gain_db": 0.0,
+              "hpf": {
+                "enabled": false,
+                "freq_hz": 20.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "limiter": {
+                "attack_ms": 0.0,
+                "release_ms": 10.0,
+                "threshold_dbu": 24.0
+              },
+              "lpf": {
+                "enabled": false,
+                "freq_hz": 20000.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "mute": false,
+              "name": "In 1",
+              "peq": [
+                {
+                  "enabled": true,
+                  "freq_hz": 20.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 40.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 80.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 160.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 320.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 640.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 1280.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 2560.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 5120.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 10240.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                }
+              ],
+              "polarity_inverted": null,
+              "sends": null,
+              "source": "Analog"
+            },
+            {
+              "compressor": {
+                "bands": [
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  }
+                ],
+                "blc": false
+              },
+              "delay_ms": 0.0,
+              "fir": null,
+              "gain_db": 0.0,
+              "hpf": {
+                "enabled": false,
+                "freq_hz": 20.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "limiter": {
+                "attack_ms": 0.0,
+                "release_ms": 10.0,
+                "threshold_dbu": 24.0
+              },
+              "lpf": {
+                "enabled": false,
+                "freq_hz": 20000.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "mute": false,
+              "name": "In 2",
+              "peq": [
+                {
+                  "enabled": true,
+                  "freq_hz": 20.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 40.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 80.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 160.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 320.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 640.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 1280.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 2560.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 5120.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 10240.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                }
+              ],
+              "polarity_inverted": null,
+              "sends": null,
+              "source": "Analog"
+            },
+            {
+              "compressor": {
+                "bands": [
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  }
+                ],
+                "blc": false
+              },
+              "delay_ms": 0.0,
+              "fir": null,
+              "gain_db": 0.0,
+              "hpf": {
+                "enabled": false,
+                "freq_hz": 20.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "limiter": {
+                "attack_ms": 0.0,
+                "release_ms": 10.0,
+                "threshold_dbu": 24.0
+              },
+              "lpf": {
+                "enabled": false,
+                "freq_hz": 20000.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "mute": false,
+              "name": "In 3",
+              "peq": [
+                {
+                  "enabled": true,
+                  "freq_hz": 20.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 40.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 80.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 160.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 320.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 640.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 1280.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 2560.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 5120.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 10240.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                }
+              ],
+              "polarity_inverted": null,
+              "sends": null,
+              "source": "Analog"
+            },
+            {
+              "compressor": {
+                "bands": [
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  }
+                ],
+                "blc": false
+              },
+              "delay_ms": 0.0,
+              "fir": null,
+              "gain_db": 0.0,
+              "hpf": {
+                "enabled": false,
+                "freq_hz": 20.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "limiter": {
+                "attack_ms": 0.0,
+                "release_ms": 10.0,
+                "threshold_dbu": 24.0
+              },
+              "lpf": {
+                "enabled": false,
+                "freq_hz": 20000.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "mute": false,
+              "name": "In 4",
+              "peq": [
+                {
+                  "enabled": true,
+                  "freq_hz": 20.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 40.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 80.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 160.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 320.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 640.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 1280.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 2560.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 5120.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 10240.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                }
+              ],
+              "polarity_inverted": null,
+              "sends": null,
+              "source": "Analog"
+            }
+          ],
+          "output_links": [
+            false,
+            false
+          ],
+          "outputs": [
+            {
+              "compressor": {
+                "bands": [
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  }
+                ],
+                "blc": false
+              },
+              "delay_ms": 0.0,
+              "fir": {
+                "coefficients": "None",
+                "enabled": false,
+                "taps": 512
+              },
+              "gain_db": 0.0,
+              "hpf": {
+                "enabled": false,
+                "freq_hz": 20.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "limiter": {
+                "attack_ms": 0.0,
+                "release_ms": 10.0,
+                "threshold_dbu": 24.0
+              },
+              "lpf": {
+                "enabled": false,
+                "freq_hz": 20000.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "mute": false,
+              "name": "Out 1",
+              "peq": [
+                {
+                  "enabled": true,
+                  "freq_hz": 20.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 40.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 80.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 160.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 320.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 640.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 1280.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 2560.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 5120.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 10240.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                }
+              ],
+              "polarity_inverted": false,
+              "sends": [
+                {
+                  "gain_db": 0.0,
+                  "mute": false
+                },
+                {
+                  "gain_db": 0.0,
+                  "mute": true
+                },
+                {
+                  "gain_db": 0.0,
+                  "mute": true
+                },
+                {
+                  "gain_db": 0.0,
+                  "mute": true
+                }
+              ],
+              "source": null
+            },
+            {
+              "compressor": {
+                "bands": [
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  }
+                ],
+                "blc": false
+              },
+              "delay_ms": 0.0,
+              "fir": {
+                "coefficients": "None",
+                "enabled": false,
+                "taps": 512
+              },
+              "gain_db": 0.0,
+              "hpf": {
+                "enabled": false,
+                "freq_hz": 20.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "limiter": {
+                "attack_ms": 0.0,
+                "release_ms": 10.0,
+                "threshold_dbu": 24.0
+              },
+              "lpf": {
+                "enabled": false,
+                "freq_hz": 20000.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "mute": false,
+              "name": "Out 2",
+              "peq": [
+                {
+                  "enabled": true,
+                  "freq_hz": 20.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 40.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 80.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 160.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 320.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 640.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 1280.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 2560.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 5120.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 10240.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                }
+              ],
+              "polarity_inverted": false,
+              "sends": [
+                {
+                  "gain_db": 0.0,
+                  "mute": true
+                },
+                {
+                  "gain_db": 0.0,
+                  "mute": false
+                },
+                {
+                  "gain_db": 0.0,
+                  "mute": true
+                },
+                {
+                  "gain_db": 0.0,
+                  "mute": true
+                }
+              ],
+              "source": null
+            },
+            {
+              "compressor": {
+                "bands": [
+                  {
+                    "attack_ms": 10.0,
+                    "enabled": true,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 32.0,
+                    "threshold_dbu": -12.6
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  }
+                ],
+                "blc": false
+              },
+              "delay_ms": 0.0,
+              "fir": {
+                "coefficients": "None",
+                "enabled": false,
+                "taps": 512
+              },
+              "gain_db": -30.0,
+              "hpf": {
+                "enabled": true,
+                "freq_hz": 220.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "limiter": {
+                "attack_ms": 0.0,
+                "release_ms": 10.0,
+                "threshold_dbu": 8.0
+              },
+              "lpf": {
+                "enabled": true,
+                "freq_hz": 1200.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "mute": false,
+              "name": "Out 3",
+              "peq": [
+                {
+                  "enabled": true,
+                  "freq_hz": 35.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 3.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 40.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 80.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 615.0,
+                  "gain_db": 0.0,
+                  "kind": "Low Shelf",
+                  "q": 3.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 320.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 640.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 1280.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 2560.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 5120.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 10240.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                }
+              ],
+              "polarity_inverted": false,
+              "sends": [
+                {
+                  "gain_db": 0.0,
+                  "mute": false
+                },
+                {
+                  "gain_db": 0.0,
+                  "mute": false
+                },
+                {
+                  "gain_db": 0.0,
+                  "mute": true
+                },
+                {
+                  "gain_db": 0.0,
+                  "mute": true
+                }
+              ],
+              "source": null
+            },
+            {
+              "compressor": {
+                "bands": [
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  }
+                ],
+                "blc": false
+              },
+              "delay_ms": 0.0,
+              "fir": {
+                "coefficients": "None",
+                "enabled": false,
+                "taps": 512
+              },
+              "gain_db": 0.0,
+              "hpf": {
+                "enabled": false,
+                "freq_hz": 20.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "limiter": {
+                "attack_ms": 0.0,
+                "release_ms": 10.0,
+                "threshold_dbu": 24.0
+              },
+              "lpf": {
+                "enabled": false,
+                "freq_hz": 20000.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "mute": false,
+              "name": "Out 4",
+              "peq": [
+                {
+                  "enabled": true,
+                  "freq_hz": 20.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 40.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 80.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 160.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 320.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 640.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 1280.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 2560.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 5120.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 10240.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                }
+              ],
+              "polarity_inverted": false,
+              "sends": [
+                {
+                  "gain_db": 0.0,
+                  "mute": true
+                },
+                {
+                  "gain_db": 0.0,
+                  "mute": true
+                },
+                {
+                  "gain_db": 0.0,
+                  "mute": true
+                },
+                {
+                  "gain_db": 0.0,
+                  "mute": false
+                }
+              ],
+              "source": null
+            }
+          ]
+        },
+        "settings": {
+          "access": "Full control",
+          "aes_failover": false,
+          "auto_standby_min": 0.0,
+          "gateway": "0.0.0.0",
+          "ip": "169.254.247.227",
+          "netmask": "255.255.0.0",
+          "network_mode": "Auto (APIPA)",
+          "pin": "",
+          "pin_lock": false,
+          "power_on_preset": null,
+          "standby": false,
+          "unit_name": "AD442"
+        }
+      },
+      "message": "",
+      "modified": false,
+      "presets": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "b8:96:74:02:d0:7d": {
+      "active_preset": null,
+      "can_redo": false,
+      "can_undo": false,
+      "clipboard": null,
+      "device": {
+        "info": {
+          "firmware": "unknown",
+          "ip": "169.254.107.75",
+          "mac": "b8:96:74:02:d0:7d",
+          "model": "AD42",
+          "online": true,
+          "synced": true
+        },
+        "program": {
+          "input_links": [
+            false,
+            false
+          ],
+          "inputs": [
+            {
+              "compressor": {
+                "bands": [
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  }
+                ],
+                "blc": false
+              },
+              "delay_ms": 0.0,
+              "fir": null,
+              "gain_db": 0.0,
+              "hpf": {
+                "enabled": false,
+                "freq_hz": 20.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "limiter": {
+                "attack_ms": 0.0,
+                "release_ms": 10.0,
+                "threshold_dbu": 24.0
+              },
+              "lpf": {
+                "enabled": false,
+                "freq_hz": 20000.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "mute": false,
+              "name": "In 1",
+              "peq": [
+                {
+                  "enabled": true,
+                  "freq_hz": 20.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 40.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 80.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 160.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 320.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 640.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 1280.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 2560.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 5120.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 10240.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                }
+              ],
+              "polarity_inverted": null,
+              "sends": null,
+              "source": "Analog"
+            },
+            {
+              "compressor": {
+                "bands": [
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  }
+                ],
+                "blc": false
+              },
+              "delay_ms": 0.0,
+              "fir": null,
+              "gain_db": 0.0,
+              "hpf": {
+                "enabled": false,
+                "freq_hz": 20.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "limiter": {
+                "attack_ms": 0.0,
+                "release_ms": 10.0,
+                "threshold_dbu": 24.0
+              },
+              "lpf": {
+                "enabled": false,
+                "freq_hz": 20000.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "mute": false,
+              "name": "In 2",
+              "peq": [
+                {
+                  "enabled": true,
+                  "freq_hz": 20.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 40.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 80.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 160.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 320.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 640.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 1280.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 2560.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 5120.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 10240.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                }
+              ],
+              "polarity_inverted": null,
+              "sends": null,
+              "source": "Analog"
+            },
+            {
+              "compressor": {
+                "bands": [
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  }
+                ],
+                "blc": false
+              },
+              "delay_ms": 0.0,
+              "fir": null,
+              "gain_db": 0.0,
+              "hpf": {
+                "enabled": false,
+                "freq_hz": 20.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "limiter": {
+                "attack_ms": 0.0,
+                "release_ms": 10.0,
+                "threshold_dbu": 24.0
+              },
+              "lpf": {
+                "enabled": false,
+                "freq_hz": 20000.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "mute": false,
+              "name": "In 3",
+              "peq": [
+                {
+                  "enabled": true,
+                  "freq_hz": 20.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 40.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 80.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 160.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 320.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 640.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 1280.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 2560.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 5120.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 10240.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                }
+              ],
+              "polarity_inverted": null,
+              "sends": null,
+              "source": "Analog"
+            },
+            {
+              "compressor": {
+                "bands": [
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  }
+                ],
+                "blc": false
+              },
+              "delay_ms": 0.0,
+              "fir": null,
+              "gain_db": 0.0,
+              "hpf": {
+                "enabled": false,
+                "freq_hz": 20.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "limiter": {
+                "attack_ms": 0.0,
+                "release_ms": 10.0,
+                "threshold_dbu": 24.0
+              },
+              "lpf": {
+                "enabled": false,
+                "freq_hz": 20000.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "mute": false,
+              "name": "In 4",
+              "peq": [
+                {
+                  "enabled": true,
+                  "freq_hz": 20.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 40.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 80.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 160.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 320.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 640.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 1280.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 2560.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 5120.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 10240.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                }
+              ],
+              "polarity_inverted": null,
+              "sends": null,
+              "source": "Analog"
+            }
+          ],
+          "output_links": [
+            true,
+            false
+          ],
+          "outputs": [
+            {
+              "compressor": {
+                "bands": [
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  }
+                ],
+                "blc": false
+              },
+              "delay_ms": 0.0,
+              "fir": null,
+              "gain_db": 0.0,
+              "hpf": {
+                "enabled": false,
+                "freq_hz": 20.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "limiter": {
+                "attack_ms": 0.0,
+                "release_ms": 10.0,
+                "threshold_dbu": 24.0
+              },
+              "lpf": {
+                "enabled": false,
+                "freq_hz": 20000.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "mute": false,
+              "name": "Out 1",
+              "peq": [
+                {
+                  "enabled": true,
+                  "freq_hz": 20.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 40.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 80.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 160.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 320.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 640.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 1280.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 2560.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 5120.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 10240.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                }
+              ],
+              "polarity_inverted": false,
+              "sends": [
+                {
+                  "gain_db": 0.0,
+                  "mute": false
+                },
+                {
+                  "gain_db": 0.0,
+                  "mute": true
+                },
+                {
+                  "gain_db": 0.0,
+                  "mute": true
+                },
+                {
+                  "gain_db": 0.0,
+                  "mute": true
+                }
+              ],
+              "source": null
+            },
+            {
+              "compressor": {
+                "bands": [
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  }
+                ],
+                "blc": false
+              },
+              "delay_ms": 0.0,
+              "fir": null,
+              "gain_db": 0.0,
+              "hpf": {
+                "enabled": false,
+                "freq_hz": 20.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "limiter": {
+                "attack_ms": 0.0,
+                "release_ms": 10.0,
+                "threshold_dbu": 24.0
+              },
+              "lpf": {
+                "enabled": false,
+                "freq_hz": 20000.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "mute": false,
+              "name": "Out 2",
+              "peq": [
+                {
+                  "enabled": true,
+                  "freq_hz": 20.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 40.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 80.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 160.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 320.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 640.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 1280.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 2560.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 5120.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 10240.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                }
+              ],
+              "polarity_inverted": false,
+              "sends": [
+                {
+                  "gain_db": 0.0,
+                  "mute": true
+                },
+                {
+                  "gain_db": 0.0,
+                  "mute": false
+                },
+                {
+                  "gain_db": 0.0,
+                  "mute": true
+                },
+                {
+                  "gain_db": 0.0,
+                  "mute": true
+                }
+              ],
+              "source": null
+            },
+            {
+              "compressor": {
+                "bands": [
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  }
+                ],
+                "blc": false
+              },
+              "delay_ms": 0.0,
+              "fir": null,
+              "gain_db": 0.0,
+              "hpf": {
+                "enabled": false,
+                "freq_hz": 20.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "limiter": {
+                "attack_ms": 0.0,
+                "release_ms": 10.0,
+                "threshold_dbu": 24.0
+              },
+              "lpf": {
+                "enabled": false,
+                "freq_hz": 20000.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "mute": false,
+              "name": "Out 3",
+              "peq": [
+                {
+                  "enabled": true,
+                  "freq_hz": 20.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 40.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 80.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 160.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 320.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 640.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 1280.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 2560.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 5120.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 10240.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                }
+              ],
+              "polarity_inverted": false,
+              "sends": [
+                {
+                  "gain_db": 0.0,
+                  "mute": true
+                },
+                {
+                  "gain_db": 0.0,
+                  "mute": true
+                },
+                {
+                  "gain_db": 0.0,
+                  "mute": false
+                },
+                {
+                  "gain_db": 0.0,
+                  "mute": true
+                }
+              ],
+              "source": null
+            },
+            {
+              "compressor": {
+                "bands": [
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  },
+                  {
+                    "attack_ms": 50.0,
+                    "enabled": false,
+                    "filter": "Full Range",
+                    "freq_hz": 1000.0,
+                    "q": 1.0,
+                    "ratio": 5.0,
+                    "release_ms": 50.0,
+                    "threshold_dbu": 24.0
+                  }
+                ],
+                "blc": false
+              },
+              "delay_ms": 0.0,
+              "fir": null,
+              "gain_db": 0.0,
+              "hpf": {
+                "enabled": false,
+                "freq_hz": 20.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "limiter": {
+                "attack_ms": 0.0,
+                "release_ms": 10.0,
+                "threshold_dbu": 24.0
+              },
+              "lpf": {
+                "enabled": false,
+                "freq_hz": 20000.0,
+                "kind": "Linkwitz-Riley 24 dB"
+              },
+              "mute": false,
+              "name": "Out 4",
+              "peq": [
+                {
+                  "enabled": true,
+                  "freq_hz": 20.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 40.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 80.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 160.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 320.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 640.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 1280.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 2560.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 5120.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                },
+                {
+                  "enabled": true,
+                  "freq_hz": 10240.0,
+                  "gain_db": 0.0,
+                  "kind": "Bell",
+                  "q": 1.0
+                }
+              ],
+              "polarity_inverted": false,
+              "sends": [
+                {
+                  "gain_db": 0.0,
+                  "mute": true
+                },
+                {
+                  "gain_db": 0.0,
+                  "mute": true
+                },
+                {
+                  "gain_db": 0.0,
+                  "mute": true
+                },
+                {
+                  "gain_db": 0.0,
+                  "mute": false
+                }
+              ],
+              "source": null
+            }
+          ]
+        },
+        "settings": {
+          "access": "Full control",
+          "aes_failover": false,
+          "auto_standby_min": 0.0,
+          "gateway": "0.0.0.0",
+          "ip": "169.254.107.75",
+          "netmask": "255.255.0.0",
+          "network_mode": "Auto (APIPA)",
+          "pin": "",
+          "pin_lock": false,
+          "power_on_preset": null,
+          "standby": false,
+          "unit_name": "AD42"
+        }
+      },
+      "message": "",
+      "modified": false,
+      "presets": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  }
+}

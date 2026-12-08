@@ -1,0 +1,762 @@
+{
+  "schema_version": "1.0",
+  "purpose": "GUI-based parameter inventory for passive protocol mapping, not a claimed wire protocol specification",
+  "sources": {
+    "user_screenshots": [
+      "AD442 output channel panel with 4 input mixer faders and FIR controls",
+      "4-band compressor popup",
+      "AD42 X-over panel",
+      "AD42 input channel panel"
+    ],
+    "ALLDSP_ALLControl_manual": "https://alldsp-oem.com/wp-content/downloads/support/AllDSP%20ALLControl%20User%20Manual.pdf",
+    "related_BLC_manual": "https://www.camcoaudio.com/old_website/downloads/TDA30XDSPCENE_User_Manual_DSPControl_2017-05-19.pdf"
+  },
+  "evidence_labels": {
+    "screenshot": "visible in supplied ADMARK GUI screenshots",
+    "manual": "described for ALLControl product family, may be device dependent",
+    "inferred": "reasonable structural inference, not demonstrated",
+    "unknown": "requires GUI menu/specific device verification",
+    "capture": "observed in previous controlled captures"
+  },
+  "devices": [
+    {
+      "gui_title_model": "AD42dsp",
+      "mac": "b8:96:74:02:d0:7d",
+      "visible_gui_inputs": 4,
+      "visible_gui_outputs": 4,
+      "physical_amplifier_outputs": "not established by screenshots; product family marketed as two-channel amplifier",
+      "observed_output_link_pair_1_2": "enabled (blue) in supplied X-over screenshot",
+      "capture_ip": "169.254.107.75",
+      "notes": "GUI output count is not proof of four physical amplified outputs"
+    },
+    {
+      "gui_title_model": "AD442dsp",
+      "mac": "b8:96:74:02:a1:58",
+      "visible_gui_inputs": 4,
+      "visible_gui_outputs": 4,
+      "physical_amplifier_outputs": "not measured from screenshots; product family marketed as four-channel amplifier",
+      "capture_ip": "169.254.247.227"
+    }
+  ],
+  "scopes": [
+    {
+      "id": "device",
+      "repeats": {
+        "count": 1
+      },
+      "parameters": [
+        {
+          "id": "unit_name",
+          "kind": "string",
+          "source": "manual"
+        },
+        {
+          "id": "active_preset",
+          "kind": "preset_reference",
+          "source": "manual"
+        },
+        {
+          "id": "load_preset",
+          "kind": "action",
+          "source": "manual",
+          "mapping_safety": "manual_only"
+        },
+        {
+          "id": "save_preset",
+          "kind": "action",
+          "source": "manual",
+          "mapping_safety": "manual_only"
+        },
+        {
+          "id": "power_on_preset",
+          "kind": "preset_reference",
+          "source": "manual",
+          "mapping_safety": "manual_only"
+        },
+        {
+          "id": "standby",
+          "kind": "boolean",
+          "source": "manual",
+          "mapping_safety": "manual_only"
+        },
+        {
+          "id": "network_mode_and_address",
+          "kind": "configuration",
+          "source": "manual",
+          "mapping_safety": "exclude_from_auto_sweep"
+        },
+        {
+          "id": "pin_and_access_rights",
+          "kind": "configuration",
+          "source": "manual",
+          "mapping_safety": "exclude_from_auto_sweep"
+        },
+        {
+          "id": "auto_standby",
+          "kind": "configuration",
+          "source": "manual",
+          "availability": "unverified"
+        },
+        {
+          "id": "aes_analog_failover",
+          "kind": "boolean",
+          "source": "manual",
+          "availability": "unverified and AES dependent"
+        }
+      ],
+      "evidence": "manual; main/settings menus not supplied",
+      "mapping_status": "unknown"
+    },
+    {
+      "id": "input_pair_link",
+      "repeats": {
+        "pairs": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "parameters": [
+        {
+          "id": "linked",
+          "kind": "boolean",
+          "note": "Manual says linked pair follows odd numbered channel; mute can remain independent"
+        }
+      ],
+      "evidence": "manual and X-over/main context; input linkage not actually pictured",
+      "mapping_status": "unknown"
+    },
+    {
+      "id": "inputs",
+      "repeats": {
+        "count": 4,
+        "index_base": 1
+      },
+      "parameters": [
+        {
+          "id": "name",
+          "kind": "string",
+          "availability": "not proven editable; manual references channel names"
+        },
+        {
+          "id": "input_source",
+          "kind": "enum",
+          "availability": "only if supported: analog/AES/Dante; not visible in screenshot"
+        },
+        {
+          "id": "gain",
+          "kind": "number",
+          "unit": "dB",
+          "mapping_status": "known_for_input1_and_2",
+          "capture_encoding": "signed int16 round(dB*100) XOR 0x6317; bytes 10:12 in observed 17-byte opcode ED command"
+        },
+        {
+          "id": "mute",
+          "kind": "boolean",
+          "evidence": "input panel right of fader"
+        },
+        {
+          "id": "delay",
+          "kind": "number",
+          "unit": "ms",
+          "mapping_status": "observed_input1_and_2",
+          "capture_encoding": "candidate uint32 microseconds XOR 0x6317B284 at bytes 10:14; 19-byte opcode ED; upper-16 behavior unverified"
+        },
+        {
+          "id": "delay_display_unit",
+          "kind": "enum",
+          "observed_option": "ms",
+          "note": "GUI presentation may not be DSP value"
+        },
+        {
+          "id": "hpf",
+          "kind": "object",
+          "fields": [
+            {
+              "id": "enabled",
+              "kind": "boolean"
+            },
+            {
+              "id": "frequency",
+              "kind": "number",
+              "unit": "Hz"
+            },
+            {
+              "id": "filter_type_and_slope",
+              "kind": "enum",
+              "observed_examples": [
+                "Butterworth",
+                "Linkwitz-Riley 24 dB"
+              ],
+              "note": "Complete choice list and whether family/slope are one or two wire parameters not captured"
+            }
+          ],
+          "note": "dedicated HPF below ten PEQ bands; distinguish from HPF filter type within PEQ"
+        },
+        {
+          "id": "lpf",
+          "kind": "object",
+          "fields": [
+            {
+              "id": "enabled",
+              "kind": "boolean"
+            },
+            {
+              "id": "frequency",
+              "kind": "number",
+              "unit": "Hz"
+            },
+            {
+              "id": "filter_type_and_slope",
+              "kind": "enum",
+              "observed_examples": [
+                "Butterworth",
+                "Linkwitz-Riley 24 dB"
+              ],
+              "note": "Complete choice list and whether family/slope are one or two wire parameters not captured"
+            }
+          ],
+          "note": "dedicated LPF below ten PEQ bands"
+        },
+        {
+          "id": "peq",
+          "repeats": {
+            "count": 10,
+            "index_base": 1
+          },
+          "parameters": [
+            {
+              "id": "enabled",
+              "kind": "boolean"
+            },
+            {
+              "id": "type",
+              "kind": "enum",
+              "observed_option": "Bell",
+              "other_options": "unknown; manual documents bell, shelves, HPF, LPF, notch; verify exact GUI dropdown"
+            },
+            {
+              "id": "frequency",
+              "kind": "number",
+              "unit": "Hz"
+            },
+            {
+              "id": "q_or_bandwidth",
+              "kind": "number",
+              "unit": "Q or BW",
+              "note": "Q/BW header can toggle displayed representation; verify whether stored value changes"
+            },
+            {
+              "id": "gain",
+              "kind": "number",
+              "unit": "dB"
+            }
+          ],
+          "evidence": "both screenshots and ALLControl manual",
+          "mapping_status": "unknown"
+        },
+        {
+          "id": "limiter",
+          "kind": "object",
+          "fields": [
+            {
+              "id": "threshold",
+              "kind": "number",
+              "unit": "dBu",
+              "note": "Example values 6.30 and 24.00 dBu; built-in amplifier may expose other units"
+            },
+            {
+              "id": "attack",
+              "kind": "number",
+              "note": "ATT control appears with value 0; unit and whether writable not verified"
+            },
+            {
+              "id": "release",
+              "kind": "number",
+              "unit": "ms",
+              "note": "Screenshot values 10ms and 50ms; generic manual describes rate in dB/s, model/software may differ"
+            }
+          ]
+        },
+        {
+          "id": "compressor",
+          "kind": "object",
+          "form": "separate Open Compressor popup",
+          "subtree_ref": "scopes.banded_compressor",
+          "availability": "input panel button visible; whether four bands appear on each input must be verified"
+        }
+      ],
+      "evidence": "AD42 input screenshot and ALLControl manual",
+      "mapping_status": "partial"
+    },
+    {
+      "id": "output_pair_link",
+      "repeats": {
+        "pairs": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "parameters": [
+        {
+          "id": "linked",
+          "kind": "boolean",
+          "note": "AD42 X-over screenshot shows link 1/2 enabled, 3/4 disabled; screenshot state may differ from capture state"
+        }
+      ],
+      "evidence": "AD42 X-over screenshot and manual",
+      "mapping_status": "unknown"
+    },
+    {
+      "id": "outputs",
+      "repeats": {
+        "count": 4,
+        "index_base": 1
+      },
+      "parameters": [
+        {
+          "id": "name",
+          "kind": "string",
+          "availability": "not confirmed editable"
+        },
+        {
+          "id": "gain",
+          "kind": "number",
+          "unit": "dB",
+          "gui_aliases": [
+            "X-over G",
+            "output-panel Gain"
+          ],
+          "note": "Same parameter in both views; no duplicate wire mapping"
+        },
+        {
+          "id": "mute",
+          "kind": "boolean",
+          "gui_aliases": [
+            "X-over Mute",
+            "output-panel mute"
+          ]
+        },
+        {
+          "id": "phase_invert",
+          "kind": "boolean",
+          "gui_aliases": [
+            "X-over Phase Invert",
+            "output-panel Inv"
+          ]
+        },
+        {
+          "id": "delay",
+          "kind": "number",
+          "unit": "ms",
+          "gui_aliases": [
+            "X-over D",
+            "output-panel Delay"
+          ],
+          "mapping_status": "observed_output1_to_4",
+          "capture_encoding": "bytes 10:14 XOR 0x6317B284 for 0/1/2 ms; output1/2 29-byte ED packets with common ID FB and second delay-dependent field at bytes 22:24 XOR 0x1F2B; output3 ID F9 and output4 ID F8 in 19-byte ED packets; linking unresolved"
+        },
+        {
+          "id": "delay_display_unit",
+          "kind": "enum",
+          "observed_option": "ms"
+        },
+        {
+          "id": "hpf",
+          "kind": "object",
+          "fields": [
+            {
+              "id": "enabled",
+              "kind": "boolean"
+            },
+            {
+              "id": "frequency",
+              "kind": "number",
+              "unit": "Hz"
+            },
+            {
+              "id": "filter_type_and_slope",
+              "kind": "enum",
+              "observed_examples": [
+                "Butterworth",
+                "Linkwitz-Riley 24 dB"
+              ],
+              "note": "Complete choice list and whether family/slope are one or two wire parameters not captured"
+            }
+          ],
+          "gui_aliases": [
+            "X-over HPF",
+            "output-panel HPF"
+          ],
+          "note": "one underlying parameter set, shown in two places"
+        },
+        {
+          "id": "lpf",
+          "kind": "object",
+          "fields": [
+            {
+              "id": "enabled",
+              "kind": "boolean"
+            },
+            {
+              "id": "frequency",
+              "kind": "number",
+              "unit": "Hz"
+            },
+            {
+              "id": "filter_type_and_slope",
+              "kind": "enum",
+              "observed_examples": [
+                "Butterworth",
+                "Linkwitz-Riley 24 dB"
+              ],
+              "note": "Complete choice list and whether family/slope are one or two wire parameters not captured"
+            }
+          ],
+          "gui_aliases": [
+            "X-over LPF",
+            "output-panel LPF"
+          ],
+          "note": "one underlying parameter set, shown in two places"
+        },
+        {
+          "id": "peq",
+          "repeats": {
+            "count": 10,
+            "index_base": 1
+          },
+          "parameters": [
+            {
+              "id": "enabled",
+              "kind": "boolean"
+            },
+            {
+              "id": "type",
+              "kind": "enum",
+              "observed_option": "Bell",
+              "other_options": "unknown; manual documents bell, shelves, HPF, LPF, notch; verify exact GUI dropdown"
+            },
+            {
+              "id": "frequency",
+              "kind": "number",
+              "unit": "Hz"
+            },
+            {
+              "id": "q_or_bandwidth",
+              "kind": "number",
+              "unit": "Q or BW",
+              "note": "Q/BW header can toggle displayed representation; verify whether stored value changes"
+            },
+            {
+              "id": "gain",
+              "kind": "number",
+              "unit": "dB"
+            }
+          ],
+          "evidence": "both screenshots and ALLControl manual",
+          "mapping_status": "unknown"
+        },
+        {
+          "id": "limiter",
+          "kind": "object",
+          "fields": [
+            {
+              "id": "threshold",
+              "kind": "number",
+              "unit": "dBu",
+              "note": "Example values 6.30 and 24.00 dBu; built-in amplifier may expose other units"
+            },
+            {
+              "id": "attack",
+              "kind": "number",
+              "note": "ATT control appears with value 0; unit and whether writable not verified"
+            },
+            {
+              "id": "release",
+              "kind": "number",
+              "unit": "ms",
+              "note": "Screenshot values 10ms and 50ms; generic manual describes rate in dB/s, model/software may differ"
+            }
+          ]
+        },
+        {
+          "id": "compressor",
+          "kind": "object",
+          "form": "separate Open Compressor popup",
+          "subtree_ref": "scopes.banded_compressor",
+          "availability": "output screenshot displays button; inspect popup for each model/channel"
+        },
+        {
+          "id": "fir",
+          "kind": "object",
+          "availability": "visible on AD442 output screenshot, not established on AD42",
+          "fields": [
+            {
+              "id": "enabled",
+              "kind": "boolean",
+              "availability": "unknown"
+            },
+            {
+              "id": "coefficients",
+              "kind": "array",
+              "availability": "unknown"
+            },
+            {
+              "id": "taps_or_length",
+              "kind": "integer",
+              "availability": "unknown; displayed 18 cannot confidently be identified"
+            },
+            {
+              "id": "calculate",
+              "kind": "action",
+              "note": "CALC button visible"
+            },
+            {
+              "id": "apply",
+              "kind": "action",
+              "note": "APPLY button visible"
+            }
+          ],
+          "mapping_safety": "manual_only"
+        }
+      ],
+      "evidence": "AD442 output screenshot; AD42 X-over screenshot and manual",
+      "mapping_status": "partial"
+    },
+    {
+      "id": "routing_matrix",
+      "repeats": {
+        "outputs": 4,
+        "inputs_per_output": 4,
+        "total_cells": 16
+      },
+      "parameters": [
+        {
+          "id": "route_gain",
+          "kind": "number",
+          "unit": "dB",
+          "documented_range": [
+            -48,
+            0
+          ],
+          "note": "Four numbered mixer faders 1..4 shown within one output panel"
+        },
+        {
+          "id": "route_mute",
+          "kind": "boolean",
+          "availability": "uncertain: readouts say Mute when at -infinity; may be sentinel or a separate command"
+        }
+      ],
+      "evidence": "AD442 output panel mixer, ALLControl manual",
+      "mapping_status": "unknown"
+    },
+    {
+      "id": "banded_compressor",
+      "repeats": {
+        "instance_per": "selected input or output channel",
+        "band_count": 4
+      },
+      "parameters": [
+        {
+          "id": "band_limited_compressor_mode",
+          "kind": "boolean",
+          "label": "BLC",
+          "availability": "top-left BLC label; whether clickable/toggle is unknown"
+        },
+        {
+          "id": "band",
+          "kind": "object",
+          "repeats": {
+            "count": 4,
+            "index_base": 1
+          },
+          "fields": [
+            {
+              "id": "enabled",
+              "kind": "boolean"
+            },
+            {
+              "id": "filter",
+              "kind": "enum",
+              "observed_option": "Full Range",
+              "other_options": "unverified on ADMARK; comparable ALLDSP-style UI documented as Band Cut, High Cut, Low Cut, Full Range"
+            },
+            {
+              "id": "frequency",
+              "kind": "number",
+              "unit": "Hz"
+            },
+            {
+              "id": "q",
+              "kind": "number"
+            },
+            {
+              "id": "threshold",
+              "kind": "number",
+              "unit": "dBu",
+              "note": "Current screenshot shows dBu, selectable reference units unverified"
+            },
+            {
+              "id": "attack",
+              "kind": "number",
+              "unit": "ms"
+            },
+            {
+              "id": "release",
+              "kind": "number",
+              "unit": "ms"
+            },
+            {
+              "id": "ratio",
+              "kind": "number",
+              "note": "Ratio numeric display 5.0; precise conventional ratio syntax must be verified"
+            }
+          ]
+        },
+        {
+          "id": "level_meter",
+          "kind": "telemetry",
+          "unit": "dBu",
+          "note": "VU on right, not parameter"
+        },
+        {
+          "id": "gain_reduction_meter",
+          "kind": "telemetry",
+          "unit": "dB",
+          "note": "GR on right, not parameter"
+        }
+      ],
+      "evidence": "compressor screenshot; related software manual identifies BLC as Bandwidth Limited Compressor",
+      "mapping_status": "unknown"
+    },
+    {
+      "id": "optional_generic_rms_compressor",
+      "repeats": {
+        "instance_per": "input/output where offered"
+      },
+      "parameters": [
+        {
+          "id": "threshold",
+          "kind": "number",
+          "unit": "dBu"
+        },
+        {
+          "id": "attack",
+          "kind": "number",
+          "unit": "ms"
+        },
+        {
+          "id": "hold",
+          "kind": "number",
+          "unit": "ms"
+        },
+        {
+          "id": "release",
+          "kind": "number",
+          "unit": "ms"
+        },
+        {
+          "id": "ratio",
+          "kind": "number"
+        },
+        {
+          "id": "makeup_gain",
+          "kind": "number",
+          "unit": "dB"
+        }
+      ],
+      "evidence": "ALLControl family manual only; NOT displayed in supplied 4-band BLC screenshot",
+      "availability": "unverified; do not assume it is an additional independently controllable block",
+      "mapping_status": "unknown"
+    },
+    {
+      "id": "telemetry_and_ui",
+      "repeats": {
+        "count": 1
+      },
+      "parameters": [
+        {
+          "id": "input_levels",
+          "kind": "telemetry"
+        },
+        {
+          "id": "output_levels",
+          "kind": "telemetry"
+        },
+        {
+          "id": "gain_reduction",
+          "kind": "telemetry"
+        },
+        {
+          "id": "device_sync_state",
+          "kind": "telemetry"
+        },
+        {
+          "id": "eq_graph",
+          "kind": "derived_ui"
+        },
+        {
+          "id": "spectrum_and_calibration_controls",
+          "kind": "derived_ui",
+          "availability": "graph and FIR CALC are shown, underlying DSP operations unknown"
+        }
+      ],
+      "evidence": "screenshots and manual",
+      "mapping_status": "separate_read_only_research"
+    }
+  ],
+  "unknowns_prioritized": [
+    "Was output pair 1/2 linked during the 29-byte output-delay experiment? X-over screenshot currently shows link enabled; compare GUI at capture time.",
+    "What physical outputs are really wired on AD42; both GUIs display four logical outputs?",
+    "Does the 4-band BLC popup appear for inputs, outputs, or both, and is the top-left BLC indicator a writable toggle?",
+    "What exact options are in both PEQ Type menus, both HPF/LPF type+slope menus, the compressor Filter menu, and the Delay units menu?",
+    "Are the limiter ATT and REL fields writable; which units are actually used by ADMARK firmware?",
+    "Does BLC expose independent broadband RMS Hold/Makeup Gain, or does the generic manual describe a different compressor UI?",
+    "Does the AD42 expose FIR, and what do AD442 FIR 18, CALC and APPLY actually represent?",
+    "What are the numeric ranges, steps, and default settings for each field?",
+    "What is the purpose of duplicated delay-derived field in 29-byte output1/2 messages?",
+    "What parameters are accessible through Main, Edit, Hardware, Preset menus beyond the pictured pages?",
+    "Validate 32-bit delay mask above 65.535 ms with e.g. 100 ms; record whether encoded upper half changes."
+  ],
+  "mapping_workflow": {
+    "unit_of_work": "one parameter on one channel/band/route; do not expand cartesian product into this schema",
+    "compare_states": [
+      "baseline",
+      "one controlled edit",
+      "return to baseline"
+    ],
+    "exclude_from_auto_sweep": [
+      "firmware",
+      "network settings",
+      "PIN",
+      "access rights",
+      "preset write/load",
+      "limiter protection",
+      "high output gain",
+      "unmuting high-power outputs"
+    ],
+    "record": [
+      "device model and MAC",
+      "GUI page and channel",
+      "channel-link states",
+      "source and target values",
+      "packet direction and destination",
+      "opcode and payload length",
+      "changed byte offsets",
+      "XOR or other encoding hypothesis",
+      "confidence",
+      "raw capture reference"
+    ]
+  }
+}

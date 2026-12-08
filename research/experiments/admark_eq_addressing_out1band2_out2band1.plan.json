@@ -1,0 +1,69 @@
+{
+  "plan_version": 1,
+  "label": "eq_addressing_out1band2_then_out2band1_v1",
+  "setup": "Select the SAME AD42 and Ethernet connection used in earlier captures. Save your current preset, stop audio sources and keep the speaker system safe. UNLINK all output channels. BEFORE starting capture, set BOTH Output 1 / EQ Band 2 and Output 2 / EQ Band 1 to frequency 1000 Hz and filter type Bell, with each band ENABLED. Leave both bands enabled and do not change their gain, Q or any other parameter. Do all setup BEFORE starting the guided steps. When changing between channels/bands, select the indicated EQ band without editing other controls. If a requested value is unavailable or you accidentally change another setting, use s to skip that step. The script only captures traffic; you perform each change in the GUI and press Enter once.",
+  "notes": [
+    "Eight deliberate GUI changes: two frequency settings and two filter-type settings for each EQ location, in sequence.",
+    "Both locations use exactly the same test values, so raw command differences can reveal EQ band addressing and output channel addressing.",
+    "All output channel links remain OFF; these are operator-intended settings, not automatically read from the GUI.",
+    "No audio signal is needed. Do not alter mute, link, preset or additional DSP settings during the capture."
+  ],
+  "actions": [
+    {
+      "parameter_path": "outputs.1.peq.2.frequency",
+      "instruction": "OUTPUT 1 -> EQ BAND 2: set FREQUENCY from 1000 Hz to 1200 Hz. Press Enter once.",
+      "intended_value": 1200,
+      "link_state_intended": "All output channels unlinked; target EQ band enabled",
+      "value_kind": "number"
+    },
+    {
+      "parameter_path": "outputs.1.peq.2.frequency",
+      "instruction": "OUTPUT 1 -> EQ BAND 2: return FREQUENCY to 1000 Hz. Press Enter once.",
+      "intended_value": 1000,
+      "link_state_intended": "All output channels unlinked; target EQ band enabled",
+      "value_kind": "number"
+    },
+    {
+      "parameter_path": "outputs.1.peq.2.type",
+      "instruction": "OUTPUT 1 -> EQ BAND 2: switch filter TYPE from Bell to Notch. Press Enter once.",
+      "intended_value": "Notch",
+      "link_state_intended": "All output channels unlinked; target EQ band enabled",
+      "value_kind": "enum"
+    },
+    {
+      "parameter_path": "outputs.1.peq.2.type",
+      "instruction": "OUTPUT 1 -> EQ BAND 2: return filter TYPE to Bell. Press Enter once. Next we will move to Output 2 / Band 1.",
+      "intended_value": "Bell",
+      "link_state_intended": "All output channels unlinked; target EQ band enabled",
+      "value_kind": "enum"
+    },
+    {
+      "parameter_path": "outputs.2.peq.1.frequency",
+      "instruction": "Now SELECT OUTPUT 2 -> EQ BAND 1 (do not adjust other controls). Set FREQUENCY from 1000 Hz to 1200 Hz. Press Enter once.",
+      "intended_value": 1200,
+      "link_state_intended": "All output channels unlinked; target EQ band enabled",
+      "value_kind": "number"
+    },
+    {
+      "parameter_path": "outputs.2.peq.1.frequency",
+      "instruction": "OUTPUT 2 -> EQ BAND 1: return FREQUENCY to 1000 Hz. Press Enter once.",
+      "intended_value": 1000,
+      "link_state_intended": "All output channels unlinked; target EQ band enabled",
+      "value_kind": "number"
+    },
+    {
+      "parameter_path": "outputs.2.peq.1.type",
+      "instruction": "OUTPUT 2 -> EQ BAND 1: switch filter TYPE from Bell to Notch. Press Enter once.",
+      "intended_value": "Notch",
+      "link_state_intended": "All output channels unlinked; target EQ band enabled",
+      "value_kind": "enum"
+    },
+    {
+      "parameter_path": "outputs.2.peq.1.type",
+      "instruction": "OUTPUT 2 -> EQ BAND 1: return filter TYPE to Bell. Press Enter once; then stop changing settings until the capture is saved.",
+      "intended_value": "Bell",
+      "link_state_intended": "All output channels unlinked; target EQ band enabled",
+      "value_kind": "enum"
+    }
+  ]
+}

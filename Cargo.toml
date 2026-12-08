@@ -1,0 +1,11 @@
+[workspace]
+resolver = "3"
+members = ["protocol", "cli"]
+# The GUI keeps its own workspace until it links the protocol crate.
+exclude = ["gui"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.85"
+license = "MIT-0"
+publish = false

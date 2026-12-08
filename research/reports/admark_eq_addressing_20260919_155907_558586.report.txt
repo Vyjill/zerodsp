@@ -1,0 +1,48 @@
+ADMARK INVENTORY MAPPER v1.0 -- PASSIVE
+PCAP: admark_eq_addressing_20260919_155907_558586.pcap; frames: 5027; parsed PC->DSP: 1202; polls: 1191
+Model selected: AD42; target 169.254.107.75 MAC b8:96:74:02:d0:7d (explicit IP; matching previously observed MAC if present)
+IMPORTANT: values, setup and link states are operator-intended, NOT GUI/DSP readback.
+Offsets are ZERO-BASED. Raw non-poll request bytes are in .analysis.json.
+
+BASELINE: target non-poll=0; by IP={}
+01. outputs.1.peq.2.frequency -> 1200; status=performed; target non-poll=2; all non-poll IPs={'169.254.107.75': 2}
+    frame#650 opcode=0xea len=44 selector[8]=7b xor=aa
+      00 27 44 4a ea 2a 6f f4 7b 2a 09 14 b5 83 c6 96 64 58 4e 2c 31 54 1e 2b 11 e9 d4 b6 4f 87 03 2a 14 54 fc 0f ea 2d 08 fd 00 ff d9 20
+    frame#898 opcode=0xed len=17 selector[8]=fb xor=aa
+      00 0c 44 4a ed 25 67 d6 fb 2b 67 a7 fd 00 ff 12 d1
+
+02. outputs.1.peq.2.frequency -> 1000; status=performed; target non-poll=1; all non-poll IPs={'169.254.247.227': 1, '169.254.107.75': 1}
+    frame#1708 opcode=0xed len=17 selector[8]=fb xor=aa
+      00 0c 44 4a ed 25 67 d6 fb 2b 60 ff fd 00 ff c3 5f
+
+03. outputs.1.peq.2.type -> 'Notch'; status=performed; target non-poll=1; all non-poll IPs={'169.254.107.75': 1}
+    frame#2230 opcode=0xed len=16 selector[8]=fb xor=aa
+      00 0b 44 4a ed 2a 67 d4 fb 2b e2 fd 00 ff 37 dc
+
+04. outputs.1.peq.2.type -> 'Bell'; status=performed; target non-poll=1; all non-poll IPs={'169.254.107.75': 1}
+    frame#2665 opcode=0xed len=16 selector[8]=fb xor=aa
+      00 0b 44 4a ed 2a 67 d4 fb 2b e3 fd 00 ff 97 7d
+
+05. outputs.2.peq.1.frequency -> 1200; status=performed; target non-poll=1; all non-poll IPs={'169.254.247.227': 1, '169.254.107.75': 1}
+    frame#3488 opcode=0xed len=17 selector[8]=fa xor=aa
+      00 0c 44 4a ed 25 67 d6 fa 2a 67 a7 fd 00 ff 4c 8f
+
+06. outputs.2.peq.1.frequency -> 1000; status=performed; target non-poll=1; all non-poll IPs={'169.254.107.75': 1}
+    frame#3958 opcode=0xed len=17 selector[8]=fa xor=aa
+      00 0c 44 4a ed 25 67 d6 fa 2a 60 ff fd 00 ff b3 2f
+
+07. outputs.2.peq.1.type -> 'Notch'; status=performed; target non-poll=1; all non-poll IPs={'169.254.107.75': 1}
+    frame#4623 opcode=0xed len=16 selector[8]=fa xor=aa
+      00 0b 44 4a ed 2a 67 d4 fa 2a e2 fd 00 ff 47 ac
+
+08. outputs.2.peq.1.type -> 'Bell'; status=performed; target non-poll=1; all non-poll IPs={'169.254.107.75': 1}
+    frame#4900 opcode=0xed len=16 selector[8]=fa xor=aa
+      00 0b 44 4a ed 2a 67 d4 fa 2a e3 fd 00 ff 84 6e
+
+CANDIDATE BYTE-DIFFERENCE HINTS (single-command steps only; NOT proven mappings):
+  outputs.1.peq.2.type: len=16 opcode=0xed selector[8]=fb varying offsets (excluding final 2)=[10]
+  outputs.2.peq.1.frequency: len=17 opcode=0xed selector[8]=fa varying offsets (excluding final 2)=[10, 11]
+  outputs.2.peq.1.type: len=16 opcode=0xed selector[8]=fa varying offsets (excluding final 2)=[10]
+
+NEXT: Upload this .report.txt and .analysis.json; keep the .pcap and .session.json locally.
+For pauses or resumed sessions, each run has its own PCAP; the .mapping.json groups all runs.

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Refuses a commit while the files git would publish hold a value of .env or a public IPv4 address.
+# Enabled by `make hooks`. To commit anyway: git commit --no-verify.
+exec python3 -I tools/sensitive.py check

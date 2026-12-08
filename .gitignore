@@ -1,0 +1,9 @@
+/target/
+__pycache__/
+*:Zone.Identifier
+.env
+# Captures hold all of the capture PC's traffic. Never commit one, hidden or not.
+*.pcap
+*.pcapng
+# Built by `make docs`; each GitHub release attaches it.
+/docs/*.pdf

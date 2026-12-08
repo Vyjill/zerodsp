@@ -1,0 +1,530 @@
+{
+  "version": "0.6",
+  "experiment": "output_delay_ms",
+  "pcap": "admark_output_delay_20260919_144619.pcap",
+  "model_selected": "AD42",
+  "target_ip": "169.254.107.75",
+  "target_basis": "previous capture MAC association (tentative)",
+  "preflight": {
+    "pc_to_dsp_frames": 54,
+    "polls": 53,
+    "ip_counts": {
+      "169.254.107.75": 48,
+      "169.254.247.227": 6
+    }
+  },
+  "capture_stats": {
+    "ethernet_frames_read": 7577,
+    "pc_to_dsp_payload_frames": 1821,
+    "flows": [
+      {
+        "dst_ip": "169.254.107.75",
+        "dst_mac": "b8:96:74:02:d0:7d",
+        "source_port": 51702,
+        "tcp_segments": 1670,
+        "overlap_bytes": 0,
+        "tcp_gap_events": 0,
+        "parsed_messages": 1670
+      },
+      {
+        "dst_ip": "169.254.247.227",
+        "dst_mac": "b8:96:74:02:a1:58",
+        "source_port": 50274,
+        "tcp_segments": 151,
+        "overlap_bytes": 0,
+        "tcp_gap_events": 0,
+        "parsed_messages": 151
+      }
+    ],
+    "parsed_requests": 1821,
+    "poll_requests": 1802,
+    "other_requests": 19
+  },
+  "steps": [
+    {
+      "name": "IDLE baseline",
+      "start_unix_s": 1789822540.2395816,
+      "end_unix_s": 1789822542.239834,
+      "performed": false,
+      "channel": null,
+      "poll_count_all_devices": 36,
+      "nonpoll_by_ip": {},
+      "target_nonpoll": [],
+      "candidate": null
+    },
+    {
+      "name": "Output 1 delay 0 -> 1 ms",
+      "channel": 1,
+      "delay_ms": "1",
+      "previous_delay_ms": "0",
+      "performed": true,
+      "reply": "",
+      "start_unix_s": 1789822542.240591,
+      "end_unix_s": 1789822550.7345595,
+      "captured_frames": 622,
+      "dropped_from_memory": 0,
+      "poll_count_all_devices": 148,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789822548.413043,
+          "frame_number": 849,
+          "dst_ip": "169.254.107.75",
+          "opcode": "0xed",
+          "length": 29,
+          "hex": "00 18 44 4a ed 27 60 df fb 2a 63 17 b1 6c cc 9c 66 3a cc 2b 36 5a 1c c3 fd 00 ff 9f 74",
+          "xor_all": "aa"
+        }
+      ],
+      "candidate": {
+        "timestamp": 1789822548.413043,
+        "frame_number": 849,
+        "dst_ip": "169.254.107.75",
+        "opcode": "0xed",
+        "length": 29,
+        "hex": "00 18 44 4a ed 27 60 df fb 2a 63 17 b1 6c cc 9c 66 3a cc 2b 36 5a 1c c3 fd 00 ff 9f 74",
+        "xor_all": "aa"
+      }
+    },
+    {
+      "name": "Output 1 delay 1 -> 2 ms",
+      "channel": 1,
+      "delay_ms": "2",
+      "previous_delay_ms": "1",
+      "performed": true,
+      "reply": "",
+      "start_unix_s": 1789822550.734703,
+      "end_unix_s": 1789822555.9955404,
+      "captured_frames": 384,
+      "dropped_from_memory": 0,
+      "poll_count_all_devices": 91,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789822553.810741,
+          "frame_number": 1237,
+          "dst_ip": "169.254.107.75",
+          "opcode": "0xed",
+          "length": 29,
+          "hex": "00 18 44 4a ed 27 60 df fb 2a 63 17 b5 54 cc 9c 66 3a cc 2b 36 5a 18 fb fd 00 ff f5 1e",
+          "xor_all": "aa"
+        }
+      ],
+      "candidate": {
+        "timestamp": 1789822553.810741,
+        "frame_number": 1237,
+        "dst_ip": "169.254.107.75",
+        "opcode": "0xed",
+        "length": 29,
+        "hex": "00 18 44 4a ed 27 60 df fb 2a 63 17 b5 54 cc 9c 66 3a cc 2b 36 5a 18 fb fd 00 ff f5 1e",
+        "xor_all": "aa"
+      }
+    },
+    {
+      "name": "Output 1 delay 2 -> 0 ms",
+      "channel": 1,
+      "delay_ms": "0",
+      "previous_delay_ms": "2",
+      "performed": true,
+      "reply": "",
+      "start_unix_s": 1789822555.9958556,
+      "end_unix_s": 1789822560.9112327,
+      "captured_frames": 355,
+      "dropped_from_memory": 0,
+      "poll_count_all_devices": 84,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789822558.702647,
+          "frame_number": 1595,
+          "dst_ip": "169.254.107.75",
+          "opcode": "0xed",
+          "length": 29,
+          "hex": "00 18 44 4a ed 27 60 df fb 2a 63 17 b2 84 cc 9c 66 3a cc 2b 36 5a 1f 2b fd 00 ff 46 ad",
+          "xor_all": "aa"
+        }
+      ],
+      "candidate": {
+        "timestamp": 1789822558.702647,
+        "frame_number": 1595,
+        "dst_ip": "169.254.107.75",
+        "opcode": "0xed",
+        "length": 29,
+        "hex": "00 18 44 4a ed 27 60 df fb 2a 63 17 b2 84 cc 9c 66 3a cc 2b 36 5a 1f 2b fd 00 ff 46 ad",
+        "xor_all": "aa"
+      }
+    },
+    {
+      "name": "Output 2 delay 0 -> 1 ms",
+      "channel": 2,
+      "delay_ms": "1",
+      "previous_delay_ms": "0",
+      "performed": true,
+      "reply": "",
+      "start_unix_s": 1789822565.4796472,
+      "end_unix_s": 1789822569.9614298,
+      "captured_frames": 337,
+      "dropped_from_memory": 0,
+      "poll_count_all_devices": 79,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 1,
+        "169.254.247.227": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789822567.907427,
+          "frame_number": 2270,
+          "dst_ip": "169.254.107.75",
+          "opcode": "0xed",
+          "length": 29,
+          "hex": "00 18 44 4a ed 27 60 df fb 2a 63 17 b1 6c cc 9c 66 3a cc 2b 36 5a 1c c3 fd 00 ff da 31",
+          "xor_all": "aa"
+        }
+      ],
+      "candidate": {
+        "timestamp": 1789822567.907427,
+        "frame_number": 2270,
+        "dst_ip": "169.254.107.75",
+        "opcode": "0xed",
+        "length": 29,
+        "hex": "00 18 44 4a ed 27 60 df fb 2a 63 17 b1 6c cc 9c 66 3a cc 2b 36 5a 1c c3 fd 00 ff da 31",
+        "xor_all": "aa"
+      }
+    },
+    {
+      "name": "Output 2 delay 1 -> 2 ms",
+      "channel": 2,
+      "delay_ms": "2",
+      "previous_delay_ms": "1",
+      "performed": true,
+      "reply": "",
+      "start_unix_s": 1789822569.9615724,
+      "end_unix_s": 1789822573.1480298,
+      "captured_frames": 232,
+      "dropped_from_memory": 0,
+      "poll_count_all_devices": 55,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789822571.187752,
+          "frame_number": 2514,
+          "dst_ip": "169.254.107.75",
+          "opcode": "0xed",
+          "length": 29,
+          "hex": "00 18 44 4a ed 27 60 df fb 2a 63 17 b5 54 cc 9c 66 3a cc 2b 36 5a 18 fb fd 00 ff 11 fa",
+          "xor_all": "aa"
+        }
+      ],
+      "candidate": {
+        "timestamp": 1789822571.187752,
+        "frame_number": 2514,
+        "dst_ip": "169.254.107.75",
+        "opcode": "0xed",
+        "length": 29,
+        "hex": "00 18 44 4a ed 27 60 df fb 2a 63 17 b5 54 cc 9c 66 3a cc 2b 36 5a 18 fb fd 00 ff 11 fa",
+        "xor_all": "aa"
+      }
+    },
+    {
+      "name": "Output 2 delay 2 -> 0 ms",
+      "channel": 2,
+      "delay_ms": "0",
+      "previous_delay_ms": "2",
+      "performed": true,
+      "reply": "",
+      "start_unix_s": 1789822573.1482208,
+      "end_unix_s": 1789822580.957686,
+      "captured_frames": 564,
+      "dropped_from_memory": 0,
+      "poll_count_all_devices": 134,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789822576.8535,
+          "frame_number": 2927,
+          "dst_ip": "169.254.107.75",
+          "opcode": "0xed",
+          "length": 29,
+          "hex": "00 18 44 4a ed 27 60 df fb 2a 63 17 b2 84 cc 9c 66 3a cc 2b 36 5a 1f 2b fd 00 ff 6c 87",
+          "xor_all": "aa"
+        }
+      ],
+      "candidate": {
+        "timestamp": 1789822576.8535,
+        "frame_number": 2927,
+        "dst_ip": "169.254.107.75",
+        "opcode": "0xed",
+        "length": 29,
+        "hex": "00 18 44 4a ed 27 60 df fb 2a 63 17 b2 84 cc 9c 66 3a cc 2b 36 5a 1f 2b fd 00 ff 6c 87",
+        "xor_all": "aa"
+      }
+    },
+    {
+      "name": "Output 3 delay 0 -> 1 ms",
+      "channel": 3,
+      "delay_ms": "1",
+      "previous_delay_ms": "0",
+      "performed": true,
+      "reply": "",
+      "start_unix_s": 1789822583.5690286,
+      "end_unix_s": 1789822588.2359354,
+      "captured_frames": 344,
+      "dropped_from_memory": 0,
+      "poll_count_all_devices": 81,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789822585.571347,
+          "frame_number": 3565,
+          "dst_ip": "169.254.107.75",
+          "opcode": "0xed",
+          "length": 19,
+          "hex": "00 0e 44 4a ed 27 60 df f9 2a 63 17 b1 6c fd 00 ff f8 5f",
+          "xor_all": "aa"
+        }
+      ],
+      "candidate": {
+        "timestamp": 1789822585.571347,
+        "frame_number": 3565,
+        "dst_ip": "169.254.107.75",
+        "opcode": "0xed",
+        "length": 19,
+        "hex": "00 0e 44 4a ed 27 60 df f9 2a 63 17 b1 6c fd 00 ff f8 5f",
+        "xor_all": "aa"
+      }
+    },
+    {
+      "name": "Output 3 delay 1 -> 2 ms",
+      "channel": 3,
+      "delay_ms": "2",
+      "previous_delay_ms": "1",
+      "performed": true,
+      "reply": "",
+      "start_unix_s": 1789822588.2360795,
+      "end_unix_s": 1789822592.3958526,
+      "captured_frames": 305,
+      "dropped_from_memory": 0,
+      "poll_count_all_devices": 71,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789822590.160495,
+          "frame_number": 3900,
+          "dst_ip": "169.254.107.75",
+          "opcode": "0xed",
+          "length": 19,
+          "hex": "00 0e 44 4a ed 27 60 df f9 2a 63 17 b5 54 fd 00 ff 43 d8",
+          "xor_all": "aa"
+        }
+      ],
+      "candidate": {
+        "timestamp": 1789822590.160495,
+        "frame_number": 3900,
+        "dst_ip": "169.254.107.75",
+        "opcode": "0xed",
+        "length": 19,
+        "hex": "00 0e 44 4a ed 27 60 df f9 2a 63 17 b5 54 fd 00 ff 43 d8",
+        "xor_all": "aa"
+      }
+    },
+    {
+      "name": "Output 3 delay 2 -> 0 ms",
+      "channel": 3,
+      "delay_ms": "0",
+      "previous_delay_ms": "2",
+      "performed": true,
+      "reply": "",
+      "start_unix_s": 1789822592.3961072,
+      "end_unix_s": 1789822599.8809602,
+      "captured_frames": 554,
+      "dropped_from_memory": 0,
+      "poll_count_all_devices": 131,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 2,
+        "169.254.247.227": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789822594.834087,
+          "frame_number": 4242,
+          "dst_ip": "169.254.107.75",
+          "opcode": "0xed",
+          "length": 19,
+          "hex": "00 0e 44 4a ed 27 60 df f9 2a 63 17 b9 3c fd 00 ff 8e 71",
+          "xor_all": "aa"
+        },
+        {
+          "timestamp": 1789822597.587117,
+          "frame_number": 4447,
+          "dst_ip": "169.254.107.75",
+          "opcode": "0xed",
+          "length": 19,
+          "hex": "00 0e 44 4a ed 27 60 df f9 2a 63 17 b2 84 fd 00 ff bb f7",
+          "xor_all": "aa"
+        }
+      ],
+      "candidate": null
+    },
+    {
+      "name": "Output 4 delay 0 -> 1 ms",
+      "channel": 4,
+      "delay_ms": "1",
+      "previous_delay_ms": "0",
+      "performed": true,
+      "reply": "",
+      "start_unix_s": 1789822602.6701028,
+      "end_unix_s": 1789822630.8708403,
+      "captured_frames": 2083,
+      "dropped_from_memory": 0,
+      "poll_count_all_devices": 496,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 2,
+        "169.254.247.227": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789822627.63477,
+          "frame_number": 6657,
+          "dst_ip": "169.254.107.75",
+          "opcode": "0xea",
+          "length": 44,
+          "hex": "00 27 44 4a ea 2a 6f f4 7b 2a 09 14 b5 83 c6 96 64 58 4e 2c 31 54 1e 2b 11 e9 d4 b6 4f 87 03 2a 14 54 fc 0f ea 2d 08 fd 00 ff a4 5d",
+          "xor_all": "aa"
+        },
+        {
+          "timestamp": 1789822627.735778,
+          "frame_number": 6665,
+          "dst_ip": "169.254.107.75",
+          "opcode": "0xed",
+          "length": 19,
+          "hex": "00 0e 44 4a ed 27 60 df f8 2a 63 17 b1 6c fd 00 ff a6 00",
+          "xor_all": "aa"
+        }
+      ],
+      "candidate": {
+        "timestamp": 1789822627.735778,
+        "frame_number": 6665,
+        "dst_ip": "169.254.107.75",
+        "opcode": "0xed",
+        "length": 19,
+        "hex": "00 0e 44 4a ed 27 60 df f8 2a 63 17 b1 6c fd 00 ff a6 00",
+        "xor_all": "aa"
+      }
+    },
+    {
+      "name": "Output 4 delay 1 -> 2 ms",
+      "channel": 4,
+      "delay_ms": "2",
+      "previous_delay_ms": "1",
+      "performed": true,
+      "reply": "",
+      "start_unix_s": 1789822630.8710835,
+      "end_unix_s": 1789822635.6157174,
+      "captured_frames": 348,
+      "dropped_from_memory": 0,
+      "poll_count_all_devices": 82,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789822633.168782,
+          "frame_number": 7069,
+          "dst_ip": "169.254.107.75",
+          "opcode": "0xed",
+          "length": 19,
+          "hex": "00 0e 44 4a ed 27 60 df f8 2a 63 17 b5 54 fd 00 ff fe 64",
+          "xor_all": "aa"
+        }
+      ],
+      "candidate": {
+        "timestamp": 1789822633.168782,
+        "frame_number": 7069,
+        "dst_ip": "169.254.107.75",
+        "opcode": "0xed",
+        "length": 19,
+        "hex": "00 0e 44 4a ed 27 60 df f8 2a 63 17 b5 54 fd 00 ff fe 64",
+        "xor_all": "aa"
+      }
+    },
+    {
+      "name": "Output 4 delay 2 -> 0 ms",
+      "channel": 4,
+      "delay_ms": "0",
+      "previous_delay_ms": "2",
+      "performed": true,
+      "reply": "",
+      "start_unix_s": 1789822635.6158872,
+      "end_unix_s": 1789822639.503771,
+      "captured_frames": 326,
+      "dropped_from_memory": 0,
+      "poll_count_all_devices": 83,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 2
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789822637.425056,
+          "frame_number": 7381,
+          "dst_ip": "169.254.107.75",
+          "opcode": "0xed",
+          "length": 19,
+          "hex": "00 0e 44 4a ed 27 60 df f8 2a 63 17 b2 84 fd 00 ff 45 08",
+          "xor_all": "aa"
+        },
+        {
+          "timestamp": 1789822637.93262,
+          "frame_number": 7460,
+          "dst_ip": "169.254.107.75",
+          "opcode": "0xed",
+          "length": 19,
+          "hex": "00 0e 44 4a ed 27 60 df f8 2a 63 17 b2 84 fd 00 ff 5d 10",
+          "xor_all": "aa"
+        }
+      ],
+      "candidate": null
+    }
+  ],
+  "exact_mask_candidates": [
+    {
+      "width_bytes": 4,
+      "offset": 10,
+      "byteorder": "big",
+      "unit": "microseconds",
+      "scale": 1000,
+      "per_output_masks": {
+        "1": "0x6317b284",
+        "2": "0x6317b284"
+      },
+      "same_mask_all_4_outputs": false,
+      "matches_input_delay_mask": false
+    },
+    {
+      "width_bytes": 2,
+      "offset": 12,
+      "byteorder": "big",
+      "unit": "microseconds",
+      "scale": 1000,
+      "per_output_masks": {
+        "1": "0xb284",
+        "2": "0xb284"
+      },
+      "same_mask_all_4_outputs": false,
+      "matches_input_delay_mask": false
+    }
+  ]
+}

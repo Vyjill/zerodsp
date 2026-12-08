@@ -1,0 +1,27 @@
+# Pandoc metadata for the PDF of wire-format.md. Kept out of the page, where GitHub would show it as a table.
+title: "ADMARK DSP control protocol"
+subtitle: "Findings, experiments and tools, consolidated"
+date: 2026-12-08
+lang: en
+toc: true
+toc-depth: 2
+lof: true
+numbersections: true
+papersize: a4
+geometry: margin=2.2cm
+fontsize: 10pt
+mainfont: DejaVu Serif
+sansfont: DejaVu Sans
+monofont: DejaVu Sans Mono
+monofontoptions: Scale=0.85
+colorlinks: true
+header-includes: |
+  \ifPDFTeX
+    \DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+    \DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+  \fi
+  \DeclareRobustCommand{\_}{\textunderscore\allowbreak}
+  \usepackage{fvextra}
+  \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
+  \let\oldsection\section
+  \renewcommand{\section}{\clearpage\oldsection}

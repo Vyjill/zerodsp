@@ -1,0 +1,491 @@
+{
+  "version": "0.7",
+  "experiment": "output_1_2_link_unlink",
+  "pcap": "admark_output_link_20260919_151800.pcap",
+  "model_selected": "AD42",
+  "target_ip": "169.254.107.75",
+  "target_basis": "prior device/MAC association; model label tentative",
+  "preflight": {
+    "pc_to_dsp_frames": 107,
+    "polls": 54,
+    "dst_ips": {
+      "169.254.107.75": 98,
+      "169.254.247.227": 9
+    }
+  },
+  "capture_stats": {
+    "ethernet_frames_read": 6185,
+    "pc_to_dsp_payload_frames": 1479,
+    "flows": [
+      {
+        "dst_ip": "169.254.107.75",
+        "dst_mac": "b8:96:74:02:d0:7d",
+        "source_port": 51702,
+        "tcp_segments": 1356,
+        "overlap_bytes": 0,
+        "tcp_gap_events": 0,
+        "parsed_messages": 1356
+      },
+      {
+        "dst_ip": "169.254.247.227",
+        "dst_mac": "b8:96:74:02:a1:58",
+        "source_port": 50274,
+        "tcp_segments": 123,
+        "overlap_bytes": 0,
+        "tcp_gap_events": 0,
+        "parsed_messages": 123
+      }
+    ],
+    "parsed_requests": 1479,
+    "poll_requests": 1469,
+    "other_requests": 10
+  },
+  "steps": [
+    {
+      "name": "Idle baseline; no GUI actions",
+      "baseline": true,
+      "start_unix_s": 1789823918.6238737,
+      "end_unix_s": 1789823920.6240773,
+      "performed": false,
+      "captured_frames": 147,
+      "poll_count_all_devices": 35,
+      "nonpoll_by_ip": {},
+      "target_nonpoll": [],
+      "delay_candidates": [],
+      "unique_delay_candidate": null
+    },
+    {
+      "step_index": 1,
+      "phase": "unlinked",
+      "control": "output_1_delay",
+      "output": 1,
+      "delay_ms": 1,
+      "name": "STEP 1/6: Keep Output 1/2 UNLINKED. Set only OUTPUT 1 delay to 1 ms.\nNotice whether Output 2 remains at 0 ms.",
+      "start_unix_s": 1789823920.6244266,
+      "end_unix_s": 1789823933.5466292,
+      "performed": true,
+      "response": "",
+      "captured_frames": 958,
+      "dropped_from_memory": 0,
+      "poll_count_all_devices": 227,
+      "nonpoll_by_ip": {
+        "169.254.247.227": 1,
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789823930.190767,
+          "frame_number": 1098,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 19,
+          "hex": "00 0e 44 4a ed 27 60 df fb 2a 63 17 b1 6c fd 00 ff b0 15",
+          "xor_all": "aa",
+          "matches_xor_aa": true,
+          "delay_candidate": true,
+          "selector_byte_8": "fb",
+          "field_10_13": "63 17 b1 6c",
+          "decoded_delay_ms_candidate": 1.0,
+          "field_22_23": null,
+          "decoded_secondary_ms_candidate": null,
+          "variable_trailer": "b0 15"
+        }
+      ],
+      "delay_candidates": [
+        {
+          "timestamp": 1789823930.190767,
+          "frame_number": 1098,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 19,
+          "hex": "00 0e 44 4a ed 27 60 df fb 2a 63 17 b1 6c fd 00 ff b0 15",
+          "xor_all": "aa",
+          "matches_xor_aa": true,
+          "delay_candidate": true,
+          "selector_byte_8": "fb",
+          "field_10_13": "63 17 b1 6c",
+          "decoded_delay_ms_candidate": 1.0,
+          "field_22_23": null,
+          "decoded_secondary_ms_candidate": null,
+          "variable_trailer": "b0 15"
+        }
+      ],
+      "unique_delay_candidate": {
+        "timestamp": 1789823930.190767,
+        "frame_number": 1098,
+        "dst_ip": "169.254.107.75",
+        "dst_mac": "b8:96:74:02:d0:7d",
+        "opcode": "0xed",
+        "length": 19,
+        "hex": "00 0e 44 4a ed 27 60 df fb 2a 63 17 b1 6c fd 00 ff b0 15",
+        "xor_all": "aa",
+        "matches_xor_aa": true,
+        "delay_candidate": true,
+        "selector_byte_8": "fb",
+        "field_10_13": "63 17 b1 6c",
+        "decoded_delay_ms_candidate": 1.0,
+        "field_22_23": null,
+        "decoded_secondary_ms_candidate": null,
+        "variable_trailer": "b0 15"
+      }
+    },
+    {
+      "step_index": 2,
+      "phase": "unlinked",
+      "control": "output_2_delay",
+      "output": 2,
+      "delay_ms": 2,
+      "name": "STEP 2/6: Keep Output 1/2 UNLINKED. Set only OUTPUT 2 delay to 2 ms.\nNotice whether Output 1 remains at 1 ms.",
+      "start_unix_s": 1789823933.5468805,
+      "end_unix_s": 1789823943.216111,
+      "performed": true,
+      "response": "",
+      "captured_frames": 708,
+      "dropped_from_memory": 0,
+      "poll_count_all_devices": 169,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789823939.767142,
+          "frame_number": 1803,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 19,
+          "hex": "00 0e 44 4a ed 27 60 df fa 2a 63 17 b5 54 fd 00 ff 4c d4",
+          "xor_all": "aa",
+          "matches_xor_aa": true,
+          "delay_candidate": true,
+          "selector_byte_8": "fa",
+          "field_10_13": "63 17 b5 54",
+          "decoded_delay_ms_candidate": 2.0,
+          "field_22_23": null,
+          "decoded_secondary_ms_candidate": null,
+          "variable_trailer": "4c d4"
+        }
+      ],
+      "delay_candidates": [
+        {
+          "timestamp": 1789823939.767142,
+          "frame_number": 1803,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 19,
+          "hex": "00 0e 44 4a ed 27 60 df fa 2a 63 17 b5 54 fd 00 ff 4c d4",
+          "xor_all": "aa",
+          "matches_xor_aa": true,
+          "delay_candidate": true,
+          "selector_byte_8": "fa",
+          "field_10_13": "63 17 b5 54",
+          "decoded_delay_ms_candidate": 2.0,
+          "field_22_23": null,
+          "decoded_secondary_ms_candidate": null,
+          "variable_trailer": "4c d4"
+        }
+      ],
+      "unique_delay_candidate": {
+        "timestamp": 1789823939.767142,
+        "frame_number": 1803,
+        "dst_ip": "169.254.107.75",
+        "dst_mac": "b8:96:74:02:d0:7d",
+        "opcode": "0xed",
+        "length": 19,
+        "hex": "00 0e 44 4a ed 27 60 df fa 2a 63 17 b5 54 fd 00 ff 4c d4",
+        "xor_all": "aa",
+        "matches_xor_aa": true,
+        "delay_candidate": true,
+        "selector_byte_8": "fa",
+        "field_10_13": "63 17 b5 54",
+        "decoded_delay_ms_candidate": 2.0,
+        "field_22_23": null,
+        "decoded_secondary_ms_candidate": null,
+        "variable_trailer": "4c d4"
+      }
+    },
+    {
+      "step_index": 3,
+      "phase": "unlinked",
+      "control": "output_1_delay",
+      "output": 1,
+      "delay_ms": 0,
+      "name": "STEP 3/6: Keep Output 1/2 UNLINKED. Reset only OUTPUT 1 delay to 0 ms.",
+      "start_unix_s": 1789823943.2163765,
+      "end_unix_s": 1789823952.703577,
+      "performed": true,
+      "response": "",
+      "captured_frames": 698,
+      "dropped_from_memory": 0,
+      "poll_count_all_devices": 165,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 1,
+        "169.254.247.227": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789823948.483811,
+          "frame_number": 2442,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 19,
+          "hex": "00 0e 44 4a ed 27 60 df fb 2a 63 17 b2 84 fd 00 ff d9 97",
+          "xor_all": "aa",
+          "matches_xor_aa": true,
+          "delay_candidate": true,
+          "selector_byte_8": "fb",
+          "field_10_13": "63 17 b2 84",
+          "decoded_delay_ms_candidate": 0.0,
+          "field_22_23": null,
+          "decoded_secondary_ms_candidate": null,
+          "variable_trailer": "d9 97"
+        }
+      ],
+      "delay_candidates": [
+        {
+          "timestamp": 1789823948.483811,
+          "frame_number": 2442,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 19,
+          "hex": "00 0e 44 4a ed 27 60 df fb 2a 63 17 b2 84 fd 00 ff d9 97",
+          "xor_all": "aa",
+          "matches_xor_aa": true,
+          "delay_candidate": true,
+          "selector_byte_8": "fb",
+          "field_10_13": "63 17 b2 84",
+          "decoded_delay_ms_candidate": 0.0,
+          "field_22_23": null,
+          "decoded_secondary_ms_candidate": null,
+          "variable_trailer": "d9 97"
+        }
+      ],
+      "unique_delay_candidate": {
+        "timestamp": 1789823948.483811,
+        "frame_number": 2442,
+        "dst_ip": "169.254.107.75",
+        "dst_mac": "b8:96:74:02:d0:7d",
+        "opcode": "0xed",
+        "length": 19,
+        "hex": "00 0e 44 4a ed 27 60 df fb 2a 63 17 b2 84 fd 00 ff d9 97",
+        "xor_all": "aa",
+        "matches_xor_aa": true,
+        "delay_candidate": true,
+        "selector_byte_8": "fb",
+        "field_10_13": "63 17 b2 84",
+        "decoded_delay_ms_candidate": 0.0,
+        "field_22_23": null,
+        "decoded_secondary_ms_candidate": null,
+        "variable_trailer": "d9 97"
+      }
+    },
+    {
+      "step_index": 4,
+      "phase": "unlinked",
+      "control": "output_2_delay",
+      "output": 2,
+      "delay_ms": 0,
+      "name": "STEP 4/6: Keep Output 1/2 UNLINKED. Reset only OUTPUT 2 delay to 0 ms.\nVerify BOTH output delays now read 0 ms before continuing.",
+      "start_unix_s": 1789823952.7046363,
+      "end_unix_s": 1789823963.7499516,
+      "performed": true,
+      "response": "",
+      "captured_frames": 804,
+      "dropped_from_memory": 0,
+      "poll_count_all_devices": 191,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789823959.219571,
+          "frame_number": 3230,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 19,
+          "hex": "00 0e 44 4a ed 27 60 df fa 2a 63 17 b2 84 fd 00 ff 87 c8",
+          "xor_all": "aa",
+          "matches_xor_aa": true,
+          "delay_candidate": true,
+          "selector_byte_8": "fa",
+          "field_10_13": "63 17 b2 84",
+          "decoded_delay_ms_candidate": 0.0,
+          "field_22_23": null,
+          "decoded_secondary_ms_candidate": null,
+          "variable_trailer": "87 c8"
+        }
+      ],
+      "delay_candidates": [
+        {
+          "timestamp": 1789823959.219571,
+          "frame_number": 3230,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 19,
+          "hex": "00 0e 44 4a ed 27 60 df fa 2a 63 17 b2 84 fd 00 ff 87 c8",
+          "xor_all": "aa",
+          "matches_xor_aa": true,
+          "delay_candidate": true,
+          "selector_byte_8": "fa",
+          "field_10_13": "63 17 b2 84",
+          "decoded_delay_ms_candidate": 0.0,
+          "field_22_23": null,
+          "decoded_secondary_ms_candidate": null,
+          "variable_trailer": "87 c8"
+        }
+      ],
+      "unique_delay_candidate": {
+        "timestamp": 1789823959.219571,
+        "frame_number": 3230,
+        "dst_ip": "169.254.107.75",
+        "dst_mac": "b8:96:74:02:d0:7d",
+        "opcode": "0xed",
+        "length": 19,
+        "hex": "00 0e 44 4a ed 27 60 df fa 2a 63 17 b2 84 fd 00 ff 87 c8",
+        "xor_all": "aa",
+        "matches_xor_aa": true,
+        "delay_candidate": true,
+        "selector_byte_8": "fa",
+        "field_10_13": "63 17 b2 84",
+        "decoded_delay_ms_candidate": 0.0,
+        "field_22_23": null,
+        "decoded_secondary_ms_candidate": null,
+        "variable_trailer": "87 c8"
+      }
+    },
+    {
+      "step_index": 5,
+      "phase": "link_change",
+      "control": "output_1_2_link",
+      "output": null,
+      "name": "STEP 5/6: On the X-over page, ENABLE the Output 1/2 link.\nDo not edit any delays in this step. Check both delays still read 0 ms.",
+      "start_unix_s": 1789823963.7501373,
+      "end_unix_s": 1789823988.525125,
+      "performed": true,
+      "response": "",
+      "captured_frames": 1830,
+      "dropped_from_memory": 0,
+      "poll_count_all_devices": 433,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 2,
+        "169.254.247.227": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789823975.721911,
+          "frame_number": 4445,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 16,
+          "hex": "00 0b 44 4a ed 2a 68 ce fb 28 62 fd 00 ff 93 ee",
+          "xor_all": "aa",
+          "matches_xor_aa": true,
+          "delay_candidate": false
+        },
+        {
+          "timestamp": 1789823979.626098,
+          "frame_number": 4731,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xfd",
+          "length": 9,
+          "hex": "00 04 44 4a fd 01 ff d1 72",
+          "xor_all": "aa",
+          "matches_xor_aa": true,
+          "delay_candidate": false
+        }
+      ],
+      "delay_candidates": [],
+      "unique_delay_candidate": null
+    },
+    {
+      "step_index": 6,
+      "phase": "linked",
+      "control": "output_1_delay",
+      "output": 1,
+      "delay_ms": 1,
+      "name": "STEP 6/6: With Output 1/2 LINKED, set OUTPUT 1 delay to 1 ms.\nNotice whether Output 2 changes to 1 ms as well.",
+      "start_unix_s": 1789823988.5254018,
+      "end_unix_s": 1789823999.4032621,
+      "performed": true,
+      "response": "",
+      "captured_frames": 795,
+      "dropped_from_memory": 0,
+      "poll_count_all_devices": 190,
+      "nonpoll_by_ip": {
+        "169.254.107.75": 1
+      },
+      "target_nonpoll": [
+        {
+          "timestamp": 1789823993.143577,
+          "frame_number": 5728,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 29,
+          "hex": "00 18 44 4a ed 27 60 df fb 2a 63 17 b1 6c cc 9c 66 3a cc 2b 36 5a 1c c3 fd 00 ff ae 45",
+          "xor_all": "aa",
+          "matches_xor_aa": true,
+          "delay_candidate": true,
+          "selector_byte_8": "fb",
+          "field_10_13": "63 17 b1 6c",
+          "decoded_delay_ms_candidate": 1.0,
+          "field_22_23": "1c c3",
+          "decoded_secondary_ms_candidate": 1.0,
+          "variable_trailer": "ae 45"
+        }
+      ],
+      "delay_candidates": [
+        {
+          "timestamp": 1789823993.143577,
+          "frame_number": 5728,
+          "dst_ip": "169.254.107.75",
+          "dst_mac": "b8:96:74:02:d0:7d",
+          "opcode": "0xed",
+          "length": 29,
+          "hex": "00 18 44 4a ed 27 60 df fb 2a 63 17 b1 6c cc 9c 66 3a cc 2b 36 5a 1c c3 fd 00 ff ae 45",
+          "xor_all": "aa",
+          "matches_xor_aa": true,
+          "delay_candidate": true,
+          "selector_byte_8": "fb",
+          "field_10_13": "63 17 b1 6c",
+          "decoded_delay_ms_candidate": 1.0,
+          "field_22_23": "1c c3",
+          "decoded_secondary_ms_candidate": 1.0,
+          "variable_trailer": "ae 45"
+        }
+      ],
+      "unique_delay_candidate": {
+        "timestamp": 1789823993.143577,
+        "frame_number": 5728,
+        "dst_ip": "169.254.107.75",
+        "dst_mac": "b8:96:74:02:d0:7d",
+        "opcode": "0xed",
+        "length": 29,
+        "hex": "00 18 44 4a ed 27 60 df fb 2a 63 17 b1 6c cc 9c 66 3a cc 2b 36 5a 1c c3 fd 00 ff ae 45",
+        "xor_all": "aa",
+        "matches_xor_aa": true,
+        "delay_candidate": true,
+        "selector_byte_8": "fb",
+        "field_10_13": "63 17 b1 6c",
+        "decoded_delay_ms_candidate": 1.0,
+        "field_22_23": "1c c3",
+        "decoded_secondary_ms_candidate": 1.0,
+        "variable_trailer": "ae 45"
+      }
+    }
+  ],
+  "uncertainties": [
+    "GUI values and link state are user-intended, not automatically read back.",
+    "The 29-byte packet secondary delay field has not been assigned to an output.",
+    "An ED 19/29 command may encode a linked pair or independent outputs."
+  ]
+}

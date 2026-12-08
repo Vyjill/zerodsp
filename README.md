@@ -1,0 +1,73 @@
+# ADMARK AD42/AD442 control
+
+> **Read this first**
+>
+> 1. **This is unfinished.** The protocol is only partly decoded. No tool here has sent a frame to a real unit yet.
+> 2. **This is vibe-coded.** Apart from the architecture, everything was written by AI: code, scripts, tests and docs.
+>
+> These tools are meant to drive power amplifiers. Before sending anything to a unit, run the checks in [docs/architecture.md](docs/architecture.md#what-to-check-on-a-unit-before-trusting-the-cli), with amplifiers safe.
+>
+> This is an independent project. It is not affiliated with or endorsed by ADMARK or AllDSP. Their names and ALLControl belong to their owners.
+
+For anyone opening this folder for the first time. It says what the project is, where things are, and how to build it.
+
+The project decodes how the OEM GUI (ALLControl) talks to ADMARK AD42 and AD442 DSP amplifiers over TCP port 50675. It then builds open tools on top: a frame library, a command-line tool and a desktop GUI.
+
+## Where things are
+
+| Folder | Holds | Status |
+|:--|:--|:--|
+| [`docs/`](docs/README.md) | Protocol reference, architecture, library contract, original notes | Start here |
+| `research/` | Capture scripts, captures, analysis reports: the evidence behind `docs/` | Ongoing: more controls to capture |
+| [`protocol/`](protocol/README.md) | Frame library `admark-protocol`: Rust API and C ABI | Tested against captures only |
+| [`cli/`](cli/README.md) | Command-line tool `admark` | Tested against a fake unit only |
+| [`gui/`](gui/README.md) | Desktop GUI, units simulated | Mock: no protocol yet |
+
+How to run a capture and what each run writes: [docs/wire-format.md](docs/wire-format.md#how-to-run-a-capture-experiment).
+
+## Build and test
+
+```sh
+make          # list the targets
+make test     # tests of protocol, cli and gui
+make build    # libadmark, admark and the GUI, release
+make docs     # docs/wire-format.pdf
+```
+
+- Needs Rust 1.85 or later, a C compiler, and Node for the GUI tests.
+- The GUI needs the WebKitGTK libraries: see [gui/README.md](gui/README.md).
+
+## How CI and releases work
+
+| Workflow | Runs on | Does |
+|:--|:--|:--|
+| `ci.yml` | Push to `main`, pull request | `make lint` and `make test`; clippy on the GUI shell; tests on macOS and Windows; a build with the minimum Rust; Python syntax; public IPs |
+| `docs.yml` | Change under `docs/` | Builds `wire-format.pdf`, kept as a run artifact |
+| `release.yml` | Tag `v*` | Runs CI, then attaches the CLI, libadmark and the PDF for Linux, macOS and Windows to a GitHub release |
+
+To release, set the same `version` in `protocol/Cargo.toml` and `cli/Cargo.toml`, then push the matching tag:
+
+```sh
+git tag v0.2.0 && git push origin v0.2.0
+```
+
+## Before publishing
+
+```sh
+make check-sensitive   # lists the sensitive data left; fails if there is any
+make hide-sensitive    # replaces it in place with dummies, then checks
+make hooks             # runs check-sensitive before each commit, once per clone
+```
+
+- `.env` lists your real values: the MACs of your PC and LAN, the PC's hostname, the project folder in its paths. It is never committed.
+- `.env.example` holds a dummy for each, matched by name. To start on another machine, copy it to `.env`.
+- Public IPv4 addresses become documentation addresses (RFC 5737).
+- Both skip what git ignores: the captures, their session and progress files, `.env` itself.
+- `make hide-sensitive` cannot be undone.
+- Screenshots are not checked: look at them yourself.
+- `.pcap` files never go into git, hidden or not: the root `.gitignore` excludes them in every folder.
+- `research/.gitignore` also keeps out the session and progress files of each capture.
+
+## License
+
+MIT-0: use it as you like, no attribution required. See [LICENSE](LICENSE).

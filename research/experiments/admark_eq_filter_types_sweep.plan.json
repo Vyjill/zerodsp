@@ -1,0 +1,63 @@
+{
+  "plan_version": 1,
+  "label": "eq_types_out1_band1_six_remaining_v1",
+  "setup": "Select AD42 (the same DSP as the previous EQ capture), then Output 1 -> EQ Band 1. Save the current preset first; stop all audio sources and keep downstream equipment safe. Unlink the outputs. Ensure Output 1 EQ Band 1 is ENABLED and currently set to BELL (as at the end of the previous experiment). Leave frequency, gain, Q and all other GUI controls alone throughout the sweep. This is a passive capture: do the GUI changes yourself, then press Enter once per step. Do not toggle the EQ band on/off during any filter-type step; if a choice is unavailable, use s to skip.",
+  "notes": [
+    "Seven GUI actions total: the six not-yet-mapped filter types, then return to Bell.",
+    "Notch was mapped in the previous capture, so it is intentionally omitted here.",
+    "Each step changes only the Output 1 EQ Band 1 filter-type dropdown, without other adjustments.",
+    "All numerical settings and link state are operator-intended, not read back by the capture script.",
+    "This custom plan is an input to the existing passive admark_inventory_mapper.py; no separate new capture program is needed."
+  ],
+  "actions": [
+    {
+      "parameter_path": "outputs.1.peq.1.type",
+      "instruction": "On Output 1, EQ Band 1: change filter TYPE from Bell to AllPass. Press Enter once after selecting AllPass.",
+      "intended_value": "AllPass",
+      "link_state_intended": "Output channels unlinked; EQ Band 1 enabled",
+      "value_kind": "enum"
+    },
+    {
+      "parameter_path": "outputs.1.peq.1.type",
+      "instruction": "Change only the filter TYPE from AllPass to Low Shelf. Press Enter once.",
+      "intended_value": "Low Shelf",
+      "link_state_intended": "Output channels unlinked; EQ Band 1 enabled",
+      "value_kind": "enum"
+    },
+    {
+      "parameter_path": "outputs.1.peq.1.type",
+      "instruction": "Change only the filter TYPE from Low Shelf to High Shelf. Press Enter once.",
+      "intended_value": "High Shelf",
+      "link_state_intended": "Output channels unlinked; EQ Band 1 enabled",
+      "value_kind": "enum"
+    },
+    {
+      "parameter_path": "outputs.1.peq.1.type",
+      "instruction": "Change only the filter TYPE from High Shelf to Band Pass. Press Enter once.",
+      "intended_value": "Band Pass",
+      "link_state_intended": "Output channels unlinked; EQ Band 1 enabled",
+      "value_kind": "enum"
+    },
+    {
+      "parameter_path": "outputs.1.peq.1.type",
+      "instruction": "Change only the filter TYPE from Band Pass to High Pass. Press Enter once.",
+      "intended_value": "High Pass",
+      "link_state_intended": "Output channels unlinked; EQ Band 1 enabled",
+      "value_kind": "enum"
+    },
+    {
+      "parameter_path": "outputs.1.peq.1.type",
+      "instruction": "Change only the filter TYPE from High Pass to Low Pass. Press Enter once.",
+      "intended_value": "Low Pass",
+      "link_state_intended": "Output channels unlinked; EQ Band 1 enabled",
+      "value_kind": "enum"
+    },
+    {
+      "parameter_path": "outputs.1.peq.1.type",
+      "instruction": "Return the filter TYPE from Low Pass to Bell. Press Enter once; then stop editing until capture is saved.",
+      "intended_value": "Bell",
+      "link_state_intended": "Output channels unlinked; EQ Band 1 enabled",
+      "value_kind": "enum"
+    }
+  ]
+}

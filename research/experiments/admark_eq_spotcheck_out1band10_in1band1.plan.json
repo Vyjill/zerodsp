@@ -1,0 +1,41 @@
+{
+  "plan_version": 1,
+  "label": "eq_spotcheck_output1_band10_then_input1_band1_v1",
+  "setup": "Select AD42 using the same Ethernet interface as earlier. Save your preset and stop audio playback. UNLINK all input and output pairs. BEFORE starting capture, set OUTPUT 1 / EQ BAND 10 and INPUT 1 / EQ BAND 1 to enabled Bell filters at 1000 Hz. Make any setup changes before capture begins. During the experiment, only change the requested FREQUENCY in the specified EQ band; do not change gain, Q, filter type, mute, or linking. After each single GUI change, press Enter once. Press s to skip an action if the requested band/value is unavailable or you accidentally change another setting; q saves and stops. The script is passive and never transmits DSP commands.",
+  "notes": [
+    "Four controlled edits total: 1000 -> 1200 -> 1000 Hz on Output 1 Band 10, then the same on Input 1 Band 1.",
+    "Output 1 Band 10 tests predicted EQ band selector 0x33 (only Bands 1 and 2 have been directly observed).",
+    "Input 1 Band 1 tests whether the input-EQ parameter identifier and EQ-band selector match output EQ; input channel addressing may differ.",
+    "GUI state and linking are operator-intended, not read back by the capture tool. Ignore unrelated background non-poll packets when analyzing frequency commands."
+  ],
+  "actions": [
+    {
+      "parameter_path": "outputs.1.peq.10.frequency",
+      "instruction": "OUTPUT 1 -> EQ BAND 10: change FREQUENCY from 1000 Hz to 1200 Hz. Press Enter once.",
+      "intended_value": 1200,
+      "link_state_intended": "All input and output pairs UNLINKED; target EQ band enabled",
+      "value_kind": "number"
+    },
+    {
+      "parameter_path": "outputs.1.peq.10.frequency",
+      "instruction": "OUTPUT 1 -> EQ BAND 10: return FREQUENCY from 1200 Hz to 1000 Hz. Press Enter once.",
+      "intended_value": 1000,
+      "link_state_intended": "All input and output pairs UNLINKED; target EQ band enabled",
+      "value_kind": "number"
+    },
+    {
+      "parameter_path": "inputs.1.peq.1.frequency",
+      "instruction": "Now SELECT INPUT 1 -> EQ BAND 1. Without changing any other control, change FREQUENCY from 1000 Hz to 1200 Hz. Press Enter once.",
+      "intended_value": 1200,
+      "link_state_intended": "All input and output pairs UNLINKED; target EQ band enabled",
+      "value_kind": "number"
+    },
+    {
+      "parameter_path": "inputs.1.peq.1.frequency",
+      "instruction": "INPUT 1 -> EQ BAND 1: return FREQUENCY from 1200 Hz to 1000 Hz. Press Enter once, then stop editing until capture is saved.",
+      "intended_value": 1000,
+      "link_state_intended": "All input and output pairs UNLINKED; target EQ band enabled",
+      "value_kind": "number"
+    }
+  ]
+}

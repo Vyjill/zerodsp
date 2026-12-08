@@ -1,0 +1,404 @@
+{
+  "mapper_version": "1.0",
+  "inventory_file": "C:\\Users\\user\\Documents\\prog\\project\\analyzeadmark\\admark_parameter_inventory_screenshots_v2.json",
+  "inventory_sha256": "0aaa81ace5051f682722926a4c808c518c1a151829c0cadf71890649b1e58f40",
+  "model_selected": "AD42",
+  "parameters": {
+    "outputs.1.peq.2.frequency": [
+      {
+        "run": "C:\\Users\\user\\Documents\\prog\\project\\admark_eq_addressing_20260919_155907_558586.analysis.json",
+        "status": "performed",
+        "intended_value": 1200,
+        "link_state_intended": "All output channels unlinked; target EQ band enabled",
+        "nonpoll_requests": [
+          {
+            "timestamp": 1789826410.422855,
+            "frame_number": 650,
+            "dst_ip": "169.254.107.75",
+            "dst_mac": "b8:96:74:02:d0:7d",
+            "opcode": "0xea",
+            "length": 44,
+            "hex": "00 27 44 4a ea 2a 6f f4 7b 2a 09 14 b5 83 c6 96 64 58 4e 2c 31 54 1e 2b 11 e9 d4 b6 4f 87 03 2a 14 54 fc 0f ea 2d 08 fd 00 ff d9 20",
+            "selector_byte_8": "7b",
+            "xor_all": "aa",
+            "xor_aa_matches": true,
+            "is_poll": false
+          },
+          {
+            "timestamp": 1789826413.80616,
+            "frame_number": 898,
+            "dst_ip": "169.254.107.75",
+            "dst_mac": "b8:96:74:02:d0:7d",
+            "opcode": "0xed",
+            "length": 17,
+            "hex": "00 0c 44 4a ed 25 67 d6 fb 2b 67 a7 fd 00 ff 12 d1",
+            "selector_byte_8": "fb",
+            "xor_all": "aa",
+            "xor_aa_matches": true,
+            "is_poll": false,
+            "value_10_11_hex": "67 a7",
+            "value_10_13_hex": "67 a7 fd 00",
+            "gain_centidb_candidate": 1200,
+            "gain_db_candidate": 12.0,
+            "delay_ms_candidate": 78663.556
+          }
+        ],
+        "other_device_nonpoll_counts": {
+          "169.254.107.75": 2
+        }
+      },
+      {
+        "run": "C:\\Users\\user\\Documents\\prog\\project\\admark_eq_addressing_20260919_155907_558586.analysis.json",
+        "status": "performed",
+        "intended_value": 1000,
+        "link_state_intended": "All output channels unlinked; target EQ band enabled",
+        "nonpoll_requests": [
+          {
+            "timestamp": 1789826424.826422,
+            "frame_number": 1708,
+            "dst_ip": "169.254.107.75",
+            "dst_mac": "b8:96:74:02:d0:7d",
+            "opcode": "0xed",
+            "length": 17,
+            "hex": "00 0c 44 4a ed 25 67 d6 fb 2b 60 ff fd 00 ff c3 5f",
+            "selector_byte_8": "fb",
+            "xor_all": "aa",
+            "xor_aa_matches": true,
+            "is_poll": false,
+            "value_10_11_hex": "60 ff",
+            "value_10_13_hex": "60 ff fd 00",
+            "gain_centidb_candidate": 1000,
+            "gain_db_candidate": 10.0,
+            "delay_ms_candidate": 65556.356
+          }
+        ],
+        "other_device_nonpoll_counts": {
+          "169.254.247.227": 1,
+          "169.254.107.75": 1
+        }
+      }
+    ],
+    "outputs.1.peq.2.type": [
+      {
+        "run": "C:\\Users\\user\\Documents\\prog\\project\\admark_eq_addressing_20260919_155907_558586.analysis.json",
+        "status": "performed",
+        "intended_value": "Notch",
+        "link_state_intended": "All output channels unlinked; target EQ band enabled",
+        "nonpoll_requests": [
+          {
+            "timestamp": 1789826431.977146,
+            "frame_number": 2230,
+            "dst_ip": "169.254.107.75",
+            "dst_mac": "b8:96:74:02:d0:7d",
+            "opcode": "0xed",
+            "length": 16,
+            "hex": "00 0b 44 4a ed 2a 67 d4 fb 2b e2 fd 00 ff 37 dc",
+            "selector_byte_8": "fb",
+            "xor_all": "aa",
+            "xor_aa_matches": true,
+            "is_poll": false,
+            "value_10_11_hex": "e2 fd",
+            "value_10_13_hex": "e2 fd 00 ff",
+            "gain_centidb_candidate": 33258,
+            "gain_db_candidate": -322.78,
+            "delay_ms_candidate": 2179641.979
+          }
+        ],
+        "other_device_nonpoll_counts": {
+          "169.254.107.75": 1
+        }
+      },
+      {
+        "run": "C:\\Users\\user\\Documents\\prog\\project\\admark_eq_addressing_20260919_155907_558586.analysis.json",
+        "status": "performed",
+        "intended_value": "Bell",
+        "link_state_intended": "All output channels unlinked; target EQ band enabled",
+        "nonpoll_requests": [
+          {
+            "timestamp": 1789826437.935988,
+            "frame_number": 2665,
+            "dst_ip": "169.254.107.75",
+            "dst_mac": "b8:96:74:02:d0:7d",
+            "opcode": "0xed",
+            "length": 16,
+            "hex": "00 0b 44 4a ed 2a 67 d4 fb 2b e3 fd 00 ff 97 7d",
+            "selector_byte_8": "fb",
+            "xor_all": "aa",
+            "xor_aa_matches": true,
+            "is_poll": false,
+            "value_10_11_hex": "e3 fd",
+            "value_10_13_hex": "e3 fd 00 ff",
+            "gain_centidb_candidate": 33002,
+            "gain_db_candidate": -325.34,
+            "delay_ms_candidate": 2162864.763
+          }
+        ],
+        "other_device_nonpoll_counts": {
+          "169.254.107.75": 1
+        }
+      }
+    ],
+    "outputs.2.peq.1.frequency": [
+      {
+        "run": "C:\\Users\\user\\Documents\\prog\\project\\admark_eq_addressing_20260919_155907_558586.analysis.json",
+        "status": "performed",
+        "intended_value": 1200,
+        "link_state_intended": "All output channels unlinked; target EQ band enabled",
+        "nonpoll_requests": [
+          {
+            "timestamp": 1789826449.107234,
+            "frame_number": 3488,
+            "dst_ip": "169.254.107.75",
+            "dst_mac": "b8:96:74:02:d0:7d",
+            "opcode": "0xed",
+            "length": 17,
+            "hex": "00 0c 44 4a ed 25 67 d6 fa 2a 67 a7 fd 00 ff 4c 8f",
+            "selector_byte_8": "fa",
+            "xor_all": "aa",
+            "xor_aa_matches": true,
+            "is_poll": false,
+            "value_10_11_hex": "67 a7",
+            "value_10_13_hex": "67 a7 fd 00",
+            "gain_centidb_candidate": 1200,
+            "gain_db_candidate": 12.0,
+            "delay_ms_candidate": 78663.556
+          }
+        ],
+        "other_device_nonpoll_counts": {
+          "169.254.247.227": 1,
+          "169.254.107.75": 1
+        }
+      },
+      {
+        "run": "C:\\Users\\user\\Documents\\prog\\project\\admark_eq_addressing_20260919_155907_558586.analysis.json",
+        "status": "performed",
+        "intended_value": 1000,
+        "link_state_intended": "All output channels unlinked; target EQ band enabled",
+        "nonpoll_requests": [
+          {
+            "timestamp": 1789826455.52747,
+            "frame_number": 3958,
+            "dst_ip": "169.254.107.75",
+            "dst_mac": "b8:96:74:02:d0:7d",
+            "opcode": "0xed",
+            "length": 17,
+            "hex": "00 0c 44 4a ed 25 67 d6 fa 2a 60 ff fd 00 ff b3 2f",
+            "selector_byte_8": "fa",
+            "xor_all": "aa",
+            "xor_aa_matches": true,
+            "is_poll": false,
+            "value_10_11_hex": "60 ff",
+            "value_10_13_hex": "60 ff fd 00",
+            "gain_centidb_candidate": 1000,
+            "gain_db_candidate": 10.0,
+            "delay_ms_candidate": 65556.356
+          }
+        ],
+        "other_device_nonpoll_counts": {
+          "169.254.107.75": 1
+        }
+      }
+    ],
+    "outputs.2.peq.1.type": [
+      {
+        "run": "C:\\Users\\user\\Documents\\prog\\project\\admark_eq_addressing_20260919_155907_558586.analysis.json",
+        "status": "performed",
+        "intended_value": "Notch",
+        "link_state_intended": "All output channels unlinked; target EQ band enabled",
+        "nonpoll_requests": [
+          {
+            "timestamp": 1789826464.624209,
+            "frame_number": 4623,
+            "dst_ip": "169.254.107.75",
+            "dst_mac": "b8:96:74:02:d0:7d",
+            "opcode": "0xed",
+            "length": 16,
+            "hex": "00 0b 44 4a ed 2a 67 d4 fa 2a e2 fd 00 ff 47 ac",
+            "selector_byte_8": "fa",
+            "xor_all": "aa",
+            "xor_aa_matches": true,
+            "is_poll": false,
+            "value_10_11_hex": "e2 fd",
+            "value_10_13_hex": "e2 fd 00 ff",
+            "gain_centidb_candidate": 33258,
+            "gain_db_candidate": -322.78,
+            "delay_ms_candidate": 2179641.979
+          }
+        ],
+        "other_device_nonpoll_counts": {
+          "169.254.107.75": 1
+        }
+      },
+      {
+        "run": "C:\\Users\\user\\Documents\\prog\\project\\admark_eq_addressing_20260919_155907_558586.analysis.json",
+        "status": "performed",
+        "intended_value": "Bell",
+        "link_state_intended": "All output channels unlinked; target EQ band enabled",
+        "nonpoll_requests": [
+          {
+            "timestamp": 1789826468.382661,
+            "frame_number": 4900,
+            "dst_ip": "169.254.107.75",
+            "dst_mac": "b8:96:74:02:d0:7d",
+            "opcode": "0xed",
+            "length": 16,
+            "hex": "00 0b 44 4a ed 2a 67 d4 fa 2a e3 fd 00 ff 84 6e",
+            "selector_byte_8": "fa",
+            "xor_all": "aa",
+            "xor_aa_matches": true,
+            "is_poll": false,
+            "value_10_11_hex": "e3 fd",
+            "value_10_13_hex": "e3 fd 00 ff",
+            "gain_centidb_candidate": 33002,
+            "gain_db_candidate": -325.34,
+            "delay_ms_candidate": 2162864.763
+          }
+        ],
+        "other_device_nonpoll_counts": {
+          "169.254.107.75": 1
+        }
+      }
+    ]
+  },
+  "per_run_candidates": [
+    {
+      "run": "C:\\Users\\user\\Documents\\prog\\project\\admark_eq_addressing_20260919_155907_558586.analysis.json",
+      "parameter_path": "outputs.1.peq.2.type",
+      "length": 16,
+      "opcode": "0xed",
+      "selector_byte_8": "fb",
+      "candidate_varying_offsets": [
+        10
+      ],
+      "observations": [
+        {
+          "intended_value": "Notch",
+          "hex": "00 0b 44 4a ed 2a 67 d4 fb 2b e2 fd 00 ff 37 dc"
+        },
+        {
+          "intended_value": "Bell",
+          "hex": "00 0b 44 4a ed 2a 67 d4 fb 2b e3 fd 00 ff 97 7d"
+        }
+      ],
+      "confidence": "candidate_only",
+      "warning": "Correlation is not an established semantic field; EQ changes may send coefficient bundles."
+    },
+    {
+      "run": "C:\\Users\\user\\Documents\\prog\\project\\admark_eq_addressing_20260919_155907_558586.analysis.json",
+      "parameter_path": "outputs.2.peq.1.frequency",
+      "length": 17,
+      "opcode": "0xed",
+      "selector_byte_8": "fa",
+      "candidate_varying_offsets": [
+        10,
+        11
+      ],
+      "observations": [
+        {
+          "intended_value": 1200,
+          "hex": "00 0c 44 4a ed 25 67 d6 fa 2a 67 a7 fd 00 ff 4c 8f"
+        },
+        {
+          "intended_value": 1000,
+          "hex": "00 0c 44 4a ed 25 67 d6 fa 2a 60 ff fd 00 ff b3 2f"
+        }
+      ],
+      "confidence": "candidate_only",
+      "warning": "Correlation is not an established semantic field; EQ changes may send coefficient bundles."
+    },
+    {
+      "run": "C:\\Users\\user\\Documents\\prog\\project\\admark_eq_addressing_20260919_155907_558586.analysis.json",
+      "parameter_path": "outputs.2.peq.1.type",
+      "length": 16,
+      "opcode": "0xed",
+      "selector_byte_8": "fa",
+      "candidate_varying_offsets": [
+        10
+      ],
+      "observations": [
+        {
+          "intended_value": "Notch",
+          "hex": "00 0b 44 4a ed 2a 67 d4 fa 2a e2 fd 00 ff 47 ac"
+        },
+        {
+          "intended_value": "Bell",
+          "hex": "00 0b 44 4a ed 2a 67 d4 fa 2a e3 fd 00 ff 84 6e"
+        }
+      ],
+      "confidence": "candidate_only",
+      "warning": "Correlation is not an established semantic field; EQ changes may send coefficient bundles."
+    }
+  ],
+  "cross_run_candidates": [
+    {
+      "parameter_path": "outputs.1.peq.2.type",
+      "length": 16,
+      "opcode": "0xed",
+      "selector_byte_8": "fb",
+      "candidate_varying_offsets": [
+        10
+      ],
+      "observations": [
+        {
+          "intended_value": "Notch",
+          "hex": "00 0b 44 4a ed 2a 67 d4 fb 2b e2 fd 00 ff 37 dc"
+        },
+        {
+          "intended_value": "Bell",
+          "hex": "00 0b 44 4a ed 2a 67 d4 fb 2b e3 fd 00 ff 97 7d"
+        }
+      ],
+      "confidence": "candidate_only",
+      "warning": "Correlation is not an established semantic field; EQ changes may send coefficient bundles."
+    },
+    {
+      "parameter_path": "outputs.2.peq.1.frequency",
+      "length": 17,
+      "opcode": "0xed",
+      "selector_byte_8": "fa",
+      "candidate_varying_offsets": [
+        10,
+        11
+      ],
+      "observations": [
+        {
+          "intended_value": 1200,
+          "hex": "00 0c 44 4a ed 25 67 d6 fa 2a 67 a7 fd 00 ff 4c 8f"
+        },
+        {
+          "intended_value": 1000,
+          "hex": "00 0c 44 4a ed 25 67 d6 fa 2a 60 ff fd 00 ff b3 2f"
+        }
+      ],
+      "confidence": "candidate_only",
+      "warning": "Correlation is not an established semantic field; EQ changes may send coefficient bundles."
+    },
+    {
+      "parameter_path": "outputs.2.peq.1.type",
+      "length": 16,
+      "opcode": "0xed",
+      "selector_byte_8": "fa",
+      "candidate_varying_offsets": [
+        10
+      ],
+      "observations": [
+        {
+          "intended_value": "Notch",
+          "hex": "00 0b 44 4a ed 2a 67 d4 fa 2a e2 fd 00 ff 47 ac"
+        },
+        {
+          "intended_value": "Bell",
+          "hex": "00 0b 44 4a ed 2a 67 d4 fa 2a e3 fd 00 ff 84 6e"
+        }
+      ],
+      "confidence": "candidate_only",
+      "warning": "Correlation is not an established semantic field; EQ changes may send coefficient bundles."
+    }
+  ],
+  "status": "evidence_only; not a validated device-control library",
+  "notes": [
+    "Intended GUI values are not independent DSP readback.",
+    "All observed non-poll requests are retained, even if several appear during one action.",
+    "Link states and value encodings must be validated before transmission."
+  ]
+}
