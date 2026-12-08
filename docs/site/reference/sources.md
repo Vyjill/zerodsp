@@ -15,7 +15,7 @@ For checking where a summary on this site came from. Each page here summarizes o
 | {repo}`gui/README.md` | [GUI](../gui.md) |
 | {repo}`README.md` | [Start here](../start/index.md) |
 
-`wire-format.pdf`, the protocol reference as a PDF, is attached to each [GitHub release](https://github.com/Vyjill/zerodsp/releases).
+`ZeroDSP-wire-format-vX.Y.Z.pdf`, the protocol reference as a PDF, is attached to each [GitHub release](https://github.com/Vyjill/zerodsp/releases).
 
 ## Findings notes
 

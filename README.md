@@ -1,4 +1,6 @@
-# ZeroDSP : Open Source ADMARK AD42/AD442 control
+# ZeroDSP
+
+**Open Source ADMARK AD42/AD442 control**
 
 > [!CAUTION]
 > **Unfinished: not usable in this state.** The protocol is only partly decoded. No tool here has sent a frame to a real unit yet.
@@ -53,13 +55,28 @@ make site     # documentation site, docs/site/_build/html
 | `ci.yml` | Push to `main`, pull request | `make lint` and `make test`; clippy on the GUI shell; tests on macOS and Windows; a build with the minimum Rust; Python syntax; public IPs |
 | `docs.yml` | Change under `docs/`, outside `docs/site/` | Builds `wire-format.pdf`, kept as a run artifact |
 | `pages.yml` | Change under `docs/` | Builds the documentation site. On `main`, publishes it to GitHub Pages. |
-| `release.yml` | Tag `v*` | Runs CI, then attaches the CLI, libadmark and the PDF for Linux, macOS and Windows to a GitHub release |
+| `release.yml` | Tag `v*`, or by hand | Runs CI, builds the files below, attaches them to a GitHub release. Run by hand, it only builds them. |
 
-To release, set the same `version` in `protocol/Cargo.toml` and `cli/Cargo.toml`, then push the matching tag:
+To release, set the same `version` in `protocol/Cargo.toml`, `cli/Cargo.toml` and `gui/Cargo.toml`, then push the matching tag:
 
 ```sh
 git tag v0.2.0 && git push origin v0.2.0
 ```
+
+What a release holds, for `v0.2.0`:
+
+| File | Holds | Platforms |
+|:--|:--|:--|
+| `ZeroDSP-v0.2.0_<platform>[.exe]` | Desktop GUI, one executable | `linux-amd64`, `win-amd64` |
+| `ZeroDSP-cli-v0.2.0_<platform>[.exe]` | Command-line tool `admark`, one executable | `linux-amd64`, `win-amd64`, `macos-arm64` |
+| `ZeroDSP-lib-v0.2.0_<platform>.tar.gz` | libadmark and `admark.h`; `admark.pc` on Linux; `.zip` on Windows | `linux-amd64`, `win-amd64`, `macos-arm64` |
+| `ZeroDSP-wire-format-v0.2.0.pdf` | Protocol reference | All |
+| `SHA256SUMS` | Checksums of the files above | All |
+
+- Linux binaries need glibc 2.35 or later: Ubuntu 22.04, Debian 12 or newer. Run `chmod +x` after the download.
+- The Linux GUI needs WebKitGTK 4.1: `sudo apt install libwebkit2gtk-4.1-0`.
+- The Windows GUI needs WebView2. Windows 11 has it; Windows Update installs it on Windows 10.
+- `bash tools/package.sh linux-amd64 gui` builds the Linux files into `dist/` locally.
 
 ## Before publishing
 

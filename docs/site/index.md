@@ -1,6 +1,8 @@
-# ZeroDSP : Open Source ADMARK AD42/AD442 control
+# ZeroDSP
 
-Open tools for ADMARK AD42 and AD442 DSP amplifiers. This site summarizes the whole project for a newcomer: the decoded protocol, the tools built on it, and the research behind them.
+**Open Source ADMARK AD42/AD442 control**
+
+This site summarizes the whole project for a newcomer: the decoded protocol, the tools built on it, and the research behind them.
 
 :::{admonition} Unfinished: not usable in this state
 :class: danger

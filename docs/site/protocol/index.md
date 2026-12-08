@@ -33,7 +33,7 @@ All findings come from passive captures of ALLControl. No vendor specification w
 ## Where the full reference is
 
 - {repo}`docs/wire-format.md` holds every rule, with its evidence.
-- The same page as a PDF, `wire-format.pdf`, is attached to each [GitHub release](https://github.com/Vyjill/zerodsp/releases).
+- The same page as a PDF, `ZeroDSP-wire-format-vX.Y.Z.pdf`, is attached to each [GitHub release](https://github.com/Vyjill/zerodsp/releases).
 
 ```{toctree}
 :hidden:

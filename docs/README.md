@@ -54,7 +54,7 @@ One note per experiment, kept as written. `wire-format.md` merges them and super
 make docs    # from the root folder
 ```
 
-- It writes `wire-format.pdf`, which git ignores. Each GitHub release attaches it.
+- It writes `wire-format.pdf`, which git ignores. Each GitHub release attaches it as `ZeroDSP-wire-format-vX.Y.Z.pdf`.
 - Needs pandoc and pdflatex.
 
 ## Build the site

@@ -1,7 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "ADMARK mock",
-  "version": "0.1.0",
   "identifier": "local.admark.mock",
   "build": {
     "frontendDist": "../ui"
@@ -23,6 +22,6 @@
   },
   "bundle": {
     "active": false,
-    "icon": ["icons/icon.png"]
+    "icon": ["icons/icon.png", "icons/icon.ico"]
   }
 }

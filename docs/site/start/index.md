@@ -47,13 +47,15 @@ make run      # the GUI, debug build
 | `ci.yml` | Push to `main`, pull request | Lint and test on Linux; tests on macOS and Windows; build with the minimum Rust; Python syntax; public IPs |
 | `docs.yml` | Change under `docs/`, outside `docs/site/` | Builds the PDF, kept as a run artifact |
 | `pages.yml` | Change under `docs/` | Builds this site. On `main`, publishes it to GitHub Pages. |
-| `release.yml` | Tag `v*` | Runs CI, then attaches the CLI, libadmark and the PDF for Linux, macOS and Windows to a release |
+| `release.yml` | Tag `v*`, or by hand | Runs CI, then attaches the GUI, the CLI, libadmark and the PDF to a release. Run by hand, it only builds them. |
 
-To release, set the same `version` in `protocol/Cargo.toml` and `cli/Cargo.toml`, then push the matching tag:
+To release, set the same `version` in `protocol/Cargo.toml`, `cli/Cargo.toml` and `gui/Cargo.toml`, then push the matching tag:
 
 ```sh
 git tag v0.2.0 && git push origin v0.2.0
 ```
+
+Files are named `ZeroDSP[-cli|-lib]-v0.2.0_<platform>`: the {repo}`README.md` lists them.
 
 Dependabot opens one pull request a month per ecosystem: actions, Cargo, and the site's Python packages.
 

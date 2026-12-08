@@ -1,8 +1,11 @@
 name: Release
 
+# On a tag v*: runs CI, builds each platform's files with tools/package.sh, publishes them as a GitHub release.
+# Run by hand, it builds the files as run artifacts and publishes nothing.
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -15,14 +18,15 @@ jobs:
     uses: ./.github/workflows/docs.yml
 
   build:
-    name: Package, ${{ matrix.target }}
+    name: Package, ${{ matrix.platform }}
     needs: ci
     strategy:
       matrix:
         include:
-          - { os: ubuntu-24.04, target: x86_64-unknown-linux-gnu }
-          - { os: macos-latest, target: aarch64-apple-darwin }
-          - { os: windows-latest, target: x86_64-pc-windows-msvc }
+          # 22.04, not 24.04: its older glibc lets the binaries run on Debian 12 and Ubuntu 22.04 too.
+          - { os: ubuntu-22.04, platform: linux-amd64, gui: gui }
+          - { os: windows-latest, platform: win-amd64, gui: gui }
+          - { os: macos-latest, platform: macos-arm64, gui: "" }
     runs-on: ${{ matrix.os }}
     defaults:
       run:
@@ -30,42 +34,26 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Check that the tag matches the crate versions
+        if: github.ref_type == 'tag'
         run: |
-          for crate in protocol cli; do
-            version=$(sed -n 's/^version *= *"\(.*\)"/\1/p' "$crate/Cargo.toml")
-            [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "::error::$crate is $version, the tag is $GITHUB_REF_NAME"; exit 1; }
-          done
+          version=$(sed -n 's/^version *= *"\(.*\)"/\1/p' protocol/Cargo.toml)
+          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "::error::The crates are at $version, the tag is $GITHUB_REF_NAME"; exit 1; }
+      - name: Install the WebKitGTK libraries Tauri links
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
       - uses: dtolnay/rust-toolchain@stable
-      - name: Build and package the CLI, libadmark and its header
-        run: |
-          set -euo pipefail
-          name="admark-$GITHUB_REF_NAME-${{ matrix.target }}"
-          out=target/release
-          if [ "$RUNNER_OS" = Linux ]; then
-            make install DESTDIR="$PWD/stage" PREFIX=/usr/local
-            mv stage/usr/local "$name"
-          else
-            cargo build --release --locked -p admark-cli -p admark-protocol
-            mkdir -p "$name/bin" "$name/lib" "$name/include"
-            cp protocol/include/admark.h "$name/include/"
-            if [ "$RUNNER_OS" = Windows ]; then
-              cp "$out/admark.exe" "$name/bin/"
-              cp "$out/admark.dll" "$out/admark.dll.lib" "$out/admark.lib" "$name/lib/"
-            else
-              cp "$out/admark" "$name/bin/"
-              cp "$out/libadmark.dylib" "$out/libadmark.a" "$name/lib/"
-            fi
-          fi
-          cp LICENSE README.md "$name/"
-          if [ "$RUNNER_OS" = Windows ]; then 7z a "$name.zip" "$name" > /dev/null; else tar czf "$name.tar.gz" "$name"; fi
+      - run: bash tools/package.sh ${{ matrix.platform }} ${{ matrix.gui }}
       - uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.target }}
-          path: admark-v*
+          name: ${{ matrix.platform }}
+          path: dist/*
           if-no-files-found: error
 
   release:
     name: Publish the release
+    if: github.ref_type == 'tag'
     needs: [build, docs]
     runs-on: ubuntu-24.04
     permissions:
@@ -75,7 +63,12 @@ jobs:
         with:
           path: dist
           merge-multiple: true
-      - name: Create the release with every archive and the PDF
+      - name: Name the PDF, write the checksums
+        working-directory: dist
+        run: |
+          mv wire-format.pdf "ZeroDSP-wire-format-$GITHUB_REF_NAME.pdf"
+          sha256sum * > SHA256SUMS
+      - name: Create the release with every file
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
+        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "ZeroDSP $GITHUB_REF_NAME" --generate-notes --verify-tag
