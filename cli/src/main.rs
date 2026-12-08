@@ -3,6 +3,8 @@
 mod args;
 mod help;
 mod link;
+mod sim;
+mod unit;
 
 use std::fmt;
 use std::io;
@@ -16,7 +18,8 @@ use admark::{Command, Frame, Seq};
 use clap::{Parser, Subcommand};
 
 use args::{Allow, spaced};
-use link::{Answer, Link};
+use link::{Answer, Link, PORT};
+use unit::Model;
 
 #[derive(Parser)]
 #[command(
@@ -76,6 +79,16 @@ enum Cmd {
         /// Time between the starts of two polls, in ms
         #[arg(short, long, value_name = "MS", default_value_t = 60)]
         interval: u64,
+    },
+    /// Simulate a unit: print, apply and answer the frames that clients send
+    #[command(after_help = help::sim())]
+    Sim {
+        /// Address and port to listen on
+        #[arg(short, long, value_name = "ADDR", default_value_t = format!("127.0.0.1:{PORT}"))]
+        listen: String,
+        /// Unit to simulate
+        #[arg(short, long, value_enum, default_value_t = Model::Ad42)]
+        model: Model,
     },
 }
 
@@ -139,6 +152,9 @@ fn run(cli: &Cli) -> Result<(), Failure> {
         }
         Cmd::Decode { hex } => decode(hex),
         Cmd::Poll { count, interval } => poll(cli, *count, Duration::from_millis(*interval)),
+        Cmd::Sim { listen, model } => {
+            sim::serve(listen, *model, cli.verbose).map_err(|e| Failure::Link(format!("{listen}: {e}")))
+        }
     }
 }
 

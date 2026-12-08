@@ -218,6 +218,17 @@ int32_t admark_range(uint8_t param,
                      double *max,
                      double *step);
 
+// Returns the total length of the request frame that starts with the `len` bytes at `head`, from its
+// length header. Cuts a request stream into frames.
+//
+// Returns 0 while `len` is under two bytes, or a negative `admark_error`.
+//
+// # Safety
+//
+// `head` must be NULL or valid for reads of `len` bytes.
+int32_t admark_frame_len(const uint8_t *head,
+                         size_t len);
+
 // Returns the total length of the reply that starts with the `len` bytes at `head`.
 //
 // Returns 0 while `len` is under ten bytes, or a negative `admark_error`.

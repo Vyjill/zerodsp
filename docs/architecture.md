@@ -18,7 +18,7 @@ cli/  link.rs:  frame bytes ── TCP 50675 ──▶ AD42 / AD442
 | Part | Folder | Builds | Does | Does not |
 |:--|:--|:--|:--|:--|
 | `admark-protocol` | `protocol/` | `libadmark.so`, `libadmark.a`, Rust rlib, `admark.h` | Turns a command into frame bytes, and back | Open sockets, keep state, allocate across the C boundary |
-| `admark-cli` | `cli/` | `admark` binary | Parses a command line, sends frames over TCP, reports replies | Encode bytes itself |
+| `admark-cli` | `cli/` | `admark` binary | Parses a command line, sends frames over TCP, reports replies. `admark sim` simulates a unit. | Encode bytes itself |
 
 ## Where does each file go
 
@@ -36,17 +36,20 @@ admark/
 │   │   ├── value.rs        value codecs
 │   │   ├── command.rs      Command ↔ parameter ID, selectors, value
 │   │   └── ffi.rs          extern "C" layer; the only file with unsafe
-│   └── tests/
-│       ├── golden.rs       frames quoted in docs/wire-format.md
-│       ├── data/frames.hex every `ed` frame from research/captures/
-│       └── c/smoke.c       builds against admark.h, links the .so
+│   ├── tests/
+│   │   ├── golden.rs       frames quoted in docs/wire-format.md
+│   │   ├── data/frames.hex every `ed` frame from research/captures/
+│   │   └── c/smoke.c       builds against admark.h, links the .so
+│   └── python/             admark Python package over the C ABI; see its README.md
 ├── cli/                    admark-cli; [[bin]] name = "admark"; see cli/README.md
 │   ├── src/
 │   │   ├── main.rs         clap, dispatch, sequence counter, exit codes
 │   │   ├── args.rs         TARGET… FIELD=VALUE… ↔ Command, safety guards
 │   │   ├── help.rs         help pages: every target, field, range, built from the library
-│   │   └── link.rs         TCP connection, reply matching, timeouts
-│   └── tests/cli.rs        the binary against a fake unit
+│   │   ├── link.rs         TCP connection, reply matching, timeouts
+│   │   ├── sim.rs          admark sim: TCP server that prints, applies and answers frames
+│   │   └── unit.rs         the simulated unit's state
+│   └── tests/cli.rs        the binary against a fake unit and against admark sim
 └── gui/                    own workspace; depends on protocol by path when it goes live
 ```
 
@@ -117,7 +120,7 @@ write(sock, buf, n);
 - `ffi.rs` takes enums as plain integers and converts them with `TryFrom`. An out-of-range value in a Rust enum is undefined behaviour.
 - A panic in an `extern "C"` function aborts the host process. `ffi.rs` checks every pointer and length first.
 - Build with `make -C protocol lib`. `build.rs` sets the soname, `make header` runs cbindgen, `make install` writes `admark.pc`.
-- Python can load the same `.so` with `ctypes`. The analyzers could then drop their own codecs.
+- The `admark` Python package in `protocol/python` wraps this ABI with `ctypes`. The analyzers could use it and drop their own codecs.
 
 ## Send commands with the CLI
 
@@ -137,6 +140,7 @@ admark set out1.eq1 type=bell freq=440 q=1.7 gain=-3    # four frames, one per f
 | One crate, three outputs (`cdylib`, `staticlib`, `rlib`) | The CLI uses the Rust API directly: no FFI, no unsafe outside `ffi.rs`. |
 | `build.rs` and a Makefile around cargo | Plain cargo sets no soname and writes no header or `.pc`. |
 | Transport in the CLI, not in a crate | One user today. Move `link.rs` to an `admark-link` crate when the GUI's `Session` goes live. |
+| The simulator in the CLI, not a binary of its own | It prints frames as `set` words, which `args.rs` owns, and it ships in the CLI's release files. |
 | Blocking `std::net`, not tokio | One connection, frames in order. |
 | clap | Derive API, completions through `clap_complete`. `lexopt` if dependencies must stay at zero. |
 | Binary named `admark`, not `admarkcli` | Shorter to type. The crate name already says CLI. |

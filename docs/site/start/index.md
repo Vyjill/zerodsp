@@ -49,7 +49,7 @@ make run      # the GUI, debug build
 | `pages.yml` | Change under `docs/` | Builds this site. On `main`, publishes it to GitHub Pages. |
 | `release.yml` | Tag `v*`, or by hand | Runs CI, then attaches the GUI, the CLI, libadmark and the PDF to a release. Run by hand, it only builds them. |
 
-To release, set the same `version` in `protocol/Cargo.toml`, `cli/Cargo.toml` and `gui/Cargo.toml`, then push the matching tag:
+To release, set the same `version` in `protocol/Cargo.toml`, `cli/Cargo.toml`, `gui/Cargo.toml` and `protocol/python/pyproject.toml`, then push the matching tag:
 
 ```sh
 git tag v0.2.0 && git push origin v0.2.0

@@ -6,7 +6,7 @@ VENV := .venv
 SITE_PYTHON ?= $(firstword $(foreach p,python3.14 python3.13,$(shell command -v $(p))) python3)
 
 .DEFAULT_GOAL := help
-.PHONY: help build test lint run install uninstall docs site check-sensitive hide-sensitive hooks clean
+.PHONY: help build test lint run sim install uninstall docs site check-sensitive hide-sensitive hooks clean
 
 help: ## List the targets
 	@awk 'BEGIN {FS = ":.*## "} /^[a-z-]+:.*## / {printf "  %-16s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -20,6 +20,7 @@ test: ## Run the tests of protocol, cli and gui
 	$(MAKE) -C protocol test
 	$(MAKE) -C cli test
 	$(MAKE) -C gui test
+	$(MAKE) -C simulator test
 
 lint: ## Run clippy and check formatting; syntax-check the GUI's JavaScript
 	$(MAKE) -C protocol lint
@@ -28,6 +29,9 @@ lint: ## Run clippy and check formatting; syntax-check the GUI's JavaScript
 
 run: ## Start the GUI, debug build
 	$(MAKE) -C gui run
+
+sim: ## Open the simulator window on 127.0.0.1:50675; see simulator/README.md
+	$(MAKE) -C simulator run
 
 install: ## Install the library, header, admark.pc and admark under DESTDIR/PREFIX
 	$(MAKE) -C protocol install

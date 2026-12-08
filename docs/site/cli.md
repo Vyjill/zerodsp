@@ -98,6 +98,15 @@ admark poll -c 0 -i 1000    # one poll a second until interrupted
 
 Each poll prints one line: `01  49 bytes  1.8 ms`, or `01  no reply`.
 
+## Test without a unit
+
+```sh
+admark sim                               # shell 1: a simulated AD42 on 127.0.0.1:50675
+admark -H 127.0.0.1 set out1 mute=on     # shell 2
+```
+
+The simulator prints each frame in hex and as `set` words, applies it to its state, and answers it. Enter prints the state. What it assumes about the real unit: {repo}`cli/README.md`, "Test without a unit".
+
 ## How it talks to the unit
 
 - One TCP connection per run. Connect timeout 2 s.

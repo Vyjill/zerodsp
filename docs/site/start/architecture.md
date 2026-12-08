@@ -36,10 +36,11 @@ admark/
 │   │   ├── reply.rs        reply length and sequence byte
 │   │   ├── error.rs        Error, shared with C as negative codes
 │   │   └── ffi.rs          extern "C" layer; the only file with unsafe
-│   └── tests/              golden frames, every captured frame, C smoke test
+│   ├── tests/              golden frames, every captured frame, C smoke test
+│   └── python/             Python package admark, over the C ABI
 ├── cli/                    admark-cli; [[bin]] name = "admark"
-│   ├── src/                main.rs, args.rs, help.rs, link.rs
-│   └── tests/cli.rs        the binary against a fake unit
+│   ├── src/                main.rs, args.rs, help.rs, link.rs; sim.rs, unit.rs for admark sim
+│   └── tests/cli.rs        the binary against a fake unit and against admark sim
 ├── gui/                    own workspace: core/, src-tauri/, ui/, ui-tests/
 ├── research/               captures, scripts, reports
 └── tools/sensitive.py      private-data check

@@ -1,8 +1,8 @@
 //! The `admark` binary against a fake unit on 127.0.0.1: frames sent, replies matched, exit codes.
 
-use std::io::{Read, Write};
+use std::io::{BufRead, BufReader, Lines, Read, Write};
 use std::net::TcpListener;
-use std::process::{self, Output, Stdio};
+use std::process::{self, Child, ChildStdout, Output, Stdio};
 use std::thread::{self, JoinHandle};
 
 use admark::Channel::Out;
@@ -198,7 +198,15 @@ fn poll_prints_one_line_per_poll_and_exits_3_if_one_is_unanswered() {
 
 #[test]
 fn every_help_page_is_plain_when_piped_and_fits_100_columns() {
-    for page in [&["--help"][..], &["set", "--help"], &["decode", "--help"], &["poll", "--help"], &["help", "set"]] {
+    let pages: [&[&str]; 6] = [
+        &["--help"],
+        &["set", "--help"],
+        &["decode", "--help"],
+        &["poll", "--help"],
+        &["sim", "--help"],
+        &["help", "set"],
+    ];
+    for page in pages {
         let o = admark(page);
         assert_eq!(o.status.code(), Some(0), "{page:?}");
         let text = out(&o);
@@ -223,4 +231,74 @@ fn no_arguments_print_the_help_and_exit_1() {
         assert_eq!(o.status.code(), Some(1), "{args:?}");
         assert!(err(&o).contains("Usage:") && out(&o).is_empty(), "{args:?}");
     }
+}
+
+/// A running `admark sim`, killed when dropped.
+struct Sim {
+    child: Child,
+    addr: String,
+    lines: Lines<BufReader<ChildStdout>>,
+}
+
+impl Sim {
+    /// Starts `admark sim` on a free port of 127.0.0.1.
+    fn start() -> Sim {
+        let mut child = process::Command::new(env!("CARGO_BIN_EXE_admark"))
+            .args(["sim", "-l", "127.0.0.1:0"])
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .spawn()
+            .unwrap();
+        let mut lines = BufReader::new(child.stdout.take().unwrap()).lines();
+        let first = lines.next().unwrap().unwrap();
+        let addr = first.rsplit(' ').next().unwrap().to_owned();
+        Sim { child, addr, lines }
+    }
+
+    /// Asks for the state. Returns every line printed up to the end of the state, which is a blank line.
+    fn state(&mut self) -> Vec<String> {
+        self.child.stdin.as_mut().unwrap().write_all(b"\n").unwrap();
+        self.lines.by_ref().map(Result::unwrap).take_while(|l| !l.is_empty()).collect()
+    }
+}
+
+impl Drop for Sim {
+    fn drop(&mut self) {
+        let _ = self.child.kill();
+        let _ = self.child.wait();
+    }
+}
+
+#[test]
+fn the_simulator_prints_applies_and_answers_each_frame() {
+    let mut sim = Sim::start();
+    let o = admark(&["-H", &sim.addr, "set", "out1", "mute=on", "gain=-6"]);
+    assert_eq!(o.status.code(), Some(0), "{}", err(&o));
+    let o = admark(&["-H", &sim.addr, "set", "--unverified", "out3.eq4", "type=lowshelf", "freq=120"]);
+    assert_eq!(o.status.code(), Some(0), "{}", err(&o));
+    let o = admark(&["-H", &sim.addr, "-t", "200", "poll", "-c", "2", "-i", "10"]);
+    assert_eq!(o.status.code(), Some(0), "{}", err(&o));
+    assert!(out(&o).starts_with("01  41 bytes"), "{}", out(&o));
+
+    // The state comes after every frame line: the clients have exited, and each frame was answered.
+    let lines = sim.state();
+    let has = |want: &str| lines.iter().any(|l| l.contains(want));
+    let mute = |l: &&String| l.starts_with("c1 > 00 0b 44 4a ed 2a 65 d9 fb 2a 62 fd 00 ff 01 64 ");
+    assert!(lines.iter().find(mute).is_some_and(|l| l.ends_with(" out1 mute=on   (was off)")), "{lines:#?}");
+    assert!(has("out1 gain=-6   (was 0)"), "{lines:#?}");
+    assert!(has("out3.eq4 freq=120   (was 160)"), "{lines:#?}");
+    assert!(!has("# poll"), "polls show with -v only: {lines:#?}");
+    assert!(lines.contains(&"out1      -6 dB      0 ms  on    normal    off".to_owned()), "{lines:#?}");
+    assert!(
+        lines.ends_with(&["EQ bands off their default:".to_owned(), "  out3.eq4 type=lowshelf freq=120".to_owned()])
+    );
+}
+
+#[test]
+fn the_simulator_exits_2_if_it_cannot_listen() {
+    let taken = TcpListener::bind("127.0.0.1:0").unwrap();
+    let addr = taken.local_addr().unwrap().to_string();
+    let o = admark(&["sim", "-l", &addr]);
+    assert_eq!(o.status.code(), Some(2));
+    assert!(err(&o).starts_with(&format!("admark: {addr}: ")), "{}", err(&o));
 }

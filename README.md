@@ -29,8 +29,9 @@ The project decodes how the OEM GUI (ALLControl) talks to ADMARK AD42 and AD442 
 | [`docs/`](docs/README.md) | Protocol reference, architecture, library contract, original notes, the documentation site | Start here |
 | `research/` | Capture scripts, captures, analysis reports: the evidence behind `docs/` | Ongoing: more controls to capture |
 | [`protocol/`](protocol/README.md) | Frame library `admark-protocol`: Rust API and C ABI | Tested against captures only |
-| [`cli/`](cli/README.md) | Command-line tool `admark` | Tested against a fake unit only |
+| [`cli/`](cli/README.md) | Command-line tool `admark` | Tested against a fake unit and the simulator only |
 | [`gui/`](gui/README.md) | Desktop GUI, units simulated | Mock: no protocol yet |
+| [`simulator/`](simulator/README.md) | Simulated unit on TCP, with a Tkinter window: frames, state, replies | Tested against the CLI only |
 
 How to run a capture and what each run writes: [docs/wire-format.md](docs/wire-format.md#how-to-run-a-capture-experiment).
 
@@ -42,6 +43,7 @@ make test     # tests of protocol, cli and gui
 make build    # libadmark, admark and the GUI, release
 make docs     # docs/wire-format.pdf
 make site     # documentation site, docs/site/_build/html
+make sim      # simulator window on 127.0.0.1:50675, for the CLI and the GUI
 ```
 
 - Needs Rust 1.85 or later, a C compiler, and Node for the GUI tests.
@@ -57,7 +59,7 @@ make site     # documentation site, docs/site/_build/html
 | `pages.yml` | Change under `docs/` | Builds the documentation site. On `main`, publishes it to GitHub Pages. |
 | `release.yml` | Tag `v*`, or by hand | Runs CI, builds the files below, attaches them to a GitHub release. Run by hand, it only builds them. |
 
-To release, set the same `version` in `protocol/Cargo.toml`, `cli/Cargo.toml` and `gui/Cargo.toml`, then push the matching tag:
+To release, set the same `version` in `protocol/Cargo.toml`, `cli/Cargo.toml`, `gui/Cargo.toml` and `protocol/python/pyproject.toml`, then push the matching tag:
 
 ```sh
 git tag v0.2.0 && git push origin v0.2.0

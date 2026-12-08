@@ -32,7 +32,7 @@ endef
 export PC
 
 .DEFAULT_GOAL := help
-.PHONY: help lib header test header-check ctest lint fixtures install uninstall clean
+.PHONY: help lib header test header-check ctest python-test lint fixtures install uninstall clean
 
 help: ## List the targets
 	@awk 'BEGIN {FS = ":.*## "} /^[a-z-]+:.*## / {printf "  %-13s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -43,9 +43,9 @@ lib: ## Build libadmark.so and libadmark.a, release
 header: ## Regenerate include/admark.h from the Rust sources (needs cbindgen)
 	$(CBINDGEN) --output $(HEADER)
 
-test: ## Run the Rust tests, check the header, run the C smoke tests
+test: ## Run the Rust tests, check the header, run the C smoke tests and the Python tests
 	cargo test
-	@$(MAKE) --no-print-directory header-check ctest
+	@$(MAKE) --no-print-directory header-check ctest python-test
 
 header-check: ## Fail if include/admark.h is stale; skipped without cbindgen
 	@if command -v cbindgen >/dev/null; then \
@@ -61,6 +61,9 @@ ctest: lib ## Build tests/c/smoke.c against the .so and the .a, run both; compil
 	@if command -v $(CXX) >/dev/null; then \
 	  echo '#include <admark.h>' | $(CXX) -std=c++17 -Wall -Wextra -Werror -Iinclude -fsyntax-only -x c++ - \
 	  && echo "header compiles as C++"; fi
+
+python-test: lib ## Run the tests of the Python bindings in python/ against the built libadmark.so
+	cd python && ADMARK_LIB=$(SO) python3 -I -m unittest discover -s tests -t .
 
 lint: ## Run clippy and check formatting
 	cargo clippy --all-targets -- -D warnings

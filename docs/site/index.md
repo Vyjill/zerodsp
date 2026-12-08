@@ -24,7 +24,7 @@ The OEM GUI, ALLControl, drives the units over TCP port 50675. The project decod
 |:--|:--|:--|
 | Protocol reference | Partly decoded | [Protocol](protocol/index.md) |
 | Frame library `admark-protocol` | Tested against captures only | [Library](library/index.md) |
-| Command-line tool `admark` | Tested against a fake unit only | [CLI](cli.md) |
+| Command-line tool `admark` | Tested against a fake unit and the simulator only | [CLI](cli.md) |
 | Desktop GUI | Mock: units simulated | [GUI](gui.md) |
 | Capture research | Ongoing: more controls to capture | [Research](research/index.md) |
 

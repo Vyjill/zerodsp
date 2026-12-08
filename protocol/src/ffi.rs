@@ -165,6 +165,19 @@ pub unsafe extern "C" fn admark_range(param: u8, min: *mut f64, max: *mut f64, s
     }))
 }
 
+/// Returns the total length of the request frame that starts with the `len` bytes at `head`, from its
+/// length header. Cuts a request stream into frames.
+///
+/// Returns 0 while `len` is under two bytes, or a negative `admark_error`.
+///
+/// # Safety
+///
+/// `head` must be NULL or valid for reads of `len` bytes.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn admark_frame_len(head: *const u8, len: usize) -> i32 {
+    result(unsafe { read(head, len) }.map(|h| frame::frame_len(h).unwrap_or(0)))
+}
+
 /// Returns the total length of the reply that starts with the `len` bytes at `head`.
 ///
 /// Returns 0 while `len` is under ten bytes, or a negative `admark_error`.
@@ -324,6 +337,9 @@ mod tests {
         assert_eq!(unsafe { admark_poll(0x8b, buf.as_mut_ptr(), 9) }, 9);
         assert_eq!(buf, [0x00, 0x04, 0x44, 0x4a, 0xfd, 0x00, 0xff, 0x8b, 0x29]);
         assert_eq!([0x00, 0x01, 0xfe, 0xff].map(|s| admark_seq_next(s)), [0x01, 0x02, 0x01, 0x01]);
+        assert_eq!(unsafe { admark_frame_len(buf.as_ptr(), 2) }, 9);
+        assert_eq!(unsafe { admark_frame_len(buf.as_ptr(), 1) }, 0);
+        assert_eq!(unsafe { admark_frame_len(ptr::null(), 0) }, Error::Null.code());
         assert_eq!(admark_verified(Param::EqFreq as u8, ADMARK_OUT1, 10), 1);
         assert_eq!(admark_verified(Param::EqFreq as u8, ADMARK_OUT1, 3), 0);
         assert_eq!(admark_verified(Param::Link as u8, ADMARK_IN3, 0), Error::Unknown.code());

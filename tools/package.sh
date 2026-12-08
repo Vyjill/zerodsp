@@ -17,7 +17,7 @@ gui=${2:-}
 
 crate_version() { sed -n 's/^version *= *"\(.*\)"/\1/p' "$1"; }
 version=$(crate_version protocol/Cargo.toml)
-for manifest in cli/Cargo.toml gui/Cargo.toml; do
+for manifest in cli/Cargo.toml gui/Cargo.toml protocol/python/pyproject.toml; do
   [[ $(crate_version "$manifest") == "$version" ]] || { echo "$manifest is not at version $version" >&2; exit 1; }
 done
 tag=v$version

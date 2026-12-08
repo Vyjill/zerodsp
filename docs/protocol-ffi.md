@@ -48,6 +48,7 @@ Functions take every code as a plain `uint8_t`. An unknown code returns an error
 | `admark_decode(frame, len, &param, &channel, &band, &value, &seq)` | `len`. `band` is 0 for a control without bands. |
 | `admark_verified(param, channel, band)` | 1 if every address byte was captured, else 0 |
 | `admark_range(param, &min, &max, &step)` | 1 if the range was verified on a unit, else 0 |
+| `admark_frame_len(head, len)` | Total request frame length; 0 while `len` is under two bytes |
 | `admark_reply_len(head, len)` | Total reply length; 0 while `len` is under ten bytes |
 | `admark_reply_seq(reply, len)` | Sequence byte of the request this reply answers |
 | `admark_seq_next(seq)` | The following sequence byte. `00` and `ff` give `01`. |
@@ -75,16 +76,12 @@ Functions take every code as a plain `uint8_t`. An unknown code returns an error
 ## Use it from Python
 
 ```python
-import ctypes
+from admark import Channel, Command, Param
 
-lib = ctypes.CDLL("libadmark.so")
-lib.admark_set.argtypes = [ctypes.c_uint8] * 3 + [ctypes.c_double, ctypes.c_uint8, ctypes.c_char_p, ctypes.c_size_t]
-buf = ctypes.create_string_buffer(64)
-n = lib.admark_set(0, 1, 0, -11.0, 0x1C, buf, len(buf))   # ADMARK_PARAM_GAIN, ADMARK_IN1
-print(buf.raw[:n].hex(" "))   # 00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff 1c a1
+Command(Param.GAIN, Channel.IN1, -11).encode(0x1C).hex(" ")   # '00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff 1c a1'
 ```
 
-`ctypes` does not read the header. Copy the codes you need from `admark.h`, and declare `argtypes` for every function you call.
+The `admark` package in `protocol/python` wraps every function of this ABI with `ctypes`: enums, exceptions, `bytes`. Install, API and library lookup: [protocol/python/README.md](../protocol/python/README.md).
 
 ## How the ABI is versioned
 

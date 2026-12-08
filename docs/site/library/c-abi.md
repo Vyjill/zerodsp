@@ -75,16 +75,12 @@ Functions take every code as a plain `uint8_t`. An unknown code returns an error
 ## Use it from Python
 
 ```python
-import ctypes
+from admark import Channel, Command, Param
 
-lib = ctypes.CDLL("libadmark.so")
-lib.admark_set.argtypes = [ctypes.c_uint8] * 3 + [ctypes.c_double, ctypes.c_uint8, ctypes.c_char_p, ctypes.c_size_t]
-buf = ctypes.create_string_buffer(64)
-n = lib.admark_set(0, 1, 0, -11.0, 0x1C, buf, len(buf))   # ADMARK_PARAM_GAIN, ADMARK_IN1
-print(buf.raw[:n].hex(" "))   # 00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff 1c a1
+Command(Param.GAIN, Channel.IN1, -11).encode(0x1C).hex(" ")   # '00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff 1c a1'
 ```
 
-`ctypes` does not read the header. Copy the codes you need from `admark.h`, and declare `argtypes` for every function you call.
+The `admark` package in `protocol/python` wraps every function of this ABI with `ctypes`: enums, exceptions, `bytes`. Install, API and library lookup: {repo}`protocol/python/README.md`.
 
 ## How the ABI is versioned
 

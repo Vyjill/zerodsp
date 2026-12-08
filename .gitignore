@@ -11,5 +11,7 @@ __pycache__/
 /docs/site/_build/
 # Created by `make site`, holds the site's Python packages.
 /.venv/
+# Written by `pip install -e protocol/python`.
+*.egg-info/
 # Built by tools/package.sh; release.yml publishes it.
 /dist/
