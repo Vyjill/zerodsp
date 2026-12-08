@@ -29,9 +29,10 @@ The project decodes how the OEM GUI (ALLControl) talks to ADMARK AD42 and AD442 
 | [`docs/`](docs/README.md) | Protocol reference, architecture, library contract, original notes, the documentation site | Start here |
 | `research/` | Capture scripts, captures, analysis reports: the evidence behind `docs/` | Ongoing: more controls to capture |
 | [`protocol/`](protocol/README.md) | Frame library `admark-protocol`: Rust API and C ABI | Tested against captures only |
+| `link/` | TCP link `admark-link`: sends a frame, waits for its reply. Shared by the CLI and the GUI. | Tested against a fake unit and the simulator only |
 | [`cli/`](cli/README.md) | Command-line tool `admark` | Tested against a fake unit and the simulator only |
-| [`gui/`](gui/README.md) | Desktop GUI, units simulated | Mock: no protocol yet |
-| [`simulator/`](simulator/README.md) | Simulated unit on TCP, with a Tkinter window: frames, state, replies | Tested against the CLI only |
+| [`gui/`](gui/README.md) | Desktop GUI: mock units, and live units by address | Tested against a fake unit and the simulator only |
+| [`simulator/`](simulator/README.md) | Simulated unit on TCP, with a Tkinter window: frames, state, replies | Tested against the CLI and the GUI |
 
 How to run a capture and what each run writes: [docs/wire-format.md](docs/wire-format.md#how-to-run-a-capture-experiment).
 
@@ -39,14 +40,14 @@ How to run a capture and what each run writes: [docs/wire-format.md](docs/wire-f
 
 ```sh
 make          # list the targets
-make test     # tests of protocol, cli and gui
+make test     # tests of protocol, link, cli, gui and simulator
 make build    # libadmark, admark and the GUI, release
 make docs     # docs/wire-format.pdf
 make site     # documentation site, docs/site/_build/html
 make sim      # simulator window on 127.0.0.1:50675, for the CLI and the GUI
 ```
 
-- Needs Rust 1.85 or later, a C compiler, and Node for the GUI tests.
+- Needs Rust 1.85 or later, a C compiler, Node for the GUI tests, and Python 3.10+ for the simulator. Its window also needs Tkinter.
 - The GUI needs the WebKitGTK libraries: see [gui/README.md](gui/README.md).
 - The site needs Python 3.13 or later. `make site` installs Sphinx into `.venv`.
 

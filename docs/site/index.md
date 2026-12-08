@@ -25,7 +25,8 @@ The OEM GUI, ALLControl, drives the units over TCP port 50675. The project decod
 | Protocol reference | Partly decoded | [Protocol](protocol/index.md) |
 | Frame library `admark-protocol` | Tested against captures only | [Library](library/index.md) |
 | Command-line tool `admark` | Tested against a fake unit and the simulator only | [CLI](cli.md) |
-| Desktop GUI | Mock: units simulated | [GUI](gui.md) |
+| Desktop GUI: mock units, and live units by address | Tested against a fake unit and the simulator only | [GUI](gui.md) |
+| Simulated unit `admark-sim` | Tested against the CLI and the GUI | [Simulator](simulator.md) |
 | Capture research | Ongoing: more controls to capture | [Research](research/index.md) |
 
 ## Where to start
@@ -65,7 +66,7 @@ Change a unit from a shell.
 :link: gui
 :link-type: doc
 
-The mock desktop app and where the protocol plugs in.
+The desktop app, and what it sends to a unit.
 :::
 
 :::{grid-item-card} Research
@@ -89,6 +90,8 @@ Run a capture, read the evidence, pick the next experiment.
 | What does each library function promise? | [Library contract](library/contract.md) |
 | How do I call the library from C or Python? | [C ABI](library/c-abi.md) |
 | How do I set an EQ band from a shell? | [CLI](cli.md#send-a-change) |
+| How do I test the CLI or the GUI without a unit? | [Simulator](simulator.md) |
+| How do I connect the GUI to a unit? | [GUI](gui.md#connect-to-a-unit) |
 | How do I run a capture experiment? | [Research](research/index.md) |
 | What is still unknown? | [Unknowns](research/unknowns.md) |
 | What does a term mean? | [Glossary](reference/glossary.md) |
@@ -107,6 +110,7 @@ protocol/index
 library/index
 cli
 gui
+simulator
 research/index
 reference/index
 ```

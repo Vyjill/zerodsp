@@ -9,8 +9,10 @@ For a developer opening the project for the first time. It says where things are
 | `docs/` | Protocol reference, architecture, library contract, original notes, this site |
 | `research/` | Capture scripts, captures, analysis reports: the evidence behind `docs/` |
 | `protocol/` | Frame library `admark-protocol`: Rust API and C ABI |
+| `link/` | TCP link `admark-link`, shared by the CLI and the GUI |
 | `cli/` | Command-line tool `admark` |
-| `gui/` | Desktop GUI, with units simulated |
+| `gui/` | Desktop GUI: mock units, and live units by address |
+| `simulator/` | A simulated unit on TCP, to test the CLI and the GUI without one |
 | `tools/` | `sensitive.py`: finds and hides private data |
 
 File by file: [Architecture](architecture.md#where-does-each-file-go).
@@ -19,16 +21,17 @@ File by file: [Architecture](architecture.md#where-does-each-file-go).
 
 ```sh
 make          # list the targets
-make test     # tests of protocol, cli and gui
+make test     # tests of protocol, link, cli, gui and simulator
 make lint     # clippy, formatting, JavaScript syntax
 make build    # libadmark, admark and the GUI, release
 make install  # library, header, admark.pc and admark under DESTDIR/PREFIX
 make run      # the GUI, debug build
+make sim      # the simulator window on 127.0.0.1:50675
 ```
 
-- Needs Rust 1.85 or later, a C compiler, and Node for the GUI tests.
+- Needs Rust 1.85 or later, a C compiler, Node for the GUI tests, and Python 3.10+ for the simulator. Its window also needs Tkinter.
 - The GUI needs the WebKitGTK libraries: see [GUI](../gui.md#run-the-app).
-- Each folder has its own Makefile: `make -C protocol`, `make -C cli`, `make -C gui`.
+- Each folder has its own Makefile: `make -C protocol`, `make -C link`, `make -C cli`, `make -C gui`, `make -C simulator`.
 
 ## Build the docs
 

@@ -13,6 +13,8 @@ For checking where a summary on this site came from. Each page here summarizes o
 | {repo}`protocol/README.md` | [Library](../library/index.md) |
 | {repo}`cli/README.md` | [CLI](../cli.md) |
 | {repo}`gui/README.md` | [GUI](../gui.md) |
+| {repo}`simulator/README.md` | [Simulator](../simulator.md) |
+| {repo}`protocol/python/README.md` | [C ABI](../library/c-abi.md#use-it-from-python) |
 | {repo}`README.md` | [Start here](../start/index.md) |
 
 `ZeroDSP-wire-format-vX.Y.Z.pdf`, the protocol reference as a PDF, is attached to each [GitHub release](https://github.com/Vyjill/zerodsp/releases).

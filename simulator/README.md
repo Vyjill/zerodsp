@@ -2,7 +2,7 @@
 
 For a developer who builds the simulator, or who tests the CLI or the GUI without a unit. It says what the simulator does, how its window looks, and how the code is split.
 
-Status: built and tested against the CLI. No GUI talks to it yet.
+Status: built, and tested against the CLI and the GUI.
 
 The simulator pretends to be an AD42 or AD442 on TCP port 50675. It shows each frame it receives, in hex and decoded. It keeps the state those frames set, shows it, and answers like a unit. It is written in Python on the [`admark` package](../protocol/python/README.md), with a Tkinter window.
 
@@ -12,6 +12,7 @@ The simulator pretends to be an AD42 or AD442 on TCP port 50675. It shows each f
 make sim                                     # window on 127.0.0.1:50675; or make -C simulator run ARGS="-m ad442"
 make -C simulator headless ARGS=-v           # no window: one line per frame on stdout
 admark -H 127.0.0.1 set out1 mute=on         # in another shell
+ADMARK_HOST=127.0.0.1 ADMARK_UNVERIFIED=1 make run    # or the GUI, with the simulator as a live unit
 make -C simulator test                       # also part of make test
 ```
 
@@ -48,7 +49,7 @@ Or install both packages, then run `admark-sim`: `pip install -e protocol/python
 | Link | Pairs 1/2 and 3/4, inputs and outputs | off. Frames set the 1/2 links only. |
 | EQ, 10 bands | Every channel | on, bell, octaves from 20 Hz, Q 1, 0 dB |
 
-- The starting values copy the mock GUI, `gui/core/src/model.rs`. The unit's power-on state is not known.
+- The starting values copy the GUI's defaults, `gui/core/src/model.rs`. The unit's power-on state is not known.
 - One frame changes one control. A linked pair does not copy a change to its partner.
 - **Reset state** returns every control to its starting value.
 
@@ -89,14 +90,18 @@ Or install both packages, then run `admark-sim`: `pip install -e protocol/python
 ```text
 simulator/
 ├── README.md          this page
+├── Makefile           run, headless, test; sets PYTHONPATH to both packages
 ├── pyproject.toml     package admark-sim; needs admark, from protocol/python
 ├── admark_sim/
 │   ├── __main__.py    options; starts the window, or the headless log
 │   ├── words.py       Command → set words, as `admark decode` prints them
 │   ├── core.py        Unit state, handle(frame) → Outcome, reply(). Pure: no I/O.
 │   ├── server.py      TCP listener, one thread per client, events on a queue
+│   ├── headless.py    --headless: events as text lines; Enter prints the state
 │   └── ui.py          Tkinter window; drains the queue every 50 ms
 └── tests/
+    ├── support.py     paths, the admark binary, a child's PYTHONPATH
+    └── test_*.py      one file per module; test_headless.py runs the CLI against it
 ```
 
 | Rule | Why |
@@ -116,6 +121,7 @@ simulator/
 | `words` | Every frame of `protocol/tests/data/frames.hex` reads as `admark decode` prints it. Skipped if `admark` is not built. |
 | `server` | Real sockets on port 0: frames in one write, a frame split across writes, two clients |
 | End to end | `admark set` and `admark poll` against `--headless`, then the printed state |
+| GUI | `gui/core/tests/simulator.rs`: edits and an undo on a live unit, then the printed state |
 | `ui` | Opens and closes the window. Skipped without a display. |
 
 ## Why Tkinter
@@ -135,15 +141,13 @@ The window holds two small tables and a log. A few dozen events a second is well
 |:--|:--|:--|
 | What a reply body holds | One captured body, always | Decoding replies |
 | Whether a malformed frame gets a reply | No reply | A [unit check](../docs/architecture.md#what-to-check-on-a-unit-before-trusting-the-cli) |
-| The power-on state | The mock GUI's defaults | Reading a unit, once replies are decoded |
+| The power-on state | The GUI's defaults | Reading a unit, once replies are decoded |
 | Whether a second client is accepted | Yes | A unit check, with ALLControl connected |
 | Whether a linked pair copies changes | No | A capture with the pair linked |
 | How the AD42 and AD442 differ | By name only | Captures of AD442-only controls, such as FIR |
 
-## What is left to decide
+## What to add next
 
-- **`admark sim`.** The Rust subcommand on branch `simulator` does the same in a terminal. Recommended: drop it once `--headless` works, and move the CLI's simulator test here. Two simulators would need keeping in step.
-- **Later**:
-  - Fault injection: drop, delay or duplicate replies, refuse a second client.
-  - Replay captured reply bodies from a `.pcap`.
-  - Edit the state from the window, to test a client's read-back once replies are decoded.
+- Fault injection: drop, delay or duplicate replies, refuse a second client.
+- Replay captured reply bodies from a `.pcap`.
+- Edit the state from the window, to test a client's read-back once replies are decoded.

@@ -1,8 +1,8 @@
 # GUI
 
-For a developer who runs, changes or extends the new desktop GUI. It answers how to run it, what it covers, and where the protocol will plug in.
+For a developer who runs, changes or extends the new desktop GUI. It answers how to run it, what it covers, and what it sends to a unit.
 
-The app is a mock. No packet leaves the PC: units, presets and meters are simulated in Rust.
+The app holds two mock units, which exist only in the app. It also connects to live units by address: a real unit, or the [simulator](simulator.md). A live unit gets each change that has a known command.
 
 ## Run the app
 
@@ -17,11 +17,42 @@ sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev
 make -C gui run       # debug build; Ctrl+Shift+I opens the web inspector
 make -C gui release   # target/release/admark-gui, web files inside
 make -C gui preview   # look only, in a browser at http://localhost:8000
-make -C gui test      # model, filter curves, REW tables, every page
+make -C gui test      # model, live units against a fake unit and the simulator, filter curves, REW tables, every page
 ```
 
 - No Node, bundler or `tauri-cli` is needed to run it. Tauri serves `ui/` as is.
-- The browser preview edits and undoes values. Presets, paste, reset, links and clamping need the app.
+- The browser preview edits and undoes values. Presets, paste, reset, links, clamping and connecting need the app.
+
+## Connect to a unit
+
+:::{warning}
+These frames drive power amplifiers. On a real unit, run [the unit checks](start/architecture.md#what-to-check-on-a-unit-before-trusting-the-cli) first, with amplifiers safe.
+:::
+
+```sh
+make -C simulator headless                # a simulated AD42 on 127.0.0.1:50675
+ADMARK_HOST=127.0.0.1 ADMARK_UNVERIFIED=1 make -C gui run   # the GUI, connected to it
+```
+
+`ADMARK_MODEL=AD442` makes it an AD442. `ADMARK_UNVERIFIED=1` also sends frames never seen in a capture: fine for the simulator, a risk on a real unit.
+
+Or click **+** next to Units, then type the address: `192.168.1.50`, a name, or `host:port`.
+
+- The unit's settings cannot be read back. A live unit starts from the defaults, and the GUI sends only what changes.
+- **Send all**, on the Unit page, makes the unit match the GUI.
+- The Unit page's Connection card shows the link: online or not, frames waiting, answered, unanswered, held back.
+
+## What reaches the unit
+
+| Change | Sent |
+|:--|:--|
+| Gain, delay, mute, polarity, 1/2 links, PEQ bands | Yes, one frame per field that changed |
+| The same, on an address never seen in a capture: input EQ, output EQ bands 3 to 9, input mute, gain and delay of inputs 3 and 4 | Only if "Send frames never seen in a capture" is on. The EQ card marks held-back bands with a yellow dot. |
+| Names, source, HPF, LPF, limiter, compressor, routing, FIR, 3/4 links, unit settings, Identify | No: no command is known |
+| Store, rename or clear a preset | No: presets live in the GUI |
+
+- Undo, redo, paste, reset, import and preset recall send what they changed, like any edit.
+- The meters of a live unit do not move: the meter format is not decoded.
 
 ## What it covers
 
@@ -31,9 +62,9 @@ make -C gui test      # model, filter curves, REW tables, every page
 | Output gain, mute, polarity, delay | Overview, Channel, Crossover |
 | HPF, LPF | Channel, Crossover |
 | 10-band PEQ | Channel |
-| Limiter, four-band compressor (BLC) | Channel |
-| Routing gain and mute | Routing matrix, Channel |
-| FIR on AD442 outputs | Channel |
+| Limiter, four-band compressor (BLC) | Channel, Advanced tab |
+| Routing gain and mute | Routing matrix, Channel, Advanced tab |
+| FIR on AD442 outputs | Channel, Advanced tab |
 | Pair links | Overview, Channel |
 | Presets: store, recall, rename, clear, power-on | Presets |
 | Unit name, standby, failover, network, PIN | Unit |
@@ -68,6 +99,7 @@ Left out: the "generic RMS compressor". Only the ALLControl manual describes it,
 
 ```text
 widget → ctx.set(pointer, value) → queue → invoke("apply", {id, op}) → Session::apply → View → widgets
+                                         live unit: wire::changes → link thread → admark-link → TCP 50675
 ```
 
 ```json
@@ -79,14 +111,10 @@ widget → ctx.set(pointer, value) → queue → invoke("apply", {id, op}) → S
 1. writes the value; only `/program/…` and `/settings/…` are writable;
 2. mirrors it to the linked channel, except name, mute, source and routing;
 3. clamps it to the catalog range and checks option lists;
-4. records an undo step. Edits of the same field within 1 s merge.
+4. records an undo step. Edits of the same field within 1 s merge;
+5. on a live unit, queues the controls that changed.
 
-## Where the protocol plugs in
-
-- **`Session` is the seam.** A real session sends each changed field as a frame. The GUI does not change.
-- **Field → parameter ID.** Map JSON pointers to the [known command IDs](protocol/addressing.md#which-command-ids-are-known).
-- **Meters.** The unit answers the 16/s poll. Its meter format is not decoded yet.
-- **No IDs known yet** for presets, unit settings, compressor, limiter and FIR.
+The link thread sends one command at a time and waits for its reply. A newer command for the same control replaces a queued one. While idle, it polls the unit, as ALLControl does. After a failure, it reconnects.
 
 ## What is not verified on a unit
 
@@ -99,6 +127,7 @@ widget → ctx.set(pointer, value) → queue → invoke("apply", {id, op}) → S
 ## Gotchas
 
 - `src-tauri` builds but has no tests. Only `core` and the JavaScript are tested.
+- A live unit's id is its address as typed: `127.0.0.1` and `localhost` make two units, and two connections.
 - `save_text_file` and `read_text_file` accept any path from the page. This is safe only while the page loads local files.
 - The front end is plain HTML and JavaScript, with no toolchain. Leptos or Dioxus would need a WebAssembly build.
 

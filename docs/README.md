@@ -15,7 +15,7 @@ The [documentation site](https://vyjill.github.io/zerodsp/) summarizes these pag
 | What must I check on a unit before trusting the CLI? | [architecture.md](architecture.md#what-to-check-on-a-unit-before-trusting-the-cli) |
 | What does each library function promise? | [protocol-contract.md](protocol-contract.md) |
 | How do I call the library from C or Python? | [protocol-ffi.md](protocol-ffi.md) |
-| How do I build, use or change one part? | Its folder's README: [protocol](../protocol/README.md), [cli](../cli/README.md), [gui](../gui/README.md) |
+| How do I build, use or change one part? | Its folder's README: [protocol](../protocol/README.md), [cli](../cli/README.md), [gui](../gui/README.md), [simulator](../simulator/README.md) |
 
 ## What each file holds
 

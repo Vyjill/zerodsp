@@ -8,23 +8,25 @@ For a developer who extends the library, the CLI or the GUI. It answers what eac
 cli/  admark ──────┐
 gui/  Session ─────┼──▶ protocol/ admark-protocol ──▶ frame bytes
 C, Python ── FFI ──┘
-cli/  link.rs:  frame bytes ── TCP 50675 ──▶ AD42 / AD442
+cli/, gui/ ──▶ link/ admark-link:  frame bytes ── TCP 50675 ──▶ AD42 / AD442, or simulator/
 ```
 
 | Part | Folder | Builds | Does | Does not |
 |:--|:--|:--|:--|:--|
 | `admark-protocol` | `protocol/` | `libadmark.so`, `libadmark.a`, Rust rlib, `admark.h` | Turns a command into frame bytes, and back | Open sockets, keep state, allocate across the C boundary |
-| `admark-cli` | `cli/` | `admark` binary | Parses a command line, sends frames over TCP, reports replies | Encode bytes itself |
-| `admark-core`, `admark-gui` | `gui/` | `admark-gui` binary | Edits a simulated unit: model, undo, presets, meters | Talk to a unit yet |
+| `admark-link` | `link/` | Rust rlib | Connects to a unit, sends a frame, waits for the reply that carries its sequence byte | Build frames, count sequence bytes, poll, reconnect |
+| `admark-cli` | `cli/` | `admark` binary | Parses a command line, sends frames through `admark-link`, reports replies | Encode bytes itself |
+| `admark-core`, `admark-gui` | `gui/` | `admark-gui` binary | Edits mock units, and live units through `admark-link` | Read a unit's settings or meters |
+| `admark-sim` | `simulator/` | Python package, Tkinter window | Pretends to be a unit on TCP 50675: shows, applies and answers frames | Encode or decode bytes itself |
 
-- The CLI will be the first tool here that writes to a unit. Every script so far only listens.
-- `gui/` is its own Cargo workspace. It will depend on `protocol/` by path when it goes live.
+- The CLI and the GUI will be the first tools here that write to a unit. Every script so far only listens.
+- `gui/` is its own Cargo workspace. It depends on `protocol/` and `link/` by path.
 
 ## Where does each file go
 
 ```text
 admark/
-├── Cargo.toml              workspace: protocol, cli
+├── Cargo.toml              workspace: protocol, link, cli
 ├── Makefile                build, test, lint, install every part; docs
 ├── docs/                   reference pages, original notes, this site
 ├── protocol/               admark-protocol; [lib] name = "admark" → libadmark.so
@@ -38,9 +40,11 @@ admark/
 │   │   └── ffi.rs          extern "C" layer; the only file with unsafe
 │   ├── tests/              golden frames, every captured frame, C smoke test
 │   └── python/             Python package admark, over the C ABI
+├── link/                   admark-link: TCP connection, reply matching, timeouts
 ├── cli/                    admark-cli; [[bin]] name = "admark"
-│   ├── src/                main.rs, args.rs, help.rs, link.rs; sim.rs, unit.rs for admark sim
-│   └── tests/cli.rs        the binary against a fake unit and against admark sim
+│   ├── src/                main.rs, args.rs, help.rs
+│   └── tests/cli.rs        the binary against a fake unit
+├── simulator/              admark-sim: a unit on TCP, on the Python package admark
 ├── gui/                    own workspace: core/, src-tauri/, ui/, ui-tests/
 ├── research/               captures, scripts, reports
 └── tools/sensitive.py      private-data check
@@ -54,16 +58,17 @@ admark/
 | The caller passes the sequence byte | It is per-connection state. Builders stay pure and reentrant. |
 | One crate, three outputs: `cdylib`, `staticlib`, `rlib` | The CLI uses the Rust API directly. No FFI, no `unsafe` outside `ffi.rs`. |
 | `build.rs` and a Makefile around cargo | Plain cargo sets no soname and writes no header or `.pc` file. |
-| Transport in the CLI, not in a crate | One user today. Move `link.rs` to an `admark-link` crate when the GUI's `Session` goes live. |
+| Transport in its own crate, `admark-link` | The CLI and the GUI share one reply matcher. It blocks and starts no thread: the CLI calls it in line, the GUI from one thread per unit. |
+| The simulator in Python, not in the CLI | Tkinter gives it a window from the standard library. Every byte still goes through `libadmark`. |
 | Blocking `std::net`, not tokio | One connection, frames in order. |
 | clap | Derive API, completions through `clap_complete`. |
 | Safety guards in the CLI, not the library | Safety policy belongs to the tool that talks to amplifiers. |
 
-## What changes when the GUI goes live
+## How the GUI reaches a unit
 
-- Its `Session` maps each JSON pointer to a `Command`.
-- `gui/core` uses the library's `FilterType` and ranges instead of its own catalog.
-- If the GUI builds frames early and drops superseded ones, stamp the sequence byte at send time: a `seal(frame, seq)` that writes the last two bytes.
+- `gui/core/src/wire.rs` maps model fields to `Command`s. Only gain, delay, mute, polarity, the 1/2 links and the PEQ have one.
+- `gui/core/src/link.rs` runs one thread per live unit over `admark-link`. It queues commands and encodes each when it sends it, so a newer command replaces a queued one for the same control.
+- What reaches the unit, and what stays in the GUI: [GUI](../gui.md#what-reaches-the-unit).
 
 ## What to check on a unit before trusting the CLI
 

@@ -2,13 +2,13 @@
 
 For a developer who links the frame library `admark-protocol` from Rust, C or Python. It says what the library builds, how to use it, and what it covers.
 
-`admark-protocol` turns a control change, such as "Output 1, EQ band 1, 440 Hz", into the bytes a unit expects on TCP port 50675. It reads those bytes back too. It does no I/O: sending them is the caller's job.
+`admark-protocol` turns a control change, such as "Output 1, EQ band 1, 440 Hz", into the bytes a unit expects on TCP port 50675. It reads those bytes back too. It does no I/O: sending them is the caller's job. The CLI and the GUI send them with `admark-link`, in {repo}`link`.
 
 ## What it builds
 
 | Artifact | Where | For |
 |:--|:--|:--|
-| Rust library `admark` | `target/release/libadmark.rlib` | Rust code: the CLI, later the GUI |
+| Rust library `admark` | `target/release/libadmark.rlib` | Rust code: the CLI, the GUI, `admark-link` |
 | Shared library | `target/release/libadmark.so` | C, C++, the Python package |
 | Python package `admark` | `protocol/python/` | Python 3.10+, through the shared library |
 | Static library | `target/release/libadmark.a` | C programs linked statically |
