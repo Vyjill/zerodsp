@@ -2,7 +2,7 @@
 
 For a developer who links the ADMARK frame library from Rust or C, or who changes it. It says what the library builds, what it leaves out, and where to read next.
 
-`admark-protocol` turns a control change, such as "Output 1, EQ band 1, 440 Hz", into the bytes an AD42 or AD442 unit expects on TCP port 50675. It reads those bytes back too. It does no I/O: sending them is the caller's job. The CLI and the GUI send them with `admark-link`, in [`link/`](../link/src/lib.rs).
+`admark-protocol` turns a control change, such as "Output 1, EQ band 1, 440 Hz", into the bytes an AD42 or AD442 unit expects on TCP port 50675. It reads those bytes back too. It does no I/O: sending them is the caller's job. The CLI and the GUI send them with `admark-link`, in [`link/`](../link/README.md).
 
 ## What it builds
 

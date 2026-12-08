@@ -26,7 +26,7 @@ make -C gui test      # model, live units against a fake unit and the simulator,
 ## Connect to a unit
 
 :::{warning}
-These frames drive power amplifiers. On a real unit, run [the unit checks](start/architecture.md#what-to-check-on-a-unit-before-trusting-the-cli) first, with amplifiers safe.
+These frames drive power amplifiers. On a real unit, run [the unit checks](start/architecture.md#what-to-check-on-a-unit-before-writing-to-it) first, with amplifiers safe.
 :::
 
 ```sh

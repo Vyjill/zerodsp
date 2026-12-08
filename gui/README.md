@@ -32,7 +32,7 @@ The preview edits values and undoes them. Presets, paste, reset, links, clamping
 
 ## Connect to a unit
 
-These frames drive power amplifiers. On a real unit, run [the unit checks](../docs/architecture.md#what-to-check-on-a-unit-before-trusting-the-cli) first, with amplifiers safe.
+These frames drive power amplifiers. On a real unit, run [the unit checks](../docs/architecture.md#what-to-check-on-a-unit-before-writing-to-it) first, with amplifiers safe.
 
 ```sh
 make -C ../simulator headless             # a simulated AD42 on 127.0.0.1:50675

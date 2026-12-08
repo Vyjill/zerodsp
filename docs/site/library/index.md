@@ -2,7 +2,7 @@
 
 For a developer who links the frame library `admark-protocol` from Rust, C or Python. It says what the library builds, how to use it, and what it covers.
 
-`admark-protocol` turns a control change, such as "Output 1, EQ band 1, 440 Hz", into the bytes a unit expects on TCP port 50675. It reads those bytes back too. It does no I/O: sending them is the caller's job. The CLI and the GUI send them with `admark-link`, in {repo}`link`.
+`admark-protocol` turns a control change, such as "Output 1, EQ band 1, 440 Hz", into the bytes a unit expects on TCP port 50675. It reads those bytes back too. It does no I/O: sending them is the caller's job. The CLI and the GUI send them with [`admark-link`](#send-frames-to-a-unit).
 
 ## What it builds
 
@@ -43,6 +43,18 @@ for cmd in Command::eq(Out(1), 1, FilterType::Bell, 440.0, 1.7, -3.0) {
 - `Command::eq` returns four commands: type, frequency, Q, gain.
 - `encode` rejects a channel, band or value its field cannot hold.
 - What each item promises: [Contract](contract.md). From C or Python: [C ABI](c-abi.md).
+
+## Send frames to a unit
+
+The `admark-link` crate, in `link/`, sends a frame and waits for the reply that carries its sequence byte. The CLI and the GUI use it.
+
+```rust
+let mut link = admark_link::Link::connect("169.254.107.75", Duration::from_millis(500))?;
+let answer = link.exchange(&cmd.encode(seq)?, seq)?;   // answer.reply: None if no reply in time
+```
+
+- The caller counts sequence bytes, polls and reconnects. The link only sends what it is given.
+- A malformed reply or a closed connection is an error. A missing reply is not.
 
 ## What it covers
 

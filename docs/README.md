@@ -12,10 +12,10 @@ The [documentation site](https://vyjill.github.io/zerodsp/) summarizes these pag
 | How do I run a capture experiment? | [wire-format.md](wire-format.md#how-to-run-a-capture-experiment) |
 | What is in `research/`? | [wire-format.md](wire-format.md#where-things-are-in-the-folder) |
 | How do the library, the CLI and the GUI fit together, and why? | [architecture.md](architecture.md) |
-| What must I check on a unit before trusting the CLI? | [architecture.md](architecture.md#what-to-check-on-a-unit-before-trusting-the-cli) |
+| What must I check on a unit before writing to it? | [architecture.md](architecture.md#what-to-check-on-a-unit-before-writing-to-it) |
 | What does each library function promise? | [protocol-contract.md](protocol-contract.md) |
 | How do I call the library from C or Python? | [protocol-ffi.md](protocol-ffi.md) |
-| How do I build, use or change one part? | Its folder's README: [protocol](../protocol/README.md), [cli](../cli/README.md), [gui](../gui/README.md), [simulator](../simulator/README.md) |
+| How do I build, use or change one part? | Its folder's README: [protocol](../protocol/README.md), [link](../link/README.md), [cli](../cli/README.md), [gui](../gui/README.md), [simulator](../simulator/README.md) |
 
 ## What each file holds
 
@@ -24,7 +24,7 @@ The [documentation site](https://vyjill.github.io/zerodsp/) summarizes these pag
 | `wire-format.md` | Framing, value encodings, addressing, capture how-to, evidence, glossary | Developer decoding traffic; operator running a capture |
 | `wire-format.yaml` | Title page, table of contents and fonts of the PDF | Whoever restyles the PDF |
 | `figures/` | ALLControl screenshots shown in `wire-format.md` | Anyone reading `wire-format.md` |
-| `architecture.md` | Parts of the library and the CLI, design choices, unit checks | Developer extending the tools |
+| `architecture.md` | Parts of the library, the link, the CLI and the GUI; design choices; unit checks | Developer extending the tools |
 | `protocol-contract.md` | What the Rust API of `admark-protocol` promises | Developer calling the library |
 | `protocol-ffi.md` | What the C ABI adds: names, memory rules, linking, versions | C, C++ and Python callers |
 | `notes/` | Original findings notes | Someone checking where a finding came from |

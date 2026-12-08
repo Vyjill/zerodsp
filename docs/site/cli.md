@@ -5,7 +5,7 @@ For a technician or developer who changes a unit from a shell. It covers the com
 `admark` turns `out1.eq1 type=bell freq=440` into frames with the [library](library/index.md), sends them over TCP port 50675, and waits for each reply.
 
 :::{warning}
-No frame from this tool has reached a unit yet. Run [the unit checks](start/architecture.md#what-to-check-on-a-unit-before-trusting-the-cli) first, with amplifiers safe.
+No frame from this tool has reached a unit yet. Run [the unit checks](start/architecture.md#what-to-check-on-a-unit-before-writing-to-it) first, with amplifiers safe.
 :::
 
 ## Build and install it

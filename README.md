@@ -5,7 +5,7 @@
 > [!CAUTION]
 > **Unfinished: not usable in this state.** The protocol is only partly decoded. No tool here has sent a frame to a real unit yet.
 >
-> These tools are meant to drive power amplifiers. Before sending anything to a unit, run the checks in [docs/architecture.md](docs/architecture.md#what-to-check-on-a-unit-before-trusting-the-cli), with amplifiers safe.
+> These tools are meant to drive power amplifiers. Before sending anything to a unit, run the checks in [docs/architecture.md](docs/architecture.md#what-to-check-on-a-unit-before-writing-to-it), with amplifiers safe.
 
 > [!WARNING]
 > **Vibe-coded.** Apart from the architecture, everything was written by AI: code, scripts, tests and docs.
@@ -29,7 +29,7 @@ The project decodes how the OEM GUI (ALLControl) talks to ADMARK AD42 and AD442 
 | [`docs/`](docs/README.md) | Protocol reference, architecture, library contract, original notes, the documentation site | Start here |
 | `research/` | Capture scripts, captures, analysis reports: the evidence behind `docs/` | Ongoing: more controls to capture |
 | [`protocol/`](protocol/README.md) | Frame library `admark-protocol`: Rust API and C ABI | Tested against captures only |
-| `link/` | TCP link `admark-link`: sends a frame, waits for its reply. Shared by the CLI and the GUI. | Tested against a fake unit and the simulator only |
+| [`link/`](link/README.md) | TCP link `admark-link`: sends a frame, waits for its reply. Shared by the CLI and the GUI. | Tested against a fake unit and the simulator only |
 | [`cli/`](cli/README.md) | Command-line tool `admark` | Tested against a fake unit and the simulator only |
 | [`gui/`](gui/README.md) | Desktop GUI: mock units, and live units by address | Tested against a fake unit and the simulator only |
 | [`simulator/`](simulator/README.md) | Simulated unit on TCP, with a Tkinter window: frames, state, replies | Tested against the CLI and the GUI |

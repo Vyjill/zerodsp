@@ -44,7 +44,7 @@ admark/
 │   │   ├── data/frames.hex every `ed` frame from research/captures/
 │   │   └── c/smoke.c       builds against admark.h, links the .so
 │   └── python/             admark Python package over the C ABI; see its README.md
-├── link/                   admark-link; src/lib.rs: TCP connection, reply matching, timeouts
+├── link/                   admark-link; src/lib.rs: TCP connection, reply matching, timeouts; see link/README.md
 ├── cli/                    admark-cli; [[bin]] name = "admark"; see cli/README.md
 │   ├── src/
 │   │   ├── main.rs         clap, dispatch, sequence counter, exit codes
@@ -151,7 +151,7 @@ admark set out1.eq1 type=bell freq=440 q=1.7 gain=-3    # four frames, one per f
 
 The GUI maps its model fields to `Command`s in `gui/core/src/wire.rs`. It queues commands, not frames, and encodes each when it sends it, so a newer command can replace a queued one. `gui/core` keeps its own `FilterType`; `wire.rs` converts it.
 
-## What to check on a unit before trusting the CLI
+## What to check on a unit before writing to it
 
 No tool here has ever sent a frame. Check each point once, with no audio playing and amplifiers safe.
 

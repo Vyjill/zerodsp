@@ -117,12 +117,12 @@ admark -H 127.0.0.1 set out1 mute=on     # shell 2
 
 ## How it talks to the unit
 
-- One TCP connection per run, through the `admark-link` crate ([`link/`](../link/src/lib.rs)), shared with the GUI. Connect timeout 2 s.
+- One TCP connection per run, through the `admark-link` crate ([`link/`](../link/README.md)), shared with the GUI. Connect timeout 2 s.
 - The sequence byte starts at `01` on each connection, polls included.
 - After each frame, the CLI waits up to `-t` ms (default 500) for the reply whose byte 7 is the frame's sequence byte.
 - A reply to another sequence byte, such as a late one, is skipped. `-v` shows it.
 - A missing reply is reported, and the next frame is sent anyway.
-- No polls are sent between `set` frames. The unit may need them: see the checks in [docs/architecture.md](../docs/architecture.md#what-to-check-on-a-unit-before-trusting-the-cli).
+- No polls are sent between `set` frames. The unit may need them: see the checks in [docs/architecture.md](../docs/architecture.md#what-to-check-on-a-unit-before-writing-to-it).
 
 Reply timings are in `docs/wire-format.md`, "What the DSP sends back".
 

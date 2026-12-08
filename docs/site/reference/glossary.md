@@ -27,14 +27,23 @@ Check byte
 FIR
   Finite impulse response filter. Shown on the AD442 output page.
 
+Held back
+  A frame the GUI does not send to a live unit because its address is not verified. Sent once unverified frames are allowed.
+
 HPF, LPF
   High-pass and low-pass crossover filters.
 
 Link
   GUI coupling of an input or output pair, so one edit applies to both.
 
+Live unit
+  A unit the GUI reaches by address: a real one, or the simulator. Each edit with a known command goes to it.
+
 Mapper
   `admark_inventory_mapper.py`, the plan-driven capture tool.
+
+Mock unit
+  A unit that exists only in the GUI. Nothing is sent to it.
 
 Operator-intended
   The value the operator meant to set, not one read back from the unit.
@@ -62,6 +71,9 @@ Sequence byte
 
 Session JSON
   Step windows, NIC and inventory saved with each capture.
+
+Stray reply
+  A reply whose sequence byte is not the one awaited, such as a late one. Skipped.
 
 Verified
   Seen in a capture. An address is verified when every address byte was captured. A range is verified when a unit was seen accepting it.

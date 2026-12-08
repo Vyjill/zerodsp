@@ -11,6 +11,7 @@ For checking where a summary on this site came from. Each page here summarizes o
 | {repo}`docs/protocol-contract.md` | [Contract](../library/contract.md) |
 | {repo}`docs/protocol-ffi.md` | [C ABI](../library/c-abi.md) |
 | {repo}`protocol/README.md` | [Library](../library/index.md) |
+| {repo}`link/README.md` | [Library](../library/index.md#send-frames-to-a-unit) |
 | {repo}`cli/README.md` | [CLI](../cli.md) |
 | {repo}`gui/README.md` | [GUI](../gui.md) |
 | {repo}`simulator/README.md` | [Simulator](../simulator.md) |

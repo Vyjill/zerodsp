@@ -70,7 +70,7 @@ admark/
 - `gui/core/src/link.rs` runs one thread per live unit over `admark-link`. It queues commands and encodes each when it sends it, so a newer command replaces a queued one for the same control.
 - What reaches the unit, and what stays in the GUI: [GUI](../gui.md#what-reaches-the-unit).
 
-## What to check on a unit before trusting the CLI
+## What to check on a unit before writing to it
 
 No tool here has ever sent a frame. Check each point once, with no audio playing and amplifiers safe.
 

@@ -8,7 +8,7 @@ This site summarizes the whole project for a newcomer: the decoded protocol, the
 :class: danger
 The protocol is only partly decoded. No tool here has sent a frame to a real unit yet.
 
-These tools drive power amplifiers. Before sending anything to a unit, run [the unit checks](start/architecture.md#what-to-check-on-a-unit-before-trusting-the-cli), with amplifiers safe.
+These tools drive power amplifiers. Before sending anything to a unit, run [the unit checks](start/architecture.md#what-to-check-on-a-unit-before-writing-to-it), with amplifiers safe.
 :::
 
 :::{admonition} Vibe-coded
@@ -83,7 +83,7 @@ Run a capture, read the evidence, pick the next experiment.
 |:--|:--|
 | How do I build and test everything? | [Start here](start/index.md#build-and-test-it) |
 | How do the library, the CLI and the GUI fit together? | [Architecture](start/architecture.md) |
-| What must I check on a unit before trusting the CLI? | [Architecture](start/architecture.md#what-to-check-on-a-unit-before-trusting-the-cli) |
+| What must I check on a unit before writing to it? | [Architecture](start/architecture.md#what-to-check-on-a-unit-before-writing-to-it) |
 | How is a request frame built? | [Framing](protocol/framing.md) |
 | How is a gain, delay or EQ value encoded? | [Values](protocol/values.md) |
 | Which byte picks a channel or an EQ band? | [Addressing](protocol/addressing.md) |

@@ -48,6 +48,6 @@ Debian and Ubuntu need `apt install python3-tk` for the window.
 | Whether a linked pair copies changes | No |
 | How the AD42 and AD442 differ | By name only |
 
-The [unit checks](start/architecture.md#what-to-check-on-a-unit-before-trusting-the-cli) settle some of these.
+The [unit checks](start/architecture.md#what-to-check-on-a-unit-before-writing-to-it) settle some of these.
 
 Source: {repo}`simulator/README.md`.

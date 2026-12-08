@@ -140,7 +140,7 @@ The window holds two small tables and a log. A few dozen events a second is well
 | Question | Simulator's guess | Settled by |
 |:--|:--|:--|
 | What a reply body holds | One captured body, always | Decoding replies |
-| Whether a malformed frame gets a reply | No reply | A [unit check](../docs/architecture.md#what-to-check-on-a-unit-before-trusting-the-cli) |
+| Whether a malformed frame gets a reply | No reply | A [unit check](../docs/architecture.md#what-to-check-on-a-unit-before-writing-to-it) |
 | The power-on state | The GUI's defaults | Reading a unit, once replies are decoded |
 | Whether a second client is accepted | Yes | A unit check, with ALLControl connected |
 | Whether a linked pair copies changes | No | A capture with the pair linked |
