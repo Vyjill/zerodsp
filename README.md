@@ -84,6 +84,7 @@ What a release holds, for `v0.2.0`:
 - The macOS app is signed ad hoc, not notarized, so macOS blocks it at first launch. Open it once from System Settings, Privacy & Security, "Open Anyway". Or run `xattr -dr com.apple.quarantine ZeroDSP.app`.
 - On macOS 15 and later, the app asks for local network access at first connection. Without it, no unit is reachable.
 - `bash tools/package.sh linux-amd64 gui` builds the Linux files into `dist/` locally.
+- In the GUI, the Info button opens a Quickstart and a Manual for the person at the unit.
 
 ## Before publishing
 

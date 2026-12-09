@@ -15,6 +15,7 @@ For checking where a summary on this site came from. Each page here summarizes o
 | {repo}`cli/README.md` | [CLI](../cli.md) |
 | {repo}`gui/README.md` | [GUI](../gui.md) |
 | {repo}`simulator/README.md` | [Simulator](../simulator.md) |
+| {repo}`research/conformance/README.md` | [Research](../research/index.md#pick-a-live-script) |
 | {repo}`protocol/python/README.md` | [C ABI](../library/c-abi.md#use-it-from-python) |
 | {repo}`README.md` | [Start here](../start/index.md) |
 

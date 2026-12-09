@@ -24,6 +24,8 @@ make -C gui test      # model, live units against a fake unit and the simulator,
 - No Node, bundler or `tauri-cli` is needed to run it. Tauri serves `ui/` as is.
 - `run` and `release` need cargo-about. It writes the notices of the Licenses tab: see {repo}`gui/README.md`.
 - The info button, right of the top bar, opens Quickstart, Manual and Licenses in place of the window. Back or Esc returns.
+- Quickstart and Manual are for the person at the unit. Their text is in {repo}`gui/ui/js/guide.js`.
+- Programs, presets and live units are lost when the app closes. Only the page, channel and display units are kept.
 - Releases hold the GUI for Linux, Windows and macOS on Apple silicon, as `ZeroDSP.app`: see {repo}`README.md`.
 - The browser preview edits and undoes values. Presets, paste, reset, links, clamping and connecting need the app.
 
@@ -56,6 +58,7 @@ Or click **+** next to Units, then type the address: `192.168.1.50`, a name, or 
 | Store, rename or clear a preset | No: presets live in the GUI |
 
 - Undo, redo, paste, reset, import and preset recall send what they changed, like any edit.
+- Standby is not sent: a live unit keeps playing.
 - The meters of a live unit do not move: the meter format is not decoded.
 
 ## What it covers

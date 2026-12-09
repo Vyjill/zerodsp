@@ -121,6 +121,21 @@ await step('the EQ of a live unit marks the bands it holds back', async () => {
   await tick();
 });
 
+await step('standby says whether the outputs are silent: a live unit keeps playing', async () => {
+  const banner = () => $$('button.pill.warn').find(b => text(b).startsWith('Standby'));
+  for (const [unit, said] of [[2, /in ZeroDSP only: the unit still plays/], [0, /outputs are silent/]]) {
+    units()[unit].click();
+    await tick();
+    $('button.standby').click();
+    await tick();
+    assert.equal(banner().hidden, false);
+    assert.match(text(banner()), said);
+    banner().click();
+    await tick();
+    assert.equal(banner().hidden, true);
+  }
+});
+
 await step('connecting needs the Tauri app', async () => {
   $$('.icon-btn').find(b => b.attributes.title?.startsWith('Connect')).click();
   await tick();
@@ -306,6 +321,21 @@ await step('the info button hides the window until Back or Esc; no shortcut reac
     assert.ok(subtab(label).classList.contains('current'), label);
   }
   assert.equal($('.licenses').innerHTML, NOTICES);
+  subtab('Quickstart').click();
+  await tick();
+  assert.ok($('#info').querySelectorAll('h3').length >= 5, 'the quickstart has its steps');
+  subtab('Manual').click();
+  await tick();
+  const entries = $('nav.doc-contents').querySelectorAll('button');
+  const sections = $$('section.doc-section');
+  assert.equal(entries.length, sections.length);
+  entries.forEach((entry, i) => {
+    entry.click();
+    assert.ok(sections[i].scrolledIntoView, text(entry));
+    assert.equal(text(sections[i].children[0]), text(entry));
+  });
+  subtab('Licenses').click();
+  await tick();
   document.body.dispatch('keydown', { key: 'm' });
   await tick();
   inInfo().find(b => text(b) === 'Back').click();

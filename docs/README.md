@@ -10,6 +10,8 @@ The [documentation site](https://vyjill.github.io/zerodsp/) summarizes these pag
 |:--|:--|
 | What do the bytes on TCP port 50675 mean? | [wire-format.md](wire-format.md) |
 | How do I run a capture experiment? | [wire-format.md](wire-format.md#how-to-run-a-capture-experiment) |
+| How do I check libzerodsp against what ALLControl sends? | [research/conformance/README.md](../research/conformance/README.md) |
+| How do I use the GUI? | Its Info button: Quickstart and Manual. Developers: [gui/README.md](../gui/README.md). |
 | What is in `research/`? | [wire-format.md](wire-format.md#where-things-are-in-the-folder) |
 | How do the library, the CLI and the GUI fit together, and why? | [architecture.md](architecture.md) |
 | What must I check on a unit before writing to it? | [architecture.md](architecture.md#what-to-check-on-a-unit-before-writing-to-it) |
@@ -23,7 +25,7 @@ The [documentation site](https://vyjill.github.io/zerodsp/) summarizes these pag
 |:--|:--|:--|
 | `wire-format.md` | Framing, value encodings, addressing, capture how-to, evidence, glossary | Developer decoding traffic; operator running a capture |
 | `wire-format.yaml` | Title page, table of contents and fonts of the PDF | Whoever restyles the PDF |
-| `figures/` | ALLControl screenshots shown in `wire-format.md` | Anyone reading `wire-format.md` |
+| `figures/` | Screenshots of ALLControl, the GUI and the conformance tool | Readers of the pages that show them |
 | `architecture.md` | Parts of the library, the link, the CLI and the GUI; design choices; unit checks | Developer extending the tools |
 | `protocol-contract.md` | What the Rust API of `zerodsp-protocol` promises | Developer calling the library |
 | `protocol-ffi.md` | What the C ABI adds: names, memory rules, linking, versions | C, C++ and Python callers |

@@ -54,7 +54,10 @@ zerodsp/
 ├── simulator/              zerodsp-sim: a unit on TCP, on the zerodsp Python package; see simulator/README.md
 │   ├── zerodsp_sim/        core.py state and replies, server.py TCP, ui.py window, headless.py log
 │   └── tests/              core, server, window; zerodsp set and poll against --headless
-└── gui/                    own workspace; depends on protocol and link by path; see gui/README.md
+├── gui/                    own workspace; depends on protocol and link by path; see gui/README.md
+├── research/               captures, capture scripts, analyzers; see docs/wire-format.md
+│   └── conformance/        checks libzerodsp against ALLControl; see its README.md
+└── tools/                  sensitive.py private-data check, package.sh release files
 ```
 
 ## Build a frame from Rust

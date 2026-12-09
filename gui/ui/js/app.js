@@ -7,6 +7,7 @@
  */
 import { call, isTauri } from './backend.js';
 import { h, icon } from './dom.js';
+import { SHORTCUTS } from './guide.js';
 import { buildInfo } from './info.js';
 import { channelLabel, errorText, getAt } from './util.js';
 import { ask } from './widgets.js';
@@ -26,19 +27,6 @@ const PAGES = [
   { id: 'device', label: 'Unit', icon: 'device', build: device },
 ];
 const CHANNELS = ['inputs', 'outputs'].flatMap(bus => [0, 1, 2, 3].map(index => ({ bus, index })));
-const SHORTCUTS = [
-  ['Ctrl+Z, Ctrl+Shift+Z', 'Undo, redo'],
-  ['Alt+1 … Alt+6', 'Switch page'],
-  ['[ and ]', 'Previous or next channel'],
-  ['M', 'Mute or unmute the channel (channel page)'],
-  ['Ctrl+C, Ctrl+V', 'Copy or paste a whole channel (channel page)'],
-  ['Drag a value', 'Change it; 300 px sweep the whole range'],
-  ['Wheel, ↑ ↓', 'One step'],
-  ['Shift, Ctrl', '10× finer, 10× coarser'],
-  ['Click, then type', 'Enter a value: “-6”, “1.2k”'],
-  ['Double-click', 'Back to the default'],
-  ['EQ graph', 'Drag a point: frequency and gain. Wheel: Q'],
-];
 const STORE_KEY = 'zerodsp-mock-ui';
 const METER_MS = 80;
 /** Refresh period of the link state of live units. */
@@ -340,10 +328,13 @@ function tabBar(ctx) {
     });
     return tab;
   });
+  const said = h('span', {});
   const asleep = h('button', { class: 'pill warn', type: 'button', title: 'Wake the unit', onclick: () => ctx.set('/settings/standby', false) },
-    icon('power', 14), ' Standby: outputs are silent. Wake');
+    icon('power', 14), said);
   ctx.on(v => {
     asleep.hidden = !v.device.settings.standby;
+    // No standby command is known: a live unit keeps playing.
+    said.textContent = v.link ? ' Standby, in ZeroDSP only: the unit still plays. Wake' : ' Standby: outputs are silent. Wake';
   });
   return [...tabs, h('div', { class: 'spacer' }), asleep];
 }

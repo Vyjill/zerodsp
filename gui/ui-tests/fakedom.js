@@ -86,6 +86,7 @@ class FakeNode {
   *walk() { for (const c of this.children) if (!(c instanceof FakeText)) { yield c; yield* c.walk(); } }
   querySelectorAll(selector) { return [...this.walk()].filter(n => n.matches(selector)); }
   querySelector(selector) { return this.querySelectorAll(selector)[0] ?? null; }
+  scrollIntoView() { this.scrolledIntoView = true; }
 }
 
 class FakeText extends FakeNode {

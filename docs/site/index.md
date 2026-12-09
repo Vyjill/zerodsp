@@ -93,6 +93,8 @@ Run a capture, read the evidence, pick the next experiment.
 | How do I test the CLI or the GUI without a unit? | [Simulator](simulator.md) |
 | How do I connect the GUI to a unit? | [GUI](gui.md#connect-to-a-unit) |
 | How do I run a capture experiment? | [Research](research/index.md) |
+| How do I check libzerodsp against ALLControl? | [Research](research/index.md#pick-a-live-script) |
+| How do I use the GUI at a unit? | Its Info button: Quickstart and Manual |
 | What is still unknown? | [Unknowns](research/unknowns.md) |
 | What does a term mean? | [Glossary](reference/glossary.md) |
 

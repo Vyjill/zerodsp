@@ -219,6 +219,17 @@ select.menu { height: 30px; }
 .doc { max-width: 880px; }
 .doc h2 { font-size: 18px; margin-bottom: 12px; }
 .doc p { margin: 0 0 10px; }
+.doc h3 { font-size: 15px; margin: 22px 0 8px; }
+.doc ul, .doc ol { margin: 0 0 10px; padding-left: 22px; }
+.doc li { margin: 3px 0; }
+.doc kbd { padding: 0 5px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--panel-2); font: 12px ui-monospace, monospace; white-space: nowrap; }
+.doc-warn { padding: 8px 12px; border-left: 3px solid var(--warn); border-radius: var(--radius); background: var(--warn-bg); }
+.doc-table { width: 100%; margin: 0 0 12px; border-collapse: collapse; }
+.doc-table th, .doc-table td { padding: 5px 12px 5px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.doc-table th { color: var(--dim); font-weight: 600; }
+.doc-contents { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 6px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.doc-contents button.link:hover { color: var(--text); }
+.doc-section { scroll-margin-top: 8px; }
 .licenses { margin-top: 16px; }
 .licenses-overview { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
 .license { border-top: 1px solid var(--line); padding: 8px 0; }

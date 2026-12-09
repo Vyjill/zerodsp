@@ -46,8 +46,8 @@ zerodsp/
 │   └── tests/cli.rs        the binary against a fake unit
 ├── simulator/              zerodsp-sim: a unit on TCP, on the Python package zerodsp
 ├── gui/                    own workspace: core/, src-tauri/, ui/, ui-tests/
-├── research/               captures, scripts, reports
-└── tools/sensitive.py      private-data check
+├── research/               captures, scripts, reports, conformance tool
+└── tools/                  sensitive.py private-data check, package.sh release files
 ```
 
 ## Why the code is split this way

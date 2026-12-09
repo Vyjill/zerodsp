@@ -70,6 +70,7 @@ Or click **+** next to Units, then type the address: `192.168.1.50`, a name, or 
 - The EQ card marks each held-back band with a yellow dot, and says so under the band table.
 - Undo, redo, paste, reset, import and preset recall send what they changed, like any edit.
 - Switching on a 1/2 link sends the link, then each field the partner copied.
+- Standby is not sent either: a live unit keeps playing. The tab bar says so while standby is on.
 - The meters of a live unit do not move: the meter format is not decoded.
 - No reply within `REPLY_TIMEOUT`: the frame counts as unanswered, and the next one goes anyway. The unit may or may not have applied it.
 
@@ -106,9 +107,15 @@ make lint   # clippy on the model, syntax check of every JS module
 
 Left out: the "generic RMS compressor" (hold, makeup gain). Only the ALLControl manual describes it; the ADMARK screenshots do not show it.
 
-## Where the Licenses tab comes from
+## Where the Info view's content comes from
 
 The info button, right of the top bar, replaces the window with Quickstart, Manual and Licenses. Back or Esc returns.
+
+- Quickstart and Manual are for the person at the unit. Their text is in `ui/js/guide.js`, as blocks of plain text.
+- They name the pages' buttons and say what reaches a unit. Change them with the pages, and with "What reaches the unit" above.
+- The Manual's shortcut table and the `?` dialog share `SHORTCUTS`, in the same file.
+
+The Licenses tab:
 
 - `make licenses` writes `ui/licenses.html` with cargo-about, from `Cargo.lock`, `about.hbs` and `../about.toml`. `make run` and `make release` run it first.
 - Tauri embeds `ui/` at compile time, so the notices are inside the binary. The file is gitignored.
@@ -125,7 +132,7 @@ The info button, right of the top bar, replaces the window with Quickstart, Manu
 - **REW filters.** The EQ card's "REW…" menu pastes a filter table copied from REW into the PEQ, or loads and saves one as a `.txt` file. See "How REW filters map to the PEQ".
 - **Fewer dialogs.** Undo replaces confirmations. Confirmations remain for clearing a preset and for overwriting a program that no preset holds.
 - **Keyboard.** Alt+1…6 pages, `[` `]` channels, `M` mute, Ctrl+C/V channels. Press `?` for the list.
-- The app remembers the page, channel, channel tab and display units between runs.
+- The app remembers the page, channel, channel tab and display units between runs. Nothing else: programs, presets and live units are lost when it closes.
 
 ## How REW filters map to the PEQ
 
@@ -194,7 +201,8 @@ The link thread (`core/src/link.rs`) does the same for frames:
 | `src-tauri/` | `zerodsp-gui`: Tauri shell, one command per session method |
 | `ui/js/app.js` | Window chrome, edit queue, shortcuts, meter and link polling, the connect dialog |
 | `ui/js/pages/` | One module per page |
-| `ui/js/info.js` | Info view: quickstart, manual, licenses |
+| `ui/js/info.js` | Info view: its tabs, and the Licenses tab |
+| `ui/js/guide.js` | Quickstart and Manual text, and the shortcut list |
 | `ui/js/widgets.js` | Bound controls: number field, fader, meter, toggle, drop-down |
 | `ui/js/eq.js`, `graph.js` | Filter responses and the canvas graph |
 | `ui/js/rew.js` | REW filter tables to and from the PEQ |

@@ -1,14 +1,16 @@
 /**
  * Info view: quickstart, manual, and the licenses of the code built into the app.
  *
+ * The Quickstart and Manual text is in `guide.js`.
  * It replaces the whole window until Back or Esc. The licenses come from `licenses.html`:
  * `make -C gui licenses` generates it from Cargo.lock, and Tauri embeds it at compile time.
  */
 import { appVersion, isTauri } from './backend.js';
 import { h, icon } from './dom.js';
+import { manual, quickstart } from './guide.js';
 
 const TABS = [['quickstart', 'Quickstart'], ['manual', 'Manual'], ['licenses', 'Licenses']];
-const CONTENT = { quickstart, manual, licenses };
+const CONTENT = { quickstart: () => doc(quickstart()), manual: () => doc(manual()), licenses };
 
 /** Tab shown when the view opens: the last one picked. */
 let shown = 'quickstart';
@@ -45,14 +47,6 @@ export function buildInfo(onBack) {
 }
 
 const doc = (...children) => h('article', { class: 'doc' }, ...children);
-
-function quickstart() {
-  return doc(h('h2', {}, 'Quickstart'), h('p', { class: 'dim' }, 'Not written yet.'));
-}
-
-function manual() {
-  return doc(h('h2', {}, 'Manual'), h('p', { class: 'dim' }, 'Not written yet.'));
-}
 
 function licenses() {
   const list = h('div', { class: 'licenses' }, h('p', { class: 'dim' }, 'Loading…'));

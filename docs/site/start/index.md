@@ -7,13 +7,13 @@ For a developer opening the project for the first time. It says where things are
 | Folder | Holds |
 |:--|:--|
 | `docs/` | Protocol reference, architecture, library contract, original notes, this site |
-| `research/` | Capture scripts, captures, analysis reports: the evidence behind `docs/` |
+| `research/` | Capture scripts, the conformance tool, captures, analysis reports: the evidence behind `docs/` |
 | `protocol/` | Frame library `zerodsp-protocol`: Rust API and C ABI |
 | `link/` | TCP link `zerodsp-link`, shared by the CLI and the GUI |
 | `cli/` | Command-line tool `zerodsp` |
 | `gui/` | Desktop GUI: mock units, and live units by address |
 | `simulator/` | A simulated unit on TCP, to test the CLI and the GUI without one |
-| `tools/` | `sensitive.py`: finds and hides private data |
+| `tools/` | `sensitive.py` finds and hides private data. `package.sh` builds the release files. |
 
 File by file: [Architecture](architecture.md#where-does-each-file-go).
 
@@ -21,7 +21,7 @@ File by file: [Architecture](architecture.md#where-does-each-file-go).
 
 ```sh
 make          # list the targets
-make test     # tests of protocol, link, cli, gui and simulator
+make test     # tests of protocol, link, cli, gui, simulator and the conformance tool
 make lint     # clippy, formatting, JavaScript syntax
 make build    # libzerodsp, zerodsp and the GUI, release
 make install  # library, header, zerodsp.pc and zerodsp under DESTDIR/PREFIX
@@ -31,6 +31,7 @@ make sim      # the simulator window on 127.0.0.1:50675
 
 - Needs Rust 1.85 or later, a C compiler, Node for the GUI tests, and Python 3.10+ for the simulator. Its window also needs Tkinter.
 - The GUI needs the WebKitGTK libraries: see [GUI](../gui.md#run-the-app).
+- Building the GUI, and checking the CLI's license notices, needs cargo-about: `cargo install cargo-about --version 0.9.3 --features cli --locked`.
 - Each folder has its own Makefile: `make -C protocol`, `make -C link`, `make -C cli`, `make -C gui`, `make -C simulator`.
 
 ## Build the docs

@@ -85,7 +85,7 @@ async function renamePreset(ctx, slot) {
 async function clearPreset(ctx, slot) {
   const ok = await ctx.ask({
     title: `Clear preset ${slot + 1}?`,
-    body: `“${ctx.view.presets[slot]}” is erased from the unit. Undo cannot bring a preset back.`,
+    body: `“${ctx.view.presets[slot]}” is erased. Undo cannot bring a preset back.`,
     ok: 'Clear',
     danger: true,
   });
