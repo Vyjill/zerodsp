@@ -9,6 +9,7 @@ Every finding comes from passive captures. No script in this project sends anyth
 | Path | Holds |
 |:--|:--|
 | `research/experiments/` | Live capture scripts, GUI inventory, experiment plans |
+| `research/conformance/` | Checks libzerodsp against ALLControl, one action at a time |
 | `research/scripts/` | Offline analyzers |
 | `research/captures/` | `.pcap`, `.session.json`, mapper `.progress.json` and `.mapping.json` |
 | `research/reports/` | `.report.txt` and `.analysis.json`, one pair per capture |
@@ -45,6 +46,7 @@ All live scripts take `--iface`, `--model {AD42,AD442}` and `--target-ip`. All r
 | `zerodsp_output_delay_probe.py` | 1, 2, 0 ms on outputs 1–4 |
 | `zerodsp_output_link_probe.py` | Output 1/2 delay, unlinked then linked |
 | `zerodsp_inventory_mapper.py` | Any inventory parameter, from a group or a plan file |
+| `research/conformance/` | Window that asks for each ALLControl action of a plan, decodes its frames live with libzerodsp, and checks them. Its options differ: see {repo}`research/conformance/README.md`. |
 
 ```bash
 py zerodsp_inventory_mapper.py --list-parameters

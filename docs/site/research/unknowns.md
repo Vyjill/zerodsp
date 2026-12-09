@@ -16,6 +16,7 @@ For choosing the next experiment. It lists the open questions, ordered by value 
 | Inputs 3–4 selectors | Change one gain on each. Prediction: `79`, `78`. |
 | Reply contents | Correlate reply bytes with GUI readback. |
 | Ranges, steps and rounding | Sweep the endpoints of each field. |
+| How ALLControl finds units; the announcement's last 20 bytes | The Discovery actions of the conformance tool. |
 
 ## What was never captured
 

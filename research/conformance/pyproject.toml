@@ -1,0 +1,25 @@
+# Guided capture of ALLControl, action by action. Needs the zerodsp and zerodsp-sim packages of this
+# repository, which are not on PyPI: `uv run zerodsp-conformance` installs them from their folders. See README.md.
+
+[project]
+name = "zerodsp-conformance"
+version = "0.1.0"
+description = "Asks for each ALLControl action in turn, captures and decodes its frames, and saves the run"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT-0"
+dependencies = ["zerodsp", "zerodsp-sim", "scapy>=2.5", "pillow>=10"]
+
+[project.scripts]
+zerodsp-conformance = "zerodsp_conformance.__main__:main"
+
+[tool.uv.sources]
+zerodsp = { path = "../../protocol/python", editable = true }
+zerodsp-sim = { path = "../../simulator", editable = true }
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["zerodsp_conformance"]

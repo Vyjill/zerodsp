@@ -16,12 +16,13 @@ build: ## Build libzerodsp, the zerodsp CLI and the GUI, release
 	$(MAKE) -C cli build
 	$(MAKE) -C gui release
 
-test: ## Run the tests of protocol, link, cli, gui and simulator
+test: ## Run the tests of protocol, link, cli, gui, simulator and the conformance tool
 	$(MAKE) -C protocol test
 	$(MAKE) -C link test
 	$(MAKE) -C cli test
 	$(MAKE) -C gui test
 	$(MAKE) -C simulator test
+	$(MAKE) -C research/conformance test
 
 lint: ## Run clippy and check formatting; syntax-check the GUI's JavaScript
 	$(MAKE) -C protocol lint

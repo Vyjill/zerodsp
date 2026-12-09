@@ -27,7 +27,7 @@ The project decodes how the OEM GUI (ALLControl) talks to ADMARK AD42 and AD442 
 | Folder | Holds | Status |
 |:--|:--|:--|
 | [`docs/`](docs/README.md) | Protocol reference, architecture, library contract, original notes, the documentation site | Start here |
-| `research/` | Capture scripts, captures, analysis reports: the evidence behind `docs/` | Ongoing: more controls to capture |
+| `research/` | Capture scripts, the [conformance tool](research/conformance/README.md), captures, analysis reports: the evidence behind `docs/` | Ongoing: more controls to capture |
 | [`protocol/`](protocol/README.md) | Frame library `zerodsp-protocol`: Rust API and C ABI | Tested against captures only |
 | [`link/`](link/README.md) | TCP link `zerodsp-link`: sends a frame, waits for its reply. Shared by the CLI and the GUI. | Tested against a fake unit and the simulator only |
 | [`cli/`](cli/README.md) | Command-line tool `zerodsp` | Tested against a fake unit and the simulator only |
@@ -40,7 +40,7 @@ How to run a capture and what each run writes: [docs/wire-format.md](docs/wire-f
 
 ```sh
 make          # list the targets
-make test     # tests of protocol, link, cli, gui and simulator
+make test     # tests of protocol, link, cli, gui, simulator and the conformance tool
 make build    # libzerodsp, zerodsp and the GUI, release
 make docs     # docs/wire-format.pdf
 make site     # documentation site, docs/site/_build/html

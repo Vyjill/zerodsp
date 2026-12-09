@@ -13,3 +13,6 @@ dsp_analysis/
 !/reports/*.report.txt
 !/reports/*.analysis.json
 !/captures/*.mapping.json
+# Conformance runs hold the PC's address, perhaps a password, and desktop screenshots. uv makes the venv.
+/conformance/runs/
+/conformance/.venv/

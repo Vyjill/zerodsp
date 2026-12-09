@@ -97,6 +97,7 @@ From `130720`, 142 s, 18,782 frames:
 - Each unit received about 16.2 polls per second, median gap 61 ms.
 - TCP streams had no sequence gaps.
 - The GUI keeps one TCP connection per unit. Source ports change between GUI sessions.
+- Each unit broadcasts a 42-byte UDP announcement about once a second, to `255.255.255.255:50774`: `DDB30`, its MAC in ASCII, then 20 constant bytes. All 12 captures with unit traffic hold it. It is probably how ALLControl finds units.
 
 ## Where the source notes disagree with the folder
 

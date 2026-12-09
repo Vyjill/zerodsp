@@ -20,6 +20,7 @@ For a developer who must decode or log ADMARK AD42/AD442 control traffic, and fo
 | Channel selector | Inputs 1–2, outputs 1–4 | [Addressing](#how-channels-bands-and-links-are-addressed) |
 | EQ band selector | Bands 1, 2, 10 | [Addressing](#how-channels-bands-and-links-are-addressed) |
 | Output 1/2 link | Partial | [Addressing](#how-channels-bands-and-links-are-addressed) |
+| Unit announcement, UDP port 50774 | MAC only | [Network](#network) |
 | HPF/LPF, limiter, compressor, routing, FIR, presets, input EQ | Not captured | [Unknowns](#what-is-still-unknown) |
 
 ## Where things are in the folder
@@ -28,6 +29,7 @@ For a developer who must decode or log ADMARK AD42/AD442 control traffic, and fo
 |:---------------------------------------|:---------------------------------------------|
 | `docs/notes/` | Original findings notes; this document supersedes them |
 | `research/experiments/` | Live capture scripts, GUI inventory, experiment plans |
+| `research/conformance/` | Checks libzerodsp against ALLControl, one action at a time |
 | `research/scripts/` | Offline analyzers |
 | `research/captures/` | `.pcap`, `.session.json`, mapper `.progress.json` and `.mapping.json` |
 | `research/reports/` | `.report.txt` and `.analysis.json`, one pair per capture |
@@ -315,6 +317,7 @@ All live scripts take `--iface`, `--model {AD42,AD442}` and `--target-ip`. All r
 | `zerodsp_output_delay_probe.py` | 1, 2, 0 ms on outputs 1–4 |
 | `zerodsp_output_link_probe.py` | Output 1/2 delay, unlinked then linked |
 | `zerodsp_inventory_mapper.py` (v1.0) | Any inventory parameter, from a group or a plan file |
+| `research/conformance/` | Window that asks for each ALLControl action of a plan, decodes its frames live with libzerodsp, and checks them. Its options differ: see its [README](../research/conformance/README.md). |
 
 ```bash
 py zerodsp_inventory_mapper.py --list-parameters
@@ -387,6 +390,7 @@ For choosing the next experiment. Ordered by value for a decoder.
 | Inputs 3–4 selectors | Change one gain on each. Prediction: `79`, `78`. |
 | DSP → PC replies | Correlate reply bytes with GUI readback. |
 | Ranges, steps and rounding | Sweep endpoints of each field. |
+| How ALLControl finds units; the announcement's last 20 bytes | The Discovery actions of the conformance tool. |
 
 Never captured: HPF/LPF, limiter, band compressor (BLC), routing matrix, FIR, presets, input mute, input pair link.
 
@@ -579,6 +583,17 @@ From the first capture `130720`, 142 s, 18 782 frames:
 - Each DSP received about 16.2 polls per second, median gap 61 ms.
 - TCP streams had no sequence gaps.
 - The GUI keeps one TCP connection per DSP. Source ports change between GUI sessions.
+
+Each unit broadcasts a 42-byte UDP announcement about once a second, to `255.255.255.255:50774`. Checked on 2026-12-09 in the 12 captures that hold DSP traffic:
+
+```text
+AD442  from 169.254.247.227:1027   44 44 42 33 30 "b8:96:74:02:a1:58" 30 30 30 00 00 01 38 39 30 31 32 01 0a 33 01 0a 33 39 30 51
+AD42   from 169.254.107.75:1026    same, with "b8:96:74:02:d0:7d"
+```
+
+- It starts with `DDB30`, then the unit's MAC in ASCII at `[5:22]`.
+- Its 20 last bytes never changed, and are the same on both units. Their meaning is unknown.
+- It is probably how ALLControl finds units. Not proven: no capture starts ALLControl.
 
 # Where the source notes disagree with the folder
 
