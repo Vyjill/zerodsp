@@ -47,7 +47,13 @@ uv run zerodsp-conformance
 
 ## What the default plan covers
 
-115 actions, about an hour. `--write-plan plan.json` writes it, to edit; `--plan plan.json` runs the edited one. Expectations use the CLI's words: see `zerodsp help set`.
+163 actions, about two hours. `--write-plan plan.json` writes it, to edit; `--plan plan.json` runs the edited one. Expectations use the CLI's words: see `zerodsp help set`.
+
+- 91 actions check controls libzerodsp reads: they pass or fail.
+- The others record controls it does not read yet. Their frames show as not understood: that is the evidence sought.
+- A recording action changes one field to two known values, then back. The operator writes the previous value in the message: three points to model the encoding.
+- A second channel, band or input gives the selector bytes.
+- The plan never touches network settings, the PIN, passwords or firmware.
 
 | Group | Actions | What it settles |
 |:--|:--|:--|
@@ -59,8 +65,16 @@ uv run zerodsp-conformance
 | In 1 to Out 4 | Gain, mute, delay, polarity, the 5 fields of EQ band 1 | Every control libzerodsp reads, on every channel. Inputs 3–4, input mute and input EQ are new. |
 | EQ bands | Bands 2–10 of Out 1; every filter type | The band selectors of bands 3–9 |
 | Links | Pairs 1/2 and 3/4, a linked gain, a linked delay | The link frames; the 29-byte delay |
+| HPF and LPF | Enable, frequency, type of Out 1; HPF of Out 2 and In 1; HPF from the X-over view | The crossover frames; whether type and slope are one field |
+| Limiter | Threshold, release, attack of Out 1; threshold of Out 2 and In 1 | The limiter frames; whether ATT is editable |
+| Compressor | Every field of Out 1 band 1; band 2; Out 2; In 1; the BLC label | The 4-band compressor frames; whether inputs have one |
+| Routing | Out 1 mixer: In 1 level, In 2 to Mute; Out 2 mixer | The matrix frames; whether Mute is a level or a switch |
+| Channel settings | In 1 source, channel names, delay unit, Q/BW display | Which of them the unit stores |
+| FIR | Open, switch, apply unchanged on Out 1. AD442 only. | The FIR frames, coefficients included |
+| Unit | Every menu, unit name, standby, auto-standby, power-on preset, failover | The device settings frames; what the plan misses |
+| Meters | A tone into In 1; a tone above the limiter. Optional. | Which poll reply bytes carry levels and gain reduction |
 | Open questions | Delay 100 ms, EQ gain to 0 dB, value ranges | Items of [What is still unknown](../../docs/wire-format.md#what-is-still-unknown) |
-| End | Load the file saved first; log out | Puts the unit back as it was |
+| End | Load the file saved first; log out; close ALLControl | Puts the unit back as it was; how ALLControl leaves |
 
 ## How frames are read
 

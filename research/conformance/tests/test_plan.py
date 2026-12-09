@@ -55,7 +55,8 @@ class PlanTest(unittest.TestCase):
 
     def test_the_default_plan_covers_what_was_asked(self) -> None:
         groups = {a.group for a in default().actions}
-        for group in ("Discovery", "Access", "Files", "Presets", "EQ bands", "Links", "Open questions"):
+        for group in ("Discovery", "Access", "Files", "Presets", "EQ bands", "Links", "HPF and LPF", "Limiter",
+                      "Compressor", "Routing", "FIR", "Unit", "Open questions"):
             self.assertIn(group, groups)
         expected = [c for a in default().actions for c in a.commands()]
         for param in Param:
@@ -63,6 +64,11 @@ class PlanTest(unittest.TestCase):
                 if param is Param.POLARITY and ch < Channel.OUT1 or param is Param.LINK:
                     continue
                 self.assertTrue(any(c.param is param and c.channel is ch for c in expected), f"{param.name} {ch.name}")
+
+    def test_the_default_plan_is_ascii(self) -> None:
+        for a in default().actions:
+            for text in (a.title, a.instruction, a.caution):
+                self.assertTrue(text.isascii(), f"{a.id}: Tk's default font shows other characters as boxes")
 
     def test_a_plan_with_a_repeated_id_or_a_bad_expectation_is_refused(self) -> None:
         a = Action("x", "g", "t", "i")

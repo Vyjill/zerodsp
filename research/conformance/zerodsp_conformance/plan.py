@@ -163,12 +163,15 @@ def label(channel: Channel) -> str:
 
 
 def default() -> Plan:
-    """Returns the default plan: discovery, access, files, presets, then every control libzerodsp reads."""
+    """Returns the default plan: discovery, access, files, presets, every control libzerodsp reads, then the controls
+    it does not read yet: those actions only record their frames.
+    """
     unlink = Action("setup.unlink", "Before the controls", "Unlink every pair",
                     "Unlink inputs 1/2 and 3/4, and outputs 1/2 and 3/4. In the message, note which ones were linked.")
     actions = [*_setup(), *_discovery(), *_access(), *_files(), *_presets(), unlink]
     actions += [a for ch in Channel for a in _channel(ch)]
-    actions += [*_bands(), *_links(), *_open_questions(), *_end()]
+    actions += [*_bands(), *_links(), *_filters(), *_limiter(), *_compressor(), *_routing(), *_settings(), *_fir()]
+    actions += [*_unit(), *_meters(), *_open_questions(), *_end()]
     return Plan("default", tuple(actions))
 
 
@@ -233,16 +236,16 @@ def _presets() -> list[Action]:
         Action("preset.list", g, "Open the preset list",
                "Open the unit's preset list. In the message, write the active preset and a free slot."),
         Action("preset.save", g, "Save a preset in the free slot",
-               "Save the current settings as a preset in the free slot, named ACCEPT.", caution="This overwrites the slot."),
+               "Save the current settings as a preset in the free slot, named CONFORM.", caution="This overwrites the slot."),
         Action("preset.change", g, "Out 1 gain to -10 dB", "Set Out 1 gain to -10 dB.", ("out1 gain=-10",)),
-        Action("preset.load", g, "Recall preset ACCEPT",
-               "Recall preset ACCEPT. Out 1 gain should come back to its saved value.", caution=SAFE),
-        Action("preset.switch", g, "Recall another preset, then ACCEPT again",
-               "Recall any other preset, then recall ACCEPT again.",
+        Action("preset.load", g, "Recall preset CONFORM",
+               "Recall preset CONFORM. Out 1 gain should come back to its saved value.", caution=SAFE),
+        Action("preset.switch", g, "Recall another preset, then CONFORM again",
+               "Recall any other preset, then recall CONFORM again.",
                caution=f"The other preset changes every setting. {SAFE}"),
-        Action("preset.update", g, "Change preset ACCEPT",
-               "Set Out 1 gain to -12 dB, then save over preset ACCEPT.", ("out1 gain=-12",),
-               caution="This overwrites preset ACCEPT."),
+        Action("preset.update", g, "Change preset CONFORM",
+               "Set Out 1 gain to -12 dB, then save over preset CONFORM.", ("out1 gain=-12",),
+               caution="This overwrites preset CONFORM."),
     ]
 
 
@@ -314,6 +317,174 @@ def _links() -> list[Action]:
     ]
 
 
+def _values(id: str, group: str, what: str, first: str, second: str, note: str = "", caution: str = "") -> Action:
+    """Returns a recording action that sets `what` to `first`, then `second`, then back to its previous value.
+
+    The operator writes the previous value in the message: three known values to model the encoding from. `note`
+    ends the instruction. If `caution`, the window shows it in warning colour.
+    """
+    return Action(id, group, f"{what}: {first}, {second}, then back",
+                  f"Write the current {what} in the message. Set it to {first}, then {second}, "
+                  f"then type the previous value back. {note}".rstrip(), caution=caution)
+
+
+def _toggle(id: str, group: str, what: str, note: str = "", caution: str = "") -> Action:
+    """Returns a recording action that switches `what` twice, so it ends as it was. `note` and `caution` as `_values`."""
+    return Action(id, group, f"{what}: switch, then switch back",
+                  f"Write the state of {what} in the message. Switch it, then switch it back. {note}".rstrip(),
+                  caution=caution)
+
+
+def _options(id: str, group: str, what: str, note: str = "", caution: str = "") -> Action:
+    """Returns a recording action that selects every option of the menu `what`, then the one it had.
+
+    The operator lists the options in the message. `note` and `caution` as `_values`.
+    """
+    return Action(id, group, f"{what}: every option, then back",
+                  f"Open the {what} menu. Write every option in the message, in order. Select each in turn, "
+                  f"then the one it had at the start. {note}".rstrip(), caution=caution)
+
+
+def _filters() -> list[Action]:
+    g = "HPF and LPF"
+    tweeter = f"Turning off or lowering an HPF can destroy a tweeter. {SAFE}"
+    return [
+        _toggle("out1.hpf.enable", g, "Out 1 HPF", caution=tweeter),
+        _values("out1.hpf.freq", g, "Out 1 HPF frequency", "100 Hz", "200 Hz", caution=tweeter),
+        _options("out1.hpf.type", g, "Out 1 HPF type", "Settles whether family and slope are one field or two.",
+                 caution=tweeter),
+        _toggle("out1.lpf.enable", g, "Out 1 LPF"),
+        _values("out1.lpf.freq", g, "Out 1 LPF frequency", "5000 Hz", "10000 Hz"),
+        _options("out1.lpf.type", g, "Out 1 LPF type"),
+        _values("out2.hpf.freq", g, "Out 2 HPF frequency", "100 Hz", "200 Hz", "Gives the output selector.",
+                caution=tweeter),
+        _values("in1.hpf.freq", g, "In 1 HPF frequency", "100 Hz", "200 Hz", "Gives the input selector."),
+        Action("out1.hpf.xover", g, "Out 1 HPF frequency in the X-over view: 150 Hz, then back",
+               "Open the X-over view. Set Out 1 HPF frequency to 150 Hz there, then type the previous value back. "
+               "Its frames should look like those of out1.hpf.freq.", caution=tweeter),
+    ]
+
+
+def _limiter() -> list[Action]:
+    g = "Limiter"
+    protect = f"The limiter protects the speakers. {SAFE}"
+    return [
+        _values("out1.limiter.threshold", g, "Out 1 limiter threshold", "0 dBu", "-6 dBu", caution=protect),
+        _values("out1.limiter.release", g, "Out 1 limiter release", "10 ms", "50 ms", caution=protect),
+        Action("out1.limiter.attack", g, "Out 1 limiter attack: try to change it",
+               "Try to change the limiter ATT field. In the message, write whether it is editable and the values "
+               "tried. Set it back if it changed.", caution=protect),
+        _values("out2.limiter.threshold", g, "Out 2 limiter threshold", "0 dBu", "-6 dBu", "Gives the output selector.",
+                caution=protect),
+        _values("in1.limiter.threshold", g, "In 1 limiter threshold", "0 dBu", "-6 dBu", "Gives the input selector.",
+                caution=protect),
+    ]
+
+
+def _compressor() -> list[Action]:
+    g = "Compressor"
+    band = "Out 1 compressor band 1"
+    return [
+        Action("out1.comp.open", g, "Open the Out 1 compressor",
+               "Open the compressor of Out 1. Change nothing. In the message, write the number of bands, and any "
+               "control beyond enable, filter, frequency, Q, threshold, attack, release and ratio. A screenshot helps."),
+        _toggle("out1.comp.enable", g, band),
+        _options("out1.comp.filter", g, f"{band} filter"),
+        _values("out1.comp.freq", g, f"{band} frequency", "1000 Hz", "2000 Hz"),
+        _values("out1.comp.q", g, f"{band} Q", "1", "2"),
+        _values("out1.comp.threshold", g, f"{band} threshold", "0 dBu", "-10 dBu"),
+        _values("out1.comp.attack", g, f"{band} attack", "10 ms", "20 ms"),
+        _values("out1.comp.release", g, f"{band} release", "100 ms", "200 ms"),
+        _values("out1.comp.ratio", g, f"{band} ratio", "2", "4"),
+        _values("out1.comp.band2", g, "Out 1 compressor band 2 threshold", "0 dBu", "-10 dBu", "Gives the band selector."),
+        Action("out1.comp.blc", g, "Click the BLC label twice",
+               "Click BLC at the top left of the compressor, then click it again. In the message, write whether it "
+               "switches anything."),
+        _values("out2.comp.threshold", g, "Out 2 compressor band 1 threshold", "0 dBu", "-10 dBu",
+                "Gives the output selector."),
+        _values("in1.comp.threshold", g, "In 1 compressor band 1 threshold", "0 dBu", "-10 dBu",
+                "Gives the input selector. If In 1 has no compressor, write so and skip."),
+    ]
+
+
+def _routing() -> list[Action]:
+    g = "Routing"
+    return [
+        Action("out1.route.read", g, "Read the Out 1 mixer",
+               "Open Out 1. In the message, write the levels of its 4 mixer faders, In 1 to In 4. Change nothing."),
+        _values("out1.route.in1", g, "Out 1 mixer In 1 level", "-10 dB", "-20 dB", caution=SAFE),
+        Action("out1.route.mute", g, "Out 1 mixer In 2: -20 dB, Mute, then back",
+               "Set the In 2 fader of Out 1 to -20 dB, then to its lowest, Mute. Then type its previous level back. "
+               "Settles whether Mute is a level or a switch.", caution=SAFE),
+        _values("out2.route.in1", g, "Out 2 mixer In 1 level", "-10 dB", "-20 dB", "Gives the output selector.",
+                caution=SAFE),
+    ]
+
+
+def _settings() -> list[Action]:
+    g = "Channel settings"
+    return [
+        _options("in1.source", g, "In 1 source", "With one source only, write it and click Done.", caution=SAFE),
+        Action("in1.name", g, "Rename In 1 to TEST, then back",
+               "Write the name of In 1 in the message. Rename it TEST, then type its name back. "
+               "Skip if names cannot be edited."),
+        Action("out1.name", g, "Rename Out 1 to TEST, then back",
+               "Write the name of Out 1 in the message. Rename it TEST, then type its name back. "
+               "Skip if names cannot be edited."),
+        Action("ui.delay.unit", g, "Delay unit: another one, then ms",
+               "Switch the delay unit from ms to another unit, then back to ms. Shows whether the unit stores it."),
+        Action("ui.eq.qbw", g, "EQ Q/BW header: switch, then switch back",
+               "Click the Q/BW header of the EQ table, then click it again. Shows whether the unit stores it."),
+    ]
+
+
+def _fir() -> list[Action]:
+    g = "FIR"
+    skip = "Skip on a unit without FIR, such as the AD42."
+    return [
+        Action("out1.fir.open", g, "Open the Out 1 FIR",
+               f"Open the FIR controls of Out 1. Change nothing. In the message, write what each field shows. {skip}"),
+        Action("out1.fir.enable", g, "Out 1 FIR: switch, then switch back",
+               f"If the FIR has an on/off switch, switch it, then switch it back. {skip}", caution=SAFE),
+        Action("out1.fir.apply", g, "Apply the Out 1 FIR unchanged",
+               f"Change no FIR setting. Click APPLY: it should send the current coefficients again. {skip}",
+               caution=f"Change no FIR setting. {SAFE}"),
+    ]
+
+
+def _unit() -> list[Action]:
+    g = "Unit"
+    return [
+        Action("unit.menus", g, "Open every menu, change nothing",
+               "Open each menu and settings page of ALLControl in turn. Change nothing. In the message, list what this "
+               "plan does not cover. Screenshots help.",
+               caution="Never change network settings, the PIN, a password or the firmware."),
+        Action("unit.name", g, "Rename the unit to TEST, then back",
+               "Write the unit's name in the message. Rename it TEST, then type its name back."),
+        Action("unit.standby", g, "Standby, then wake the unit",
+               "Put the unit in standby. Wait 5 s. Wake it up.", caution=SAFE),
+        _toggle("unit.autostandby", g, "Auto-standby", "Skip if absent."),
+        Action("unit.poweron", g, "Power-on preset: CONFORM, then back",
+               "Write the power-on preset in the message. Set it to preset CONFORM, then back to the previous one.",
+               caution="The unit starts on this preset: set it back."),
+        _toggle("unit.failover", g, "AES/analog failover", "Skip if absent.", caution=SAFE),
+    ]
+
+
+def _meters() -> list[Action]:
+    g = "Meters"
+    tone = f"{SAFE} Skip without a signal generator."
+    return [
+        Action("meters.tone", g, "Tone into In 1 for 30 s",
+               "Make sure Out 1 takes In 1 in its mixer. Feed a steady 1 kHz tone into In 1. Wait 30 s, then stop it. "
+               "In the message, write its level and what the In 1 and Out 1 meters showed. Poll replies may carry them.",
+               caution=tone, wait_s=30),
+        Action("meters.limit", g, "Tone above the Out 1 limiter for 10 s",
+               "Feed the tone into In 1, loud enough for the Out 1 limiter to show gain reduction. Wait 10 s, then stop "
+               "it. In the message, write the gain reduction shown.", caution=tone, wait_s=10),
+    ]
+
+
 def _open_questions() -> list[Action]:
     """Returns the tests of docs/wire-format.md, "What is still unknown", that need ALLControl."""
     g = "Open questions"
@@ -342,4 +513,5 @@ def _end() -> list[Action]:
         Action("end.restore", g, "Restore the settings from the file",
                "Load conformance-before into the unit, to undo every change of this run.", caution=SAFE),
         Action("end.logout", g, "Log out of administrator mode", "Go back to user level."),
+        Action("end.close", g, "Close ALLControl", "Close ALLControl. Records how it leaves the units."),
     ]

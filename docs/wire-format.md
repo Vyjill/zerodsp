@@ -392,7 +392,7 @@ For choosing the next experiment. Ordered by value for a decoder.
 | Ranges, steps and rounding | Sweep endpoints of each field. |
 | How ALLControl finds units; the announcement's last 20 bytes | The Discovery actions of the conformance tool. |
 
-Never captured: HPF/LPF, limiter, band compressor (BLC), routing matrix, FIR, presets, input mute, input pair link.
+Never captured: HPF/LPF, limiter, band compressor (BLC), routing matrix, FIR, presets, input mute, input pair link. The [conformance tool](../research/conformance/README.md#what-the-default-plan-covers)'s default plan records each of them.
 
 From the GUI inventory, still to check in the GUI itself:
 

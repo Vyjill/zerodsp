@@ -20,7 +20,7 @@ For choosing the next experiment. It lists the open questions, ordered by value 
 
 ## What was never captured
 
-HPF/LPF, limiter, band compressor (BLC), routing matrix, FIR, presets, input mute, input pair link.
+HPF/LPF, limiter, band compressor (BLC), routing matrix, FIR, presets, input mute, input pair link. The conformance tool's default plan records each of them: see {repo}`research/conformance/README.md`.
 
 ## What to check in the GUI itself
 
