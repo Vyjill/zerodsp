@@ -1,0 +1,7 @@
+<p class="licenses-overview">{{#each overview}}<span class="pill">{{name}}: {{count}}</span> {{/each}}</p>
+{{#each licenses}}
+<details class="license">
+<summary><b>{{name}}</b> <span class="dim">{{#each used_by}}{{crate.name}} {{crate.version}}{{#unless @last}}, {{/unless}}{{/each}}</span></summary>
+<pre>{{text}}</pre>
+</details>
+{{/each}}

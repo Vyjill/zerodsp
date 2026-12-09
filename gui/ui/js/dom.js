@@ -48,6 +48,8 @@ const ICONS = {
   save: 'M12 3v12M7 10l5 5 5-5M4 21h16',
   open: 'M12 21V9M7 14l5-5 5 5M4 3h16',
   help: 'M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20',
+  info: 'M12 16v-5M12 8h.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20',
+  back: 'M19 12H5M12 19l-7-7 7-7',
 };
 
 /** Returns the SVG icon `name` at `size` pixels. It takes the text colour. */

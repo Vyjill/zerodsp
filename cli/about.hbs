@@ -1,0 +1,12 @@
+Third-party licenses of zerodsp, the ZeroDSP command-line tool.
+
+zerodsp itself is MIT-0 and asks for nothing. It contains the crates below.
+Their licenses ask for their text to ship with every copy.
+{{#each licenses}}
+
+================================================================================
+{{name}}, used by {{#each used_by}}{{crate.name}}{{#unless @last}}, {{/unless}}{{/each}}
+================================================================================
+
+{{{text}}}
+{{/each}}

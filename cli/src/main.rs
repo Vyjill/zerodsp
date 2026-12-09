@@ -4,7 +4,7 @@ mod args;
 mod help;
 
 use std::fmt;
-use std::io;
+use std::io::{self, Write};
 use std::iter;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -16,6 +16,9 @@ use zerodsp::{Command, Frame, Seq};
 use zerodsp_link::{Answer, Link};
 
 use args::{Allow, spaced};
+
+/// Notices of the third-party crates built into the binary. `make licenses` regenerates the file.
+const LICENSES: &str = include_str!("../THIRD_PARTY_LICENSES.txt");
 
 #[derive(Parser)]
 #[command(
@@ -76,6 +79,8 @@ enum Cmd {
         #[arg(short, long, value_name = "MS", default_value_t = 60)]
         interval: u64,
     },
+    /// Print the licenses of the third-party code built into zerodsp
+    Licenses,
 }
 
 /// Why a run failed. Each variant is one exit code: see README.md, "What the exit code means".
@@ -138,6 +143,11 @@ fn run(cli: &Cli) -> Result<(), Failure> {
         }
         Cmd::Decode { hex } => decode(hex),
         Cmd::Poll { count, interval } => poll(cli, *count, Duration::from_millis(*interval)),
+        Cmd::Licenses => {
+            // A reader that quits early, such as head, closes the pipe: not a failure.
+            let _ = io::stdout().write_all(LICENSES.as_bytes());
+            Ok(())
+        }
     }
 }
 

@@ -7,6 +7,7 @@
  */
 import { call, isTauri } from './backend.js';
 import { h, icon } from './dom.js';
+import { buildInfo } from './info.js';
 import { channelLabel, errorText, getAt } from './util.js';
 import { ask } from './widgets.js';
 import channel from './pages/channel.js';
@@ -300,6 +301,7 @@ function topBar(ctx) {
   const identify = iconButton('blink', 'Identify: blink the front panel', () => enqueue({ op: 'identify' }));
   const standby = iconButton('power', '', () => ctx.set('/settings/standby', !ctx.value('/settings/standby')));
   standby.classList.add('standby');
+  const info = iconButton('info', 'Info: quickstart, manual, licenses', openInfo);
   ctx.on(v => {
     const { info, settings } = v.device;
     name.textContent = settings.unit_name;
@@ -324,6 +326,7 @@ function topBar(ctx) {
     h('div', { class: 'btn-group' }, undo, redo),
     identify,
     standby,
+    info,
   ];
 }
 
@@ -407,8 +410,29 @@ function showShortcuts() {
   dialog.showModal();
 }
 
+// Info: replaces the whole window until Back or Esc. The units' pages keep their state behind it.
+
+function openInfo() {
+  if ($('info')) return;
+  $('app').hidden = true;
+  document.body.append(buildInfo(closeInfo));
+}
+
+function closeInfo() {
+  $('info')?.remove();
+  $('app').hidden = false;
+}
+
 function onKey(e) {
   if (document.querySelector('dialog[open]')) return;
+  if ($('info')) {
+    // No shortcut reaches the hidden pages: M would mute a channel out of sight.
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeInfo();
+    }
+    return;
+  }
   const mod = e.ctrlKey || e.metaKey;
   const key = e.key.toLowerCase();
   if (e.altKey && !mod && /^Digit[1-6]$/.test(e.code)) {
@@ -437,7 +461,7 @@ function onKey(e) {
 
 let metering = false;
 async function pollMeters() {
-  if (metering || !page.meters.length || document.hidden || state.view.link) return;
+  if (metering || !page.meters.length || document.hidden || $('app').hidden || state.view.link) return;
   metering = true;
   try {
     const levels = await call('meters', { id: state.id });

@@ -211,6 +211,20 @@ select.menu { height: 30px; }
 .subtab.current { color: var(--text); border-bottom-color: var(--accent); }
 .subtabs + .card { margin-top: 14px; }
 
+/* Info view: replaces #app until Back. */
+#info { display: grid; height: 100vh; grid-template-rows: 48px auto minmax(0, 1fr); }
+.info-top { display: flex; align-items: center; gap: 12px; padding: 0 14px; background: var(--panel); border-bottom: 1px solid var(--line); }
+#info .subtabs { margin: 0; padding: 0 14px; }
+.info-body { overflow: auto; padding: 20px 24px; }
+.doc { max-width: 880px; }
+.doc h2 { font-size: 18px; margin-bottom: 12px; }
+.doc p { margin: 0 0 10px; }
+.licenses { margin-top: 16px; }
+.licenses-overview { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.license { border-top: 1px solid var(--line); padding: 8px 0; }
+.license summary { cursor: pointer; }
+.license pre { margin: 8px 0 0; padding: 10px 12px; white-space: pre-wrap; font-size: 12px; color: var(--dim); background: var(--field); border-radius: var(--radius); }
+
 .graph { position: relative; width: 100%; border-radius: var(--radius); overflow: hidden; background: #14171b; touch-action: none; }
 .graph canvas { display: block; }
 

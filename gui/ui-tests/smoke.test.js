@@ -13,7 +13,10 @@ const link = { address: LIVE, online: true, pending: 0, answered: 3, unanswered:
 const ad42 = session.devices[0];
 session.devices.push({ ...ad42, id: LIVE, ip: LIVE, link });
 session.views[LIVE] = { ...structuredClone(session.views[ad42.id]), link };
-globalThis.fetch = async () => ({ ok: true, json: async () => structuredClone(session) });
+const NOTICES = '<details class="license"><summary>MIT License</summary><pre>Permission is hereby granted</pre></details>';
+globalThis.fetch = async url => (String(url).endsWith('licenses.html')
+  ? { ok: true, text: async () => NOTICES }
+  : { ok: true, json: async () => structuredClone(session) });
 const errors = [];
 console.error = (...args) => errors.push(args.map(a => a?.stack ?? String(a)).join(' '));
 
@@ -283,6 +286,39 @@ await step('delay unit and Q/BW preferences change the display', async () => {
   const q = $$('.band-col')[2].querySelectorAll('input')[2];
   assert.equal(q.value, '1.39 oct', 'Q 1 is 1.39 octaves');
   assert.equal(text($$('.band-col')[0].children[5]), 'BW');
+});
+
+await step('the info button hides the window until Back or Esc; no shortcut reaches the hidden pages', async () => {
+  units()[0].click();
+  await tick();
+  tabs()[1].click();
+  await tick();
+  const muted = () => $$('button.tog-mute')[0].getAttribute('aria-pressed');
+  const before = muted();
+  const info = $$('button.icon-btn').find(b => b.getAttribute('title')?.startsWith('Info'));
+  info.click();
+  await tick();
+  assert.ok($('#app').hidden);
+  const inInfo = () => $('#info').querySelectorAll('button');
+  for (const label of ['Quickstart', 'Manual', 'Licenses']) {
+    subtab(label).click();
+    await tick();
+    assert.ok(subtab(label).classList.contains('current'), label);
+  }
+  assert.equal($('.licenses').innerHTML, NOTICES);
+  document.body.dispatch('keydown', { key: 'm' });
+  await tick();
+  inInfo().find(b => text(b) === 'Back').click();
+  await tick();
+  assert.ok(!$('#app').hidden);
+  assert.equal($('#info'), null);
+  assert.equal(muted(), before, 'M did not reach the channel page');
+  info.click();
+  await tick();
+  assert.ok(subtab('Licenses').classList.contains('current'), 'the last tab shown comes back');
+  document.body.dispatch('keydown', { key: 'Escape' });
+  await tick();
+  assert.equal($('#info'), null);
 });
 
 await step('no console errors', async () => {

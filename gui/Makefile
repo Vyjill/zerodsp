@@ -2,6 +2,8 @@
 
 PORT ?= 8000
 MOCK := ui/mock/session.json
+# The Licenses tab of the Info view. Tauri embeds ui/ at compile time, so it is generated before each build.
+LICENSES := ui/licenses.html
 TAURI_LIBS := webkit2gtk-4.1 javascriptcoregtk-4.1 libsoup-3.0
 
 ifeq ($(OS),Windows_NT)
@@ -26,18 +28,23 @@ deps: ## Check that the system libraries Tauri needs are installed
 endif
 
 .DEFAULT_GOAL := help
-.PHONY: help run release deps preview mock test lint lint-shell clean
+.PHONY: help run release deps licenses preview mock test lint lint-shell clean
 
 help: ## List the targets
 	@awk 'BEGIN {FS = ":.*## "} /^[a-z-]+:.*## / {printf "  %-9s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-run: deps ## Run the app, debug build: backtraces on, inspector on Ctrl+Shift+I
+run: deps $(LICENSES) ## Run the app, debug build: backtraces on, inspector on Ctrl+Shift+I
 	$(RUN_COMMAND)
 
 # Without custom-protocol, Tauri stays in dev mode even in a release build: devCsp, dev asset lookup.
-release: deps ## Build the optimised production binary
+release: deps $(LICENSES) ## Build the optimised production binary
 	cargo build --release -p zerodsp-gui --features tauri/custom-protocol
 	@echo Built $(GUI_BINARY)
+
+licenses: $(LICENSES) ## Generate ui/licenses.html from Cargo.lock (needs cargo-about)
+
+$(LICENSES): Cargo.lock about.hbs ../about.toml
+	cargo about generate -c ../about.toml -m src-tauri/Cargo.toml --locked --fail about.hbs > $@.tmp && mv $@.tmp $@
 
 preview: $(MOCK) ## Serve the GUI to a browser on localhost:PORT (8000), no Tauri needed
 	python3 -m http.server -b 127.0.0.1 -d ui $(PORT)

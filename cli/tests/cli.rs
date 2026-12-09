@@ -224,3 +224,13 @@ fn no_arguments_print_the_help_and_exit_1() {
         assert!(err(&o).contains("Usage:") && out(&o).is_empty(), "{args:?}");
     }
 }
+
+#[test]
+fn licenses_prints_the_notices_of_the_crates_built_in() {
+    let o = zerodsp(&["licenses"]);
+    assert_eq!(o.status.code(), Some(0), "{}", err(&o));
+    let text = out(&o);
+    for name in ["clap_builder", "strsim", "anstream", "Unicode License v3", "Permission is hereby granted"] {
+        assert!(text.contains(name), "{name} missing");
+    }
+}

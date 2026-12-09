@@ -14,7 +14,10 @@ No frame from this tool has reached a unit yet. Run [the unit checks](start/arch
 make -C cli build                     # target/release/zerodsp
 make -C cli test                      # unit tests, end-to-end tests against a fake unit
 make -C cli install PREFIX=~/.local   # $PREFIX/bin/zerodsp
+make -C cli licenses                  # regenerate THIRD_PARTY_LICENSES.txt after a Cargo.lock change
 ```
+
+`zerodsp licenses` prints the licenses of the third-party crates built into the binary.
 
 ## Send a change
 

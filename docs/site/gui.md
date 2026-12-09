@@ -22,6 +22,8 @@ make -C gui test      # model, live units against a fake unit and the simulator,
 ```
 
 - No Node, bundler or `tauri-cli` is needed to run it. Tauri serves `ui/` as is.
+- `run` and `release` need cargo-about. It writes the notices of the Licenses tab: see {repo}`gui/README.md`.
+- The info button, right of the top bar, opens Quickstart, Manual and Licenses in place of the window. Back or Esc returns.
 - Releases hold the GUI for Linux, Windows and macOS on Apple silicon, as `ZeroDSP.app`: see {repo}`README.md`.
 - The browser preview edits and undoes values. Presets, paste, reset, links, clamping and connecting need the app.
 

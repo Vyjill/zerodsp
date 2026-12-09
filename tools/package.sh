@@ -3,7 +3,7 @@
 #
 # Usage: tools/package.sh PLATFORM [gui]
 #   PLATFORM  linux-amd64, win-amd64 or macos-arm64. It ends every file name.
-#   gui       Also builds the desktop GUI. On Linux it needs the WebKitGTK libraries: make -C gui deps.
+#   gui       Also builds the desktop GUI. It needs cargo-about, and on Linux the WebKitGTK libraries: make -C gui deps.
 #
 # Writes, for the version X.Y.Z that every package shares:
 #   ZeroDSP-vX.Y.Z_PLATFORM[.exe]        the GUI, one executable; ZeroDSP-vX.Y.Z_macos-arm64.zip holds ZeroDSP.app
@@ -89,6 +89,9 @@ PLIST
 }
 
 if [[ $gui == gui ]]; then
+  # The notices of the Licenses tab, as make -C gui licenses writes them. Windows runners have no make.
+  (cd gui && cargo about generate -c ../about.toml -m src-tauri/Cargo.toml --locked --fail about.hbs > ui/licenses.html.tmp \
+     && mv ui/licenses.html.tmp ui/licenses.html)
   # Without custom-protocol, Tauri stays in dev mode even in a release build.
   (cd gui && cargo build --release --locked -p zerodsp-gui --features tauri/custom-protocol)
   case $platform in

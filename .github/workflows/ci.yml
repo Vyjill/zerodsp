@@ -36,6 +36,8 @@ jobs:
           node-version: lts/*
       # include/zerodsp.h is compared with this version's output.
       - run: cargo install cbindgen --version 0.29.4 --locked
+      # make test compares cli/THIRD_PARTY_LICENSES.txt with this version's output.
+      - run: cargo install cargo-about --version 0.9.3 --features cli --locked
       - run: make lint
       - run: make test
       - name: Fail if the build changed a lockfile

@@ -44,6 +44,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
       - uses: dtolnay/rust-toolchain@stable
+      # package.sh generates the GUI's license notices with it.
+      - run: cargo install cargo-about --version 0.9.3 --features cli --locked
       - run: bash tools/package.sh ${{ matrix.platform }} ${{ matrix.gui }}
       - uses: actions/upload-artifact@v7
         with:

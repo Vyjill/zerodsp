@@ -5,9 +5,11 @@ BINDIR ?= $(PREFIX)/bin
 
 export CARGO_TARGET_DIR ?= $(abspath ../target)
 BIN := $(CARGO_TARGET_DIR)/release/zerodsp
+LICENSES := THIRD_PARTY_LICENSES.txt
+ABOUT := cargo about generate -c ../about.toml --locked --fail about.hbs
 
 .DEFAULT_GOAL := help
-.PHONY: help build test lint install uninstall clean
+.PHONY: help build test lint licenses licenses-check install uninstall clean
 
 help: ## List the targets
 	@awk 'BEGIN {FS = ":.*## "} /^[a-z-]+:.*## / {printf "  %-10s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -15,12 +17,21 @@ help: ## List the targets
 build: ## Build ../target/release/zerodsp
 	cargo build --release --bin zerodsp
 
-test: ## Run the unit tests and the end-to-end tests against a fake unit
+test: ## Run the unit tests and the end-to-end tests against a fake unit; check the licenses
 	cargo test
+	@$(MAKE) --no-print-directory licenses-check
 
 lint: ## Run clippy and check formatting
 	cargo clippy --all-targets -- -D warnings
 	cargo fmt --check
+
+licenses: ## Regenerate THIRD_PARTY_LICENSES.txt from Cargo.lock (needs cargo-about)
+	$(ABOUT) > $(LICENSES).tmp && mv $(LICENSES).tmp $(LICENSES)
+
+licenses-check: ## Fail if THIRD_PARTY_LICENSES.txt is stale; skipped without cargo-about
+	@if cargo about --version >/dev/null 2>&1; then \
+	  $(ABOUT) 2>/dev/null | diff -u $(LICENSES) - && echo "licenses up to date"; \
+	else echo "cargo-about not found: licenses not checked"; fi
 
 install: build ## Install zerodsp under DESTDIR/PREFIX
 	install -Dm755 $(BIN) $(DESTDIR)$(BINDIR)/zerodsp

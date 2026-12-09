@@ -14,6 +14,12 @@ export const isTauri = Boolean(tauri?.core?.invoke);
 
 let preview;
 
+/** Resolves to the app's version, or to null in a browser preview or if Tauri refuses. */
+export async function appVersion() {
+  if (!tauri?.app) return null;
+  return tauri.app.getVersion().catch(() => null);
+}
+
 /** Calls Rust command `cmd` with `args`. Rejects with the error string on failure. */
 export async function call(cmd, args = {}) {
   if (isTauri) return tauri.core.invoke(cmd, args);

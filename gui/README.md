@@ -15,6 +15,8 @@ Install what Tauri needs once:
 | macOS | Xcode's command line tools: `xcode-select --install`. Tauri uses the system WKWebView. |
 | Windows | The MSVC build tools, which Rust needs anyway. Tauri uses WebView2, part of Windows 11. |
 
+`make run` and `make release` also need cargo-about, for the license notices: see [the root README](../README.md#build-and-test).
+
 Start it from this folder, as a debug build:
 
 ```sh
@@ -104,6 +106,15 @@ make lint   # clippy on the model, syntax check of every JS module
 
 Left out: the "generic RMS compressor" (hold, makeup gain). Only the ALLControl manual describes it; the ADMARK screenshots do not show it.
 
+## Where the Licenses tab comes from
+
+The info button, right of the top bar, replaces the window with Quickstart, Manual and Licenses. Back or Esc returns.
+
+- `make licenses` writes `ui/licenses.html` with cargo-about, from `Cargo.lock`, `about.hbs` and `../about.toml`. `make run` and `make release` run it first.
+- Tauri embeds `ui/` at compile time, so the notices are inside the binary. The file is gitignored.
+- `src-tauri/build.rs` stops a release build without the file. A debug build without it shows a message in the tab.
+- `about.hbs` escapes every text. This is why `info.js` may insert the file as HTML.
+
 ## What makes it quicker to use
 
 - **One screen for the system.** Overview shows all 8 channels with meter, fader, mute, link and EQ thumbnail. Crossover shows every output's filters on one graph.
@@ -183,6 +194,7 @@ The link thread (`core/src/link.rs`) does the same for frames:
 | `src-tauri/` | `zerodsp-gui`: Tauri shell, one command per session method |
 | `ui/js/app.js` | Window chrome, edit queue, shortcuts, meter and link polling, the connect dialog |
 | `ui/js/pages/` | One module per page |
+| `ui/js/info.js` | Info view: quickstart, manual, licenses |
 | `ui/js/widgets.js` | Bound controls: number field, fader, meter, toggle, drop-down |
 | `ui/js/eq.js`, `graph.js` | Filter responses and the canvas graph |
 | `ui/js/rew.js` | REW filter tables to and from the PEQ |
@@ -199,3 +211,5 @@ The front end runs without any JavaScript toolchain. Leptos or Dioxus would make
 - `save_text_file` and `read_text_file` accept any path from the page. This is safe only while the page loads local files, never remote content.
 - REW mapping: only PK rows come from a real REW table. The other type codes, and whether REW reads a saved file back, are not checked.
 - `make preview` regenerates `ui/mock/session.json` when `core/` changes.
+- Without `ui/licenses.html`, cargo rebuilds `src-tauri` on every build: `build.rs` watches the missing file.
+- cargo-about reads the crates of every platform in `about.toml`, so its first run downloads them.
