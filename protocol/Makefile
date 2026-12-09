@@ -12,7 +12,7 @@ OUT := $(CARGO_TARGET_DIR)/release
 SO := $(OUT)/libzerodsp.so
 A := $(OUT)/libzerodsp.a
 HEADER := include/zerodsp.h
-VERSION := $(shell sed -n 's/^version *= *"\(.*\)"/\1/p' Cargo.toml)
+VERSION := $(lastword $(subst @, ,$(shell cargo pkgid --manifest-path Cargo.toml)))
 # What a static libzerodsp.a needs, from `cargo rustc -- --print native-static-libs`.
 STATIC_LIBS := -lgcc_s -lutil -lrt -lpthread -lm -ldl -lc
 # Read from the built .so, where build.rs set it; expanded only when a recipe runs.

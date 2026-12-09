@@ -44,7 +44,7 @@ release: deps $(LICENSES) ## Build the optimised production binary
 licenses: $(LICENSES) ## Generate ui/licenses.html from Cargo.lock (needs cargo-about)
 
 $(LICENSES): Cargo.lock about.hbs ../about.toml
-	cargo about generate -c ../about.toml -m src-tauri/Cargo.toml --locked --fail about.hbs > $@.tmp && mv $@.tmp $@
+	cargo about generate -c ../about.toml -m src-tauri/Cargo.toml --locked --fail -o $@ about.hbs
 
 preview: $(MOCK) ## Serve the GUI to a browser on localhost:PORT (8000), no Tauri needed
 	python3 -m http.server -b 127.0.0.1 -d ui $(PORT)
