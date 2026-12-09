@@ -25,7 +25,7 @@ The [documentation site](https://vyjill.github.io/zerodsp/) summarizes these pag
 | `wire-format.yaml` | Title page, table of contents and fonts of the PDF | Whoever restyles the PDF |
 | `figures/` | ALLControl screenshots shown in `wire-format.md` | Anyone reading `wire-format.md` |
 | `architecture.md` | Parts of the library, the link, the CLI and the GUI; design choices; unit checks | Developer extending the tools |
-| `protocol-contract.md` | What the Rust API of `admark-protocol` promises | Developer calling the library |
+| `protocol-contract.md` | What the Rust API of `zerodsp-protocol` promises | Developer calling the library |
 | `protocol-ffi.md` | What the C ABI adds: names, memory rules, linking, versions | C, C++ and Python callers |
 | `notes/` | Original findings notes | Someone checking where a finding came from |
 | `site/` | Sphinx sources of the documentation site: one summary page per reference page | Whoever changes the site |

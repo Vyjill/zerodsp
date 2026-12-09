@@ -1,12 +1,12 @@
-"""Python bindings of libadmark, the ADMARK AD42/AD442 frame library, through its C ABI.
+"""Python bindings of libzerodsp, the ADMARK AD42/AD442 frame library, through its C ABI.
 
 Builds and reads the control frames of TCP port 50675. No I/O: sending them is the caller's job.
 
-    >>> from admark import Channel, Command, Param
+    >>> from zerodsp import Channel, Command, Param
     >>> Command(Param.GAIN, Channel.IN1, -11).encode(0x1C).hex(" ")
     '00 0c 44 4a ed 25 62 d7 7b 2a 98 a3 fd 00 ff 1c a1'
 
-The library is the first found of: the file `ADMARK_LIB` names, the one in this package's folder,
+The library is the first found of: the file `ZERODSP_LIB` names, the one in this package's folder,
 the repository's `target/release`, the system's. See protocol/python/README.md.
 """
 
@@ -25,7 +25,7 @@ __all__ = [
     "BANDS",
     "CHANNELS",
     "FRAME_MAX",
-    "AdmarkError",
+    "ZeroDSPError",
     "Channel",
     "Command",
     "Error",
@@ -84,7 +84,7 @@ class Param(IntEnum):
     def range(self) -> Range:
         """Returns the bounds and step of this parameter's value, and whether a unit was seen accepting them."""
         lo, hi, step = ctypes.c_double(), ctypes.c_double(), ctypes.c_double()
-        verified = _check(_lib.admark_range(self, ctypes.byref(lo), ctypes.byref(hi), ctypes.byref(step)))
+        verified = _check(_lib.zerodsp_range(self, ctypes.byref(lo), ctypes.byref(hi), ctypes.byref(step)))
         return Range(lo.value, hi.value, step.value, verified == 1)
 
 
@@ -117,11 +117,11 @@ class Error(IntEnum):
     NULL = -11
 
 
-class AdmarkError(ValueError):
+class ZeroDSPError(ValueError):
     """Raised when a frame cannot be built or read. `error` says why; the message is the library's."""
 
     def __init__(self, error: Error) -> None:
-        super().__init__(_lib.admark_strerror(error).decode())
+        super().__init__(_lib.zerodsp_strerror(error).decode())
         self.error = error
 
 
@@ -150,34 +150,34 @@ class Command:
     def encode(self, seq: int) -> bytes:
         """Returns the frame that carries this command with sequence byte `seq`, 01 to fe.
 
-        Raises `AdmarkError` if the channel, band, value or sequence byte is invalid, if the control does not
+        Raises `ZeroDSPError` if the channel, band, value or sequence byte is invalid, if the control does not
         exist on this channel (`ABSENT`), or if its frame was never captured (`UNKNOWN`).
         """
         buf = ctypes.create_string_buffer(FRAME_MAX)
         args = (_byte(self.param, Error.PARAM), _byte(self.channel, Error.CHANNEL), _byte(self.band, Error.BAND))
-        n = _check(_lib.admark_set(*args, self.value, _byte(seq, Error.SEQ), buf, FRAME_MAX))
+        n = _check(_lib.zerodsp_set(*args, self.value, _byte(seq, Error.SEQ), buf, FRAME_MAX))
         return buf.raw[:n]
 
     def verified(self) -> bool:
         """Returns True if every address byte of this command's frame was seen in a capture.
 
-        Says nothing about the value. Raises `AdmarkError` if no frame exists for this address.
+        Says nothing about the value. Raises `ZeroDSPError` if no frame exists for this address.
         """
         args = (_byte(self.param, Error.PARAM), _byte(self.channel, Error.CHANNEL), _byte(self.band, Error.BAND))
-        return _check(_lib.admark_verified(*args)) == 1
+        return _check(_lib.zerodsp_verified(*args)) == 1
 
     @staticmethod
     def decode(frame: bytes) -> tuple[Command, int]:
         """Reads one whole set-parameter frame. Returns its command and its sequence byte.
 
-        Raises `AdmarkError`: `FRAME` if `frame` is malformed, `UNSUPPORTED` for a well-formed frame of a form
+        Raises `ZeroDSPError`: `FRAME` if `frame` is malformed, `UNSUPPORTED` for a well-formed frame of a form
         the library does not build, such as a poll.
         """
         frame = bytes(frame)
         param, channel, band, seq = (ctypes.c_uint8() for _ in range(4))
         value = ctypes.c_double()
         outs = map(ctypes.byref, (param, channel, band, value, seq))
-        _check(_lib.admark_decode(frame, len(frame), *outs))
+        _check(_lib.zerodsp_decode(frame, len(frame), *outs))
         return Command(Param(param.value), Channel(channel.value), value.value, band.value), seq.value
 
     @staticmethod
@@ -190,19 +190,19 @@ class Command:
 def poll(seq: int) -> bytes:
     """Returns the poll frame with sequence byte `seq`. ALLControl sends one about 16 times a second."""
     buf = ctypes.create_string_buffer(FRAME_MAX)
-    n = _check(_lib.admark_poll(_byte(seq, Error.SEQ), buf, FRAME_MAX))
+    n = _check(_lib.zerodsp_poll(_byte(seq, Error.SEQ), buf, FRAME_MAX))
     return buf.raw[:n]
 
 
 def seq_next(seq: int) -> int:
     """Returns the sequence byte after `seq`: fe wraps to 01, and 00 and ff give 01."""
-    return _lib.admark_seq_next(_byte(seq, Error.SEQ))
+    return _lib.zerodsp_seq_next(_byte(seq, Error.SEQ))
 
 
 def frame_len(head: bytes) -> int | None:
     """Returns the total length of the request frame that starts with `head`, or None if `head` is under two bytes."""
     head = bytes(head)
-    return _check(_lib.admark_frame_len(head, len(head))) or None
+    return _check(_lib.zerodsp_frame_len(head, len(head))) or None
 
 
 def split(stream: bytes) -> tuple[list[bytes], bytes]:
@@ -222,72 +222,72 @@ def split(stream: bytes) -> tuple[list[bytes], bytes]:
 def reply_len(head: bytes) -> int | None:
     """Returns the total length of the reply that starts with `head`, or None if `head` is under ten bytes."""
     head = bytes(head)
-    return _check(_lib.admark_reply_len(head, len(head))) or None
+    return _check(_lib.zerodsp_reply_len(head, len(head))) or None
 
 
 def reply_seq(reply: bytes) -> int:
     """Returns the sequence byte of the request that the whole reply `reply` answers.
 
-    Raises `AdmarkError`: `FRAME` if `reply` does not start with "DDW" or disagrees with its length header,
+    Raises `ZeroDSPError`: `FRAME` if `reply` does not start with "DDW" or disagrees with its length header,
     `SEQ` if the byte is 00 or ff.
     """
     reply = bytes(reply)
-    return _check(_lib.admark_reply_seq(reply, len(reply)))
+    return _check(_lib.zerodsp_reply_seq(reply, len(reply)))
 
 
 def version() -> str:
-    """Returns the version of the loaded libadmark, such as "0.1.0"."""
-    return _lib.admark_version().decode()
+    """Returns the version of the loaded libzerodsp, such as "0.1.0"."""
+    return _lib.zerodsp_version().decode()
 
 
 def _check(result: int) -> int:
-    """Returns `result`, a count, or raises `AdmarkError` if it is a negative error code."""
+    """Returns `result`, a count, or raises `ZeroDSPError` if it is a negative error code."""
     if result < 0:
-        raise AdmarkError(Error(result))
+        raise ZeroDSPError(Error(result))
     return result
 
 
 def _byte(value: int, error: Error) -> int:
-    """Returns `value` if it fits a byte, or raises `AdmarkError(error)`: ctypes would silently truncate it."""
+    """Returns `value` if it fits a byte, or raises `ZeroDSPError(error)`: ctypes would silently truncate it."""
     if not 0 <= value <= 0xFF:
-        raise AdmarkError(error)
+        raise ZeroDSPError(error)
     return value
 
 
 def _load() -> ctypes.CDLL:
-    """Loads libadmark from the first place that has it. See the module docstring for the order.
+    """Loads libzerodsp from the first place that has it. See the module docstring for the order.
 
-    A path in `ADMARK_LIB` must work: it is never skipped. Raises ImportError if no place has the library.
+    A path in `ZERODSP_LIB` must work: it is never skipped. Raises ImportError if no place has the library.
     """
-    if path := os.environ.get("ADMARK_LIB"):
+    if path := os.environ.get("ZERODSP_LIB"):
         return ctypes.CDLL(path)
-    name = {"win32": "admark.dll", "darwin": "libadmark.dylib"}.get(sys.platform, "libadmark.so")
+    name = {"win32": "zerodsp.dll", "darwin": "libzerodsp.dylib"}.get(sys.platform, "libzerodsp.so")
     here = Path(__file__).resolve().parent
     for path in (here / name, here.parent.parent.parent / "target" / "release" / name):
         if path.is_file():
             return ctypes.CDLL(str(path))
-    if found := ctypes.util.find_library("admark"):
+    if found := ctypes.util.find_library("zerodsp"):
         return ctypes.CDLL(found)
-    raise ImportError("libadmark not found: build it with `make -C protocol lib`, or set ADMARK_LIB to its path")
+    raise ImportError("libzerodsp not found: build it with `make -C protocol lib`, or set ZERODSP_LIB to its path")
 
 
 def _declare(lib: ctypes.CDLL) -> ctypes.CDLL:
-    """Declares the argument and result types of every function of `lib`, as protocol/include/admark.h does."""
+    """Declares the argument and result types of every function of `lib`, as protocol/include/zerodsp.h does."""
     u8, f64, i32, size = ctypes.c_uint8, ctypes.c_double, ctypes.c_int32, ctypes.c_size_t
     buf, u8p, f64p = ctypes.c_char_p, ctypes.POINTER(ctypes.c_uint8), ctypes.POINTER(ctypes.c_double)
     signatures = {
-        "admark_set": ([u8, u8, u8, f64, u8, buf, size], i32),
-        "admark_set_eq": ([u8, u8, u8, f64, f64, f64, u8p, buf, size], i32),
-        "admark_poll": ([u8, buf, size], i32),
-        "admark_decode": ([buf, size, u8p, u8p, u8p, f64p, u8p], i32),
-        "admark_verified": ([u8, u8, u8], i32),
-        "admark_range": ([u8, f64p, f64p, f64p], i32),
-        "admark_frame_len": ([buf, size], i32),
-        "admark_reply_len": ([buf, size], i32),
-        "admark_reply_seq": ([buf, size], i32),
-        "admark_seq_next": ([u8], u8),
-        "admark_strerror": ([i32], ctypes.c_char_p),
-        "admark_version": ([], ctypes.c_char_p),
+        "zerodsp_set": ([u8, u8, u8, f64, u8, buf, size], i32),
+        "zerodsp_set_eq": ([u8, u8, u8, f64, f64, f64, u8p, buf, size], i32),
+        "zerodsp_poll": ([u8, buf, size], i32),
+        "zerodsp_decode": ([buf, size, u8p, u8p, u8p, f64p, u8p], i32),
+        "zerodsp_verified": ([u8, u8, u8], i32),
+        "zerodsp_range": ([u8, f64p, f64p, f64p], i32),
+        "zerodsp_frame_len": ([buf, size], i32),
+        "zerodsp_reply_len": ([buf, size], i32),
+        "zerodsp_reply_seq": ([buf, size], i32),
+        "zerodsp_seq_next": ([u8], u8),
+        "zerodsp_strerror": ([i32], ctypes.c_char_p),
+        "zerodsp_version": ([], ctypes.c_char_p),
     }
     for name, (args, result) in signatures.items():
         fn = getattr(lib, name)

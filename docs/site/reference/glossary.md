@@ -40,7 +40,7 @@ Live unit
   A unit the GUI reaches by address: a real one, or the simulator. Each edit with a known command goes to it.
 
 Mapper
-  `admark_inventory_mapper.py`, the plan-driven capture tool.
+  `zerodsp_inventory_mapper.py`, the plan-driven capture tool.
 
 Mock unit
   A unit that exists only in the GUI. Nothing is sent to it.

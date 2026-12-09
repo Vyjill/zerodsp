@@ -5,13 +5,13 @@
 # ///
 """ADMARK output 1/2 unlink/link diagnostic: PASSIVE PCAP capture only.
 
-Requires admark_probe.py and admark_gain_sweep.py beside this script, plus
+Requires zerodsp_probe.py and zerodsp_gain_sweep.py beside this script, plus
 Scapy and Npcap (on Windows). Does not send packets or change the DSP itself.
 
 Suggested Windows usage:
     py -m pip install scapy
-    py admark_output_link_probe.py --list-ifaces
-    py admark_output_link_probe.py --iface "Ethernet" --model AD42
+    py zerodsp_output_link_probe.py --list-ifaces
+    py zerodsp_output_link_probe.py --iface "Ethernet" --model AD42
 
 Initial GUI setup, BEFORE starting the experiment:
     1. Select the intended ADMARK unit in ALLControl.
@@ -42,8 +42,8 @@ import json
 from pathlib import Path
 import time
 
-from admark_probe import CaptureSession, apipa, show_interfaces
-from admark_gain_sweep import extract_requests
+from zerodsp_probe import CaptureSession, apipa, show_interfaces
+from zerodsp_gain_sweep import extract_requests
 
 EXPECTED_MACS = {
     'AD42': 'b8:96:74:02:d0:7d',

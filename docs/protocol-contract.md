@@ -1,4 +1,4 @@
-# admark-protocol: API contract
+# zerodsp-protocol: API contract
 
 For a developer who calls the library or changes it. It states what the API promises, in Rust terms. The C ABI keeps the same promises; [protocol-ffi.md](protocol-ffi.md) covers only what C adds.
 

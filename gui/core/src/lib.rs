@@ -4,7 +4,7 @@
 //! - [`catalog`]: ranges and option lists, the single source for the GUI and for clamping.
 //! - [`session`]: the units, with undo, presets and a channel clipboard. Every GUI action is an [`session::Op`].
 //! - [`wire`]: which model fields a frame can set, as protocol commands.
-//! - [`link`]: one thread per live unit, which sends its commands over `admark-link`.
+//! - [`link`]: one thread per live unit, which sends its commands over `zerodsp-link`.
 //! - [`sim`]: fake meter readings that react to the settings.
 
 pub mod catalog;

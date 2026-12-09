@@ -1,6 +1,6 @@
 //! The session against the Python simulator (simulator/), over TCP: GUI edits must change the simulated unit.
 //!
-//! Skipped, with a message, when the simulator cannot start: no python3, or libadmark not built
+//! Skipped, with a message, when the simulator cannot start: no python3, or libzerodsp not built
 //! (`make -C protocol lib`).
 
 use std::io::{BufRead, BufReader, Write};
@@ -9,8 +9,8 @@ use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use admark_core::model::Model;
-use admark_core::session::{Change, Op, Session};
+use zerodsp_core::model::Model;
+use zerodsp_core::session::{Change, Op, Session};
 use serde_json::{json, Value};
 
 struct Simulator {
@@ -21,12 +21,12 @@ struct Simulator {
 }
 
 impl Simulator {
-    /// Starts `python3 -m admark_sim --headless` on a free port. Returns None if it does not start.
+    /// Starts `python3 -m zerodsp_sim --headless` on a free port. Returns None if it does not start.
     fn start() -> Option<Simulator> {
         let repo = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
         let path = std::env::join_paths([repo.join("protocol/python"), repo.join("simulator")]).ok()?;
         let mut child = Command::new("python3")
-            .args(["-m", "admark_sim", "--headless", "-l", "127.0.0.1:0"])
+            .args(["-m", "zerodsp_sim", "--headless", "-l", "127.0.0.1:0"])
             .env("PYTHONPATH", path)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
@@ -88,7 +88,7 @@ fn settle(s: &Session, id: &str) -> (u64, u64) {
     }
 }
 
-/// Returns the simulator's state row of a channel, as `admark_sim.core.render` prints it.
+/// Returns the simulator's state row of a channel, as `zerodsp_sim.core.render` prints it.
 fn row(name: &str, gain: &str, delay: &str, mute: &str, polarity: &str, link: &str) -> String {
     format!("{name:<6}{gain:>9}{delay:>10}  {mute:<6}{polarity:<10}{link}")
 }

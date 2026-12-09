@@ -11,8 +11,8 @@ TCP streams, and reports candidate framed messages and observed gain fields.
 It never opens a live network connection or sends packets.
 
 Usage:
-    py admark_prototype.py ..\\captures\\admark_gain_20260919_133924.pcap
-    py admark_prototype.py capture.pcap --json report.json
+    py zerodsp_prototype.py ..\\captures\\admark_gain_20260919_133924.pcap
+    py zerodsp_prototype.py capture.pcap --json report.json
 """
 
 from __future__ import annotations

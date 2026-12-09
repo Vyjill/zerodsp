@@ -5,15 +5,15 @@ import socket
 import time
 import unittest
 
-from admark import Channel, Command, FilterType, Param
+from zerodsp import Channel, Command, FilterType, Param
 
-from admark_sim.core import Unit
-from admark_sim.server import Server
+from zerodsp_sim.core import Unit
+from zerodsp_sim.server import Server
 
 try:
     import tkinter as tk
 
-    from admark_sim.ui import Window
+    from zerodsp_sim.ui import Window
 
     ROOT = tk.Tk()
     ROOT.withdraw()

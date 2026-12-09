@@ -1,13 +1,13 @@
-"""The set words of words.py, against `admark decode`, which owns them."""
+"""The set words of words.py, against `zerodsp decode`, which owns them."""
 
 import subprocess
 import unittest
 
-from admark import AdmarkError, Channel, Command, Param
+from zerodsp import ZeroDSPError, Channel, Command, Param
 
-from admark_sim import words
+from zerodsp_sim import words
 
-from .support import FRAMES_HEX, admark_bin, captured_frames
+from .support import FRAMES_HEX, zerodsp_bin, captured_frames
 
 
 class Words(unittest.TestCase):
@@ -20,16 +20,16 @@ class Words(unittest.TestCase):
         self.assertEqual(words.show(Command(Param.EQ_FREQ, Channel.IN1, 1200, 10)), "in1.eq10 freq=1200")
         self.assertEqual(words.with_unit(Param.DELAY, 0.25), "0.25 ms")
 
-    @unittest.skipUnless(admark_bin(), "the admark CLI is not built: cargo build -p admark-cli")
-    def test_every_captured_frame_reads_as_admark_decode_prints_it(self) -> None:
+    @unittest.skipUnless(zerodsp_bin(), "the zerodsp CLI is not built: cargo build -p zerodsp-cli")
+    def test_every_captured_frame_reads_as_zerodsp_decode_prints_it(self) -> None:
         mine = []
         for frame in captured_frames():
             try:
                 mine.append(words.show(Command.decode(frame)[0]))
-            except AdmarkError:
+            except ZeroDSPError:
                 pass
         with FRAMES_HEX.open() as stdin:
-            cli = subprocess.run([admark_bin(), "decode"], stdin=stdin, capture_output=True, text=True, check=False)
+            cli = subprocess.run([zerodsp_bin(), "decode"], stdin=stdin, capture_output=True, text=True, check=False)
         self.assertEqual(len(mine), 114)
         self.assertEqual(mine, cli.stdout.splitlines())
 

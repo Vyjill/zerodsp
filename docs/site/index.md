@@ -23,10 +23,10 @@ The OEM GUI, ALLControl, drives the units over TCP port 50675. The project decod
 | Part | Status | Page |
 |:--|:--|:--|
 | Protocol reference | Partly decoded | [Protocol](protocol/index.md) |
-| Frame library `admark-protocol` | Tested against captures only | [Library](library/index.md) |
-| Command-line tool `admark` | Tested against a fake unit and the simulator only | [CLI](cli.md) |
+| Frame library `zerodsp-protocol` | Tested against captures only | [Library](library/index.md) |
+| Command-line tool `zerodsp` | Tested against a fake unit and the simulator only | [CLI](cli.md) |
 | Desktop GUI: mock units, and live units by address | Tested against a fake unit and the simulator only | [GUI](gui.md) |
-| Simulated unit `admark-sim` | Tested against the CLI and the GUI | [Simulator](simulator.md) |
+| Simulated unit `zerodsp-sim` | Tested against the CLI and the GUI | [Simulator](simulator.md) |
 | Capture research | Ongoing: more controls to capture | [Research](research/index.md) |
 
 ## Where to start

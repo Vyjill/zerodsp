@@ -1,4 +1,4 @@
-//! `admark`: sends control frames to an ADMARK AD42 or AD442 unit. See README.md.
+//! `zerodsp`: sends control frames to an ADMARK AD42 or AD442 unit. See README.md.
 
 mod args;
 mod help;
@@ -11,9 +11,9 @@ use std::process::ExitCode;
 use std::thread;
 use std::time::{Duration, Instant};
 
-use admark::{Command, Frame, Seq};
-use admark_link::{Answer, Link};
 use clap::{Parser, Subcommand};
+use zerodsp::{Command, Frame, Seq};
+use zerodsp_link::{Answer, Link};
 
 use args::{Allow, spaced};
 
@@ -27,7 +27,7 @@ use args::{Allow, spaced};
 )]
 struct Cli {
     /// Unit as host or host:port; port 50675 by default
-    #[arg(short = 'H', long, env = "ADMARK_HOST", global = true)]
+    #[arg(short = 'H', long, env = "ZERODSP_HOST", global = true)]
     host: Option<String>,
     /// Print the frames instead of sending them. Needs no host
     #[arg(short = 'n', long, global = true)]
@@ -120,7 +120,7 @@ fn main() -> ExitCode {
     match run(&cli) {
         Ok(()) => ExitCode::SUCCESS,
         Err(failure) => {
-            eprintln!("admark: {failure}");
+            eprintln!("zerodsp: {failure}");
             ExitCode::from(failure.code())
         }
     }
@@ -170,7 +170,7 @@ fn set(cli: &Cli, cmds: &[Command]) -> Result<(), Failure> {
     let mut missing = 0;
     for (seq, frame, label) in &frames {
         if exchange(&mut link, frame, *seq, &line(frame, label), cli.verbose)?.reply.is_none() {
-            eprintln!("admark: {label}: no reply within {} ms", cli.timeout);
+            eprintln!("zerodsp: {label}: no reply within {} ms", cli.timeout);
             missing += 1;
         }
     }
@@ -195,7 +195,7 @@ fn decode(hex: &[String]) -> Result<(), Failure> {
             continue;
         }
         let Some(bytes) = args::hex(text) else {
-            eprintln!("admark: {text}: not hex");
+            eprintln!("zerodsp: {text}: not hex");
             failed += 1;
             continue;
         };
@@ -203,7 +203,7 @@ fn decode(hex: &[String]) -> Result<(), Failure> {
             match read {
                 Ok(words) => println!("{words}"),
                 Err(why) => {
-                    eprintln!("admark: {}: {why}", spaced(frame));
+                    eprintln!("zerodsp: {}: {why}", spaced(frame));
                     failed += 1;
                 }
             }
@@ -223,7 +223,7 @@ fn poll(cli: &Cli, count: usize, interval: Duration) -> Result<(), Failure> {
     for seq in seqs().take(if count == 0 { usize::MAX } else { count }) {
         thread::sleep(next.saturating_duration_since(Instant::now()));
         next += interval;
-        let frame = admark::poll(seq);
+        let frame = zerodsp::poll(seq);
         let Some(link) = link.as_mut() else {
             println!("{frame}");
             continue;
@@ -248,7 +248,7 @@ fn poll(cli: &Cli, count: usize, interval: Duration) -> Result<(), Failure> {
 
 fn connect(cli: &Cli) -> Result<Link, Failure> {
     let host =
-        cli.host.as_deref().ok_or_else(|| Failure::Usage("no unit address: pass -H or set ADMARK_HOST".into()))?;
+        cli.host.as_deref().ok_or_else(|| Failure::Usage("no unit address: pass -H or set ZERODSP_HOST".into()))?;
     Link::connect(host, Duration::from_millis(cli.timeout)).map_err(|e| Failure::Link(format!("{host}: {e}")))
 }
 

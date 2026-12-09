@@ -7,7 +7,7 @@ use std::io::{self, Read, Write};
 use std::net::{IpAddr, SocketAddr, TcpStream, ToSocketAddrs};
 use std::time::{Duration, Instant};
 
-use admark::{Seq, reply_len, reply_seq};
+use zerodsp::{Seq, reply_len, reply_seq};
 
 /// TCP port of the unit's control protocol.
 pub const PORT: u16 = 50675;
@@ -82,7 +82,7 @@ impl Link {
             Some(len) if len <= self.pending.len() => {
                 let reply: Vec<u8> = self.pending.drain(..len).collect();
                 match reply_seq(&reply) {
-                    Err(admark::Error::Frame) => {
+                    Err(zerodsp::Error::Frame) => {
                         Err(io::Error::new(io::ErrorKind::InvalidData, format!("malformed reply: {}", spaced(&reply))))
                     }
                     _ => Ok(Some(reply)),
@@ -160,7 +160,7 @@ mod tests {
             thread::sleep(hold);
         });
         let seq = Seq::new(SEQ).unwrap();
-        Link::connect(&addr, timeout)?.exchange(&admark::poll(seq), seq)
+        Link::connect(&addr, timeout)?.exchange(&zerodsp::poll(seq), seq)
     }
 
     #[test]

@@ -1,17 +1,17 @@
-"""`python3 -m admark_sim --headless` as a process: its lines, and the admark CLI against it."""
+"""`python3 -m zerodsp_sim --headless` as a process: its lines, and the zerodsp CLI against it."""
 
 import socket
 import subprocess
 import sys
 import unittest
 
-from admark import Channel, Command, Param
+from zerodsp import Channel, Command, Param
 
-from admark_sim.core import Kind, Outcome
-from admark_sim.headless import lines
-from admark_sim.server import Closed, Connected, Received
+from zerodsp_sim.core import Kind, Outcome
+from zerodsp_sim.headless import lines
+from zerodsp_sim.server import Closed, Connected, Received
 
-from .support import admark_bin, env
+from .support import zerodsp_bin, env
 
 
 class Lines(unittest.TestCase):
@@ -31,7 +31,7 @@ class Lines(unittest.TestCase):
 class Process(unittest.TestCase):
     def start(self, *args: str) -> subprocess.Popen:
         sim = subprocess.Popen(
-            [sys.executable, "-m", "admark_sim", "--headless", *args],
+            [sys.executable, "-m", "zerodsp_sim", "--headless", *args],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env(),
         )
         self.addCleanup(lambda: (sim.kill(), sim.wait(), sim.stdin.close(), sim.stdout.close(), sim.stderr.close()))
@@ -43,11 +43,11 @@ class Process(unittest.TestCase):
         sim.stdin.flush()
         return list(iter(lambda: sim.stdout.readline().rstrip("\n"), ""))
 
-    @unittest.skipUnless(admark_bin(), "the admark CLI is not built: cargo build -p admark-cli")
+    @unittest.skipUnless(zerodsp_bin(), "the zerodsp CLI is not built: cargo build -p zerodsp-cli")
     def test_the_cli_sets_and_polls_through_the_simulator(self) -> None:
         sim = self.start("-l", "127.0.0.1:0")
         host = sim.stdout.readline().split()[-1]
-        cli = lambda *a: subprocess.run([admark_bin(), "-H", host, *a], capture_output=True, text=True)  # noqa: E731
+        cli = lambda *a: subprocess.run([zerodsp_bin(), "-H", host, *a], capture_output=True, text=True)  # noqa: E731
         for args in (("set", "out1", "mute=on", "gain=-6"), ("set", "--unverified", "out3.eq4", "type=lowshelf", "freq=120")):
             self.assertEqual(cli(*args).returncode, 0, args)
         polled = cli("-t", "200", "poll", "-c", "2", "-i", "10")
@@ -67,7 +67,7 @@ class Process(unittest.TestCase):
             host, port = taken.getsockname()
             sim = self.start("-l", f"{host}:{port}")
             self.assertEqual(sim.wait(10), 2)
-            self.assertTrue(sim.stderr.read().startswith(f"admark-sim: {host}:{port}: "))
+            self.assertTrue(sim.stderr.read().startswith(f"zerodsp-sim: {host}:{port}: "))
 
 
 if __name__ == "__main__":

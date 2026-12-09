@@ -1,4 +1,4 @@
-//! The link thread to one live unit: sends queued commands one at a time over an [`admark_link::Link`],
+//! The link thread to one live unit: sends queued commands one at a time over an [`zerodsp_link::Link`],
 //! and polls the unit when idle.
 //!
 //! A command queued while an older one for the same control still waits replaces it: a drag sends
@@ -10,7 +10,7 @@ use std::sync::{Arc, Condvar, Mutex, MutexGuard};
 use std::thread;
 use std::time::{Duration, Instant};
 
-use admark::{poll, Command, Param, Seq};
+use zerodsp::{poll, Command, Param, Seq};
 use serde::Serialize;
 
 use crate::wire;
@@ -56,7 +56,7 @@ struct State {
     closed: bool,
 }
 
-type Key = (Param, admark::Channel, Option<u8>);
+type Key = (Param, zerodsp::Channel, Option<u8>);
 
 fn key(cmd: &Command) -> Key {
     (cmd.param(), cmd.channel(), cmd.band())
@@ -68,7 +68,7 @@ impl Link {
     /// Returns an error only if `address` does not resolve. Connecting happens on the link's thread;
     /// [`Link::status`] reports how it goes.
     pub fn open(address: &str) -> Result<Link, String> {
-        admark_link::resolve(address).map_err(|e| format!("{address}: {e}"))?;
+        zerodsp_link::resolve(address).map_err(|e| format!("{address}: {e}"))?;
         let shared = Arc::new(Shared { state: Mutex::default(), wake: Condvar::new() });
         let worker = Arc::clone(&shared);
         let address = address.to_owned();
@@ -127,7 +127,7 @@ impl Shared {
 /// Connects to `address`, serves, and reconnects after a failure, until the link is closed.
 fn run(shared: &Shared, address: &str) {
     loop {
-        let result = admark_link::Link::connect(address, REPLY_TIMEOUT).and_then(|conn| {
+        let result = zerodsp_link::Link::connect(address, REPLY_TIMEOUT).and_then(|conn| {
             let mut state = shared.lock();
             state.status.online = true;
             state.status.error = None;
@@ -150,7 +150,7 @@ fn run(shared: &Shared, address: &str) {
 }
 
 /// Sends queued commands, and polls while the queue is empty. Returns when the link closes or the connection fails.
-fn serve(shared: &Shared, mut conn: admark_link::Link) -> io::Result<()> {
+fn serve(shared: &Shared, mut conn: zerodsp_link::Link) -> io::Result<()> {
     let (mut seq, mut silent, mut last) = (Seq::FIRST, 0, Instant::now());
     while shared.sleep(last + POLL_EVERY) {
         last = Instant::now();
@@ -221,7 +221,7 @@ mod tests {
             let (mut pending, mut buf, mut sets) = (Vec::new(), [0; 4096], 0);
             while let Ok(n @ 1..) = stream.read(&mut buf) {
                 pending.extend_from_slice(&buf[..n]);
-                let mut split = admark::split(&pending);
+                let mut split = zerodsp::split(&pending);
                 let frames: Vec<Vec<u8>> = split.by_ref().map(<[u8]>::to_vec).collect();
                 pending = split.rest().to_vec();
                 for frame in frames {
@@ -256,7 +256,7 @@ mod tests {
     }
 
     fn gain(n: u8, db: f64) -> Command {
-        Command::Gain { ch: admark::Channel::Out(n), db }
+        Command::Gain { ch: zerodsp::Channel::Out(n), db }
     }
 
     #[test]

@@ -3,7 +3,7 @@
  *
  * In the Tauri window, `call` is Tauri's `invoke`. In a plain browser (to iterate on the
  * look without building Tauri), a stand-in serves `mock/session.json`, written by
- * `cargo run -p admark-core --example dump_mock`. The stand-in edits values and keeps
+ * `cargo run -p zerodsp-core --example dump_mock`. The stand-in edits values and keeps
  * undo/redo, but does not clamp, follow links, or handle presets, paste or reset.
  */
 import { h } from './dom.js';
@@ -77,7 +77,7 @@ async function loadPreview() {
       case 'view': return { ...view, message: '' };
       case 'meters': return fakeMeters(view.device, (performance.now() - t0) / 1000);
       case 'export_program':
-        return JSON.stringify({ format: 'admark-mock-program', version: 1, model: view.device.info.model, program: view.device.program }, null, 2);
+        return JSON.stringify({ format: 'zerodsp-mock-program', version: 1, model: view.device.info.model, program: view.device.program }, null, 2);
       case 'apply': return applyPreview(view, (history[id] ??= { undo: [], redo: [] }), op);
       default: throw `${cmd} is not available in the browser preview`;
     }

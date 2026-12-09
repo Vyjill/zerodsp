@@ -5,13 +5,13 @@
 # ///
 """ADMARK inventory-driven PASSIVE protocol mapper, v1.0.
 
-Live capture: requires the two existing helper scripts admark_probe.py and
-admark_gain_sweep.py (unchanged), plus Scapy and Npcap on Windows.
+Live capture: requires the two existing helper scripts zerodsp_probe.py and
+zerodsp_gain_sweep.py (unchanged), plus Scapy and Npcap on Windows.
 
 Example:
- py admark_inventory_mapper.py --list-parameters --inventory admark_parameter_inventory_screenshots_v2.json
- py admark_inventory_mapper.py --iface "Ethernet" --model AD42 --inventory admark_parameter_inventory_screenshots_v2.json --group basic --output 1
- py admark_inventory_mapper.py --resume admark_map_AD42_output1_basic.progress.json
+ py zerodsp_inventory_mapper.py --list-parameters --inventory admark_parameter_inventory_screenshots_v2.json
+ py zerodsp_inventory_mapper.py --iface "Ethernet" --model AD42 --inventory admark_parameter_inventory_screenshots_v2.json --group basic --output 1
+ py zerodsp_inventory_mapper.py --resume admark_map_AD42_output1_basic.progress.json
 
 ONLY CAPTURES traffic. Does NOT send packets, connect to a device, change a GUI
 control, or reproduce control commands. All labels refer to OPERATOR-INTENDED
@@ -210,11 +210,11 @@ def unique_run_files(progress_path: Path) -> dict[str, Path]:
 def capture_libraries():
     # Lazy import permits --list-parameters and plan validation without Scapy.
     try:
-        from admark_probe import CaptureSession, apipa, show_interfaces
-        from admark_gain_sweep import extract_requests
+        from zerodsp_probe import CaptureSession, apipa, show_interfaces
+        from zerodsp_gain_sweep import extract_requests
     except (ImportError, SystemExit) as exc:
-        raise SystemExit('Live/offline analysis requires admark_probe.py, '
-                         'admark_gain_sweep.py and Scapy in the same environment. '
+        raise SystemExit('Live/offline analysis requires zerodsp_probe.py, '
+                         'zerodsp_gain_sweep.py and Scapy in the same environment. '
                          'Install Scapy: py -m pip install scapy') from exc
     return CaptureSession, apipa, show_interfaces, extract_requests
 
@@ -570,7 +570,7 @@ def live(args, inventory: dict, known: dict[str, dict], inventory_hash: str,
                     print('Run --analyze <run.pcap> --session <run.session.json> later.')
             print('Session progress:', progress_file)
             if progress['status'] != 'done':
-                print('Resume with: py admark_inventory_mapper.py --resume "' + str(progress_file) + '"')
+                print('Resume with: py zerodsp_inventory_mapper.py --resume "' + str(progress_file) + '"')
 
 
 def make_parser() -> argparse.ArgumentParser:

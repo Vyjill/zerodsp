@@ -1,5 +1,5 @@
 {
-  "name": "admark-mock-ui",
+  "name": "zerodsp-mock-ui",
   "private": true,
   "license": "MIT-0",
   "description": "Tests for the pure modules of the ZeroDSP GUI. The app itself needs no Node.",

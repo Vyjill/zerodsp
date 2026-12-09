@@ -39,11 +39,11 @@ IMPORTANT ASSUMPTIONS / LIMITATIONS
 SETUP / RUN
     Windows: install Npcap (with WinPcap-compatible API), then
              py -m pip install scapy
-             py admark_probe.py --list-ifaces
-             py admark_probe.py --iface "<Ethernet interface name>"
+             py zerodsp_probe.py --list-ifaces
+             py zerodsp_probe.py --iface "<Ethernet interface name>"
     Linux:   python3 -m pip install scapy
-             sudo python3 admark_probe.py --iface eth0
-    Offline: python admark_probe.py --read-pcap old_capture.pcapng
+             sudo python3 zerodsp_probe.py --iface eth0
+    Offline: python zerodsp_probe.py --read-pcap old_capture.pcapng
              (Scapy can read many pcapng files; no GUI-action labels offline.)
 
 FUTURE BASELINE

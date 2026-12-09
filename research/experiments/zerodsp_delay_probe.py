@@ -11,13 +11,13 @@ serialization rule or a gain-specific one. This experiment changes the
 INPUT CHANNEL DELAY, expressed in milliseconds, and DOES NOT send any packets
 or automate the DSP GUI.
 
-Put this script alongside admark_probe.py and admark_gain_sweep.py.
+Put this script alongside zerodsp_probe.py and zerodsp_gain_sweep.py.
 Windows requirements: Npcap, Scapy (py -m pip install scapy).
 
-    py admark_delay_probe.py --list-ifaces
-    py admark_delay_probe.py --iface "Ethernet" --model AD42
-    py admark_delay_probe.py --iface "Ethernet" --model AD42 --target-ip 169.254.107.75
-    py admark_delay_probe.py --analyze admark_delay_YYYYMMDD_HHMMSS.pcap
+    py zerodsp_delay_probe.py --list-ifaces
+    py zerodsp_delay_probe.py --iface "Ethernet" --model AD42
+    py zerodsp_delay_probe.py --iface "Ethernet" --model AD42 --target-ip 169.254.107.75
+    py zerodsp_delay_probe.py --analyze admark_delay_YYYYMMDD_HHMMSS.pcap
 
 OPERATOR EXPERIENCE:
 * Select the correct GUI device and UNLINK the two inputs.
@@ -49,11 +49,11 @@ import time
 from typing import Any
 
 try:
-    from admark_probe import CaptureSession, apipa, print_inventory, show_interfaces
-    from admark_gain_sweep import extract_requests
+    from zerodsp_probe import CaptureSession, apipa, print_inventory, show_interfaces
+    from zerodsp_gain_sweep import extract_requests
 except ImportError as exc:
-    raise SystemExit("Place admark_delay_probe.py alongside admark_probe.py "
-                     "and admark_gain_sweep.py; install Scapy: py -m pip install scapy") from exc
+    raise SystemExit("Place zerodsp_delay_probe.py alongside zerodsp_probe.py "
+                     "and zerodsp_gain_sweep.py; install Scapy: py -m pip install scapy") from exc
 
 DSP_PORT = 50675
 POLL_PREFIX = bytes.fromhex("00 04 44 4a fd 00 ff")

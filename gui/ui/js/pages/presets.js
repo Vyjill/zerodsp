@@ -95,7 +95,7 @@ async function clearPreset(ctx, slot) {
 async function exportProgram(ctx) {
   try {
     const json = await call('export_program', { id: ctx.id });
-    const fileName = `${ctx.view.device.settings.unit_name.replace(/[^\w.-]+/g, '_')}.admark.json`;
+    const fileName = `${ctx.view.device.settings.unit_name.replace(/[^\w.-]+/g, '_')}.zerodsp.json`;
     const saved = await saveTextFile(fileName, json);
     if (saved) ctx.notify(`Saved ${saved}`);
   } catch (err) {

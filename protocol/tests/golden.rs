@@ -1,6 +1,6 @@
 //! Frames and value bytes quoted in docs/wire-format.md: the library must build them byte for byte.
 
-use admark::{Channel, Channel::In, Channel::Out, Command, EqField, Error, FilterType, Seq, poll};
+use zerodsp::{Channel, Channel::In, Channel::Out, Command, EqField, Error, FilterType, Seq, poll};
 
 /// Parses spaced hex such as "00 0c 44".
 fn hex(s: &str) -> Vec<u8> {

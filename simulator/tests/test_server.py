@@ -4,11 +4,11 @@ import queue
 import socket
 import unittest
 
-import admark
-from admark import Channel, Command, Param
+import zerodsp
+from zerodsp import Channel, Command, Param
 
-from admark_sim.core import Kind, Unit, reply
-from admark_sim.server import Closed, Connected, Received, Server, parse_address, show_address
+from zerodsp_sim.core import Kind, Unit, reply
+from zerodsp_sim.server import Closed, Connected, Received, Server, parse_address, show_address
 
 TIMEOUT_S = 5
 
@@ -43,14 +43,14 @@ class Serving(unittest.TestCase):
         sock = self.connect()
         sock.sendall(mute + gain[:5])
         self.assertEqual(self.receive(sock, 41), reply(1))
-        sock.sendall(gain[5:] + admark.poll(3))
+        sock.sendall(gain[5:] + zerodsp.poll(3))
         self.assertEqual(self.receive(sock, 82), reply(2) + reply(3))
         sock.close()
 
         self.assertIsInstance(self.next_event(), Connected)
         received = [self.next_event() for _ in range(3)]
         self.assertEqual([e.outcome.kind for e in received], [Kind.SET, Kind.SET, Kind.POLL])
-        self.assertEqual([e.frame for e in received], [mute, gain, admark.poll(3)])
+        self.assertEqual([e.frame for e in received], [mute, gain, zerodsp.poll(3)])
         closed = self.next_event()
         self.assertEqual((type(closed), closed.frames, closed.polls, closed.leftover), (Closed, 2, 1, 0))
 

@@ -1,4 +1,4 @@
-"""Starts the simulator: `python3 -m admark_sim [-l ADDR] [-m MODEL] [--headless] [-v]`. See simulator/README.md."""
+"""Starts the simulator: `python3 -m zerodsp_sim [-l ADDR] [-m MODEL] [--headless] [-v]`. See simulator/README.md."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ def main(argv: list[str] | None = None) -> int:
     Exits with 2 if an option is wrong or the address cannot be bound, 1 if the window cannot open.
     """
     parser = argparse.ArgumentParser(
-        prog="admark-sim",
+        prog="zerodsp-sim",
         description="Simulates an ADMARK AD42 or AD442 unit: shows, applies and answers the frames clients send.",
     )
     parser.add_argument(
@@ -31,7 +31,7 @@ def main(argv: list[str] | None = None) -> int:
         try:
             from . import ui
         except ImportError as e:
-            print(f"admark-sim: {e}: install python3-tk, or run with --headless", file=sys.stderr)
+            print(f"zerodsp-sim: {e}: install python3-tk, or run with --headless", file=sys.stderr)
             return 1
         return ui.run(unit, args.listen)
 
@@ -41,7 +41,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         server = Server(unit, args.listen, printer.post)
     except OSError as e:
-        print(f"admark-sim: {show_address(args.listen)}: {e.strerror or e}", file=sys.stderr)
+        print(f"zerodsp-sim: {show_address(args.listen)}: {e.strerror or e}", file=sys.stderr)
         return 2
     return headless.run(server, printer)
 

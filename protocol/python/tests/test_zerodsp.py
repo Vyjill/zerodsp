@@ -1,11 +1,11 @@
-"""The Python bindings against libadmark: golden frames, every captured frame, errors, and the codes of admark.h."""
+"""The Python bindings against libzerodsp: golden frames, every captured frame, errors, and the codes of zerodsp.h."""
 
 import re
 import unittest
 from pathlib import Path
 
-import admark
-from admark import AdmarkError, Channel, Command, Error, FilterType, Param
+import zerodsp
+from zerodsp import ZeroDSPError, Channel, Command, Error, FilterType, Param
 
 PROTOCOL = Path(__file__).resolve().parents[2]
 GAIN_IN1_M11 = bytes.fromhex("000c444aed2562d77b2a98a3fd00ff1ca1")
@@ -30,7 +30,7 @@ class Frames(unittest.TestCase):
         for frame in (bytes.fromhex(l) for l in lines if l and not l.startswith("#")):
             try:
                 cmd, seq = Command.decode(frame)
-            except AdmarkError as e:
+            except ZeroDSPError as e:
                 self.assertEqual(e.error, Error.UNSUPPORTED, frame.hex(" "))
                 unsupported[len(frame)] = unsupported.get(len(frame), 0) + 1
                 continue
@@ -39,38 +39,38 @@ class Frames(unittest.TestCase):
         self.assertEqual(decoded, 114)
         self.assertEqual(unsupported, {9: 1, 24: 2, 25: 1, 29: 7, 44: 47}, "same counts as tests/captured.rs")
 
-    def test_eq_gives_the_four_frames_of_admark_set_eq(self) -> None:
+    def test_eq_gives_the_four_frames_of_zerodsp_set_eq(self) -> None:
         cmds = Command.eq(Channel.OUT1, 1, FilterType.BELL, 440, 1.7, -3)
         frames = b"".join(cmd.encode(seq) for cmd, seq in zip(cmds, (0xFD, 0xFE, 0x01, 0x02)))
-        buf, seq = admark.ctypes.create_string_buffer(4 * admark.FRAME_MAX), admark.ctypes.c_uint8(0xFD)
-        n = admark._lib.admark_set_eq(5, 1, 0, 440, 1.7, -3, admark.ctypes.byref(seq), buf, len(buf))
+        buf, seq = zerodsp.ctypes.create_string_buffer(4 * zerodsp.FRAME_MAX), zerodsp.ctypes.c_uint8(0xFD)
+        n = zerodsp._lib.zerodsp_set_eq(5, 1, 0, 440, 1.7, -3, zerodsp.ctypes.byref(seq), buf, len(buf))
         self.assertEqual((frames, seq.value), (buf.raw[:n], 0x03))
-        self.assertEqual([Command.decode(f)[0] for f in admark.split(frames)[0]], cmds)
+        self.assertEqual([Command.decode(f)[0] for f in zerodsp.split(frames)[0]], cmds)
 
     def test_poll_split_and_sequence_bytes(self) -> None:
-        self.assertEqual(admark.poll(0x8B), POLL_8B)
-        self.assertEqual(admark.split(POLL_8B + GAIN_IN1_M11 + POLL_8B[:4]), ([POLL_8B, GAIN_IN1_M11], POLL_8B[:4]))
-        self.assertEqual(admark.split(b"\x00"), ([], b"\x00"))
-        self.assertEqual((admark.frame_len(POLL_8B[:2]), admark.frame_len(b"\x00")), (9, None))
-        self.assertEqual([admark.seq_next(s) for s in (0x00, 0x01, 0xFE, 0xFF)], [0x01, 0x02, 0x01, 0x01])
+        self.assertEqual(zerodsp.poll(0x8B), POLL_8B)
+        self.assertEqual(zerodsp.split(POLL_8B + GAIN_IN1_M11 + POLL_8B[:4]), ([POLL_8B, GAIN_IN1_M11], POLL_8B[:4]))
+        self.assertEqual(zerodsp.split(b"\x00"), ([], b"\x00"))
+        self.assertEqual((zerodsp.frame_len(POLL_8B[:2]), zerodsp.frame_len(b"\x00")), (9, None))
+        self.assertEqual([zerodsp.seq_next(s) for s in (0x00, 0x01, 0xFE, 0xFF)], [0x01, 0x02, 0x01, 0x01])
 
     def test_replies(self) -> None:
         r = reply(0x8B)
-        self.assertEqual((admark.reply_len(r[:9]), admark.reply_len(r[:10])), (None, 41))
-        self.assertEqual(admark.reply_seq(r), 0x8B)
-        with self.assertRaises(AdmarkError) as ctx:
-            admark.reply_seq(r[:40])
+        self.assertEqual((zerodsp.reply_len(r[:9]), zerodsp.reply_len(r[:10])), (None, 41))
+        self.assertEqual(zerodsp.reply_seq(r), 0x8B)
+        with self.assertRaises(ZeroDSPError) as ctx:
+            zerodsp.reply_seq(r[:40])
         self.assertEqual(ctx.exception.error, Error.FRAME)
 
     def test_ranges_and_eq_flag(self) -> None:
-        self.assertEqual(Param.GAIN.range(), admark.Range(-48.0, 12.0, 0.01, True))
+        self.assertEqual(Param.GAIN.range(), zerodsp.Range(-48.0, 12.0, 0.01, True))
         self.assertFalse(Param.EQ_FREQ.range().verified)
         self.assertEqual([p for p in Param if p.is_eq], list(Param)[5:])
 
 
 class Errors(unittest.TestCase):
     def assert_error(self, error: Error, call, *args) -> None:
-        with self.assertRaises(AdmarkError) as ctx:
+        with self.assertRaises(ZeroDSPError) as ctx:
             call(*args)
         self.assertEqual(ctx.exception.error, error)
         self.assertIsInstance(ctx.exception, ValueError)
@@ -88,7 +88,7 @@ class Errors(unittest.TestCase):
         self.assert_error(Error.UNKNOWN, encode, Param.LINK, Channel.OUT3, 1)
         self.assert_error(Error.SEQ, encode_seq, 0xFF)
         self.assert_error(Error.SEQ, encode_seq, 0x101)
-        self.assert_error(Error.SEQ, admark.poll, 0)
+        self.assert_error(Error.SEQ, zerodsp.poll, 0)
         self.assert_error(Error.PARAM, encode, 42, Channel.OUT1, 0)
         self.assert_error(Error.FRAME, Command.decode, GAIN_IN1_M11[:-1])
         self.assert_error(Error.FRAME, Command.decode, b"")
@@ -96,11 +96,11 @@ class Errors(unittest.TestCase):
 
 
 class Header(unittest.TestCase):
-    def test_codes_match_admark_h(self) -> None:
-        header = (PROTOCOL / "include/admark.h").read_text()
-        defines = {k: int(v) for k, v in re.findall(r"#define ADMARK_(\w+) (-?\d+)", header)}
-        enums = {k: int(v) for k, v in re.findall(r"ADMARK_(\w+) = (-?\d+)", header)}
-        sizes = {"FRAME_MAX": admark.FRAME_MAX, "CHANNELS": admark.CHANNELS, "BANDS": admark.BANDS}
+    def test_codes_match_zerodsp_h(self) -> None:
+        header = (PROTOCOL / "include/zerodsp.h").read_text()
+        defines = {k: int(v) for k, v in re.findall(r"#define ZERODSP_(\w+) (-?\d+)", header)}
+        enums = {k: int(v) for k, v in re.findall(r"ZERODSP_(\w+) = (-?\d+)", header)}
+        sizes = {"FRAME_MAX": zerodsp.FRAME_MAX, "CHANNELS": zerodsp.CHANNELS, "BANDS": zerodsp.BANDS}
         self.assertEqual(defines, sizes | {c.name: c.value for c in Channel})
         prefixed = {"PARAM": Param, "FILTER": FilterType, "ERROR": Error}
         self.assertEqual(enums, {f"{p}_{m.name}": m.value for p, e in prefixed.items() for m in e})
@@ -109,8 +109,8 @@ class Header(unittest.TestCase):
         pyproject = (PROTOCOL / "python/pyproject.toml").read_text()
         crate = (PROTOCOL / "Cargo.toml").read_text()
         pattern = re.compile(r'^version = "(.+)"$', re.M)
-        self.assertEqual(pattern.search(pyproject)[1], admark.version())
-        self.assertEqual(pattern.search(crate)[1], admark.version())
+        self.assertEqual(pattern.search(pyproject)[1], zerodsp.version())
+        self.assertEqual(pattern.search(crate)[1], zerodsp.version())
 
 
 if __name__ == "__main__":

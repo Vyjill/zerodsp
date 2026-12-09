@@ -8,8 +8,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from enum import Enum
 
-import admark
-from admark import BANDS, AdmarkError, Channel, Command, Error, FilterType, Param
+import zerodsp
+from zerodsp import BANDS, ZeroDSPError, Channel, Command, Error, FilterType, Param
 
 from . import words
 
@@ -112,12 +112,12 @@ def handle(unit: Unit, frame: bytes, last: int | None) -> Outcome:
     `last` is None for the first frame of a connection: no sequence jump can be reported then.
     """
     seq = frame[-2] if len(frame) >= 2 and frame[-2] not in (0x00, 0xFF) else None
-    expected = admark.seq_next(last) if last is not None else None
+    expected = zerodsp.seq_next(last) if last is not None else None
     expected = expected if seq is not None and seq != expected else None
     try:
         cmd, _ = Command.decode(frame)
-    except AdmarkError as e:
-        if seq is not None and frame == admark.poll(seq):
+    except ZeroDSPError as e:
+        if seq is not None and frame == zerodsp.poll(seq):
             return Outcome(Kind.POLL, "poll", "", seq, expected, reply(seq))
         if e.error in (Error.FRAME, Error.SEQ) or seq is None:
             return Outcome(Kind.MALFORMED, str(e), "no reply", seq, expected, None)

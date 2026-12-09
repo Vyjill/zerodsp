@@ -1,16 +1,16 @@
-# admark-link
+# zerodsp-link
 
 For a developer who sends frames to a unit from Rust, or who changes how the CLI and the GUI talk to one. It says what the crate does, what it leaves to the caller, and how it fails.
 
-`admark-link` opens a TCP connection to an AD42 or AD442, sends one frame, and waits for the reply that carries its sequence byte. The CLI and the GUI both use it. Frames come from [`admark-protocol`](../protocol/README.md).
+`zerodsp-link` opens a TCP connection to an AD42 or AD442, sends one frame, and waits for the reply that carries its sequence byte. The CLI and the GUI both use it. Frames come from [`zerodsp-protocol`](../protocol/README.md).
 
 ## Send a frame
 
 ```rust
 use std::time::Duration;
 
-use admark::{Channel::Out, Command, Seq};
-use admark_link::Link;
+use zerodsp::{Channel::Out, Command, Seq};
+use zerodsp_link::Link;
 
 let mut link = Link::connect("169.254.107.75", Duration::from_millis(500))?;
 let seq = Seq::FIRST;

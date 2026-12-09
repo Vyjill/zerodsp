@@ -5,9 +5,9 @@
 # ///
 """ADMARK OUTPUT delay mini-probe (passive; three edits on each of 4 outputs).
 
-Place beside admark_probe.py and admark_gain_sweep.py. Requires Scapy and Npcap.
-    py admark_output_delay_probe.py --iface "Ethernet" --model AD42
-    py admark_output_delay_probe.py --analyze admark_output_delay_YYYYMMDD_HHMMSS.pcap
+Place beside zerodsp_probe.py and zerodsp_gain_sweep.py. Requires Scapy and Npcap.
+    py zerodsp_output_delay_probe.py --iface "Ethernet" --model AD42
+    py zerodsp_output_delay_probe.py --analyze admark_output_delay_YYYYMMDD_HHMMSS.pcap
 
 In the OEM GUI: select the desired DSP; unlink the FOUR OUTPUT channels;
 select OUTPUT delay in milliseconds, and set all four to 0 ms beforehand.
@@ -26,8 +26,8 @@ from pathlib import Path
 import sys
 import time
 
-from admark_probe import CaptureSession, apipa, show_interfaces
-from admark_gain_sweep import extract_requests
+from zerodsp_probe import CaptureSession, apipa, show_interfaces
+from zerodsp_gain_sweep import extract_requests
 
 PORT = 50675
 POLL_PREFIX = bytes.fromhex('00 04 44 4a fd 00 ff')

@@ -1,7 +1,7 @@
 //! Command-line words ↔ commands: `out1.eq1 type=bell freq=440`, and back. Pure functions, no I/O.
 //! The syntax is in README.md, "What a target and a field are".
 
-use admark::{BANDS, CHANNELS, Channel, Command, EqField, Error, FilterType, Frame, Param, Seq};
+use zerodsp::{BANDS, CHANNELS, Channel, Command, EqField, Error, FilterType, Frame, Param, Seq};
 
 /// Other names `type=` accepts, with the filter type each stands for.
 pub const ALIASES: [(&str, FilterType); 1] = [("peak", FilterType::Bell)];
@@ -94,7 +94,7 @@ pub fn label(frame: &Frame, cmd: &Command) -> String {
 /// Reads every frame of `stream`. Returns each frame with its `set` text, `# poll` for a poll,
 /// or why it could not be read. An incomplete tail comes last, as an error.
 pub fn decode(stream: &[u8]) -> Vec<(&[u8], Result<String, String>)> {
-    let mut frames = admark::split(stream);
+    let mut frames = zerodsp::split(stream);
     let mut out: Vec<_> = frames.by_ref().map(|f| (f, read(f))).collect();
     if !frames.rest().is_empty() {
         out.push((frames.rest(), Err("incomplete frame".into())));
@@ -265,13 +265,13 @@ fn read(frame: &[u8]) -> Result<String, String> {
 }
 
 fn is_poll(frame: &[u8]) -> bool {
-    frame.len() >= 2 && Seq::new(frame[frame.len() - 2]).is_ok_and(|s| *admark::poll(s) == *frame)
+    frame.len() >= 2 && Seq::new(frame[frame.len() - 2]).is_ok_and(|s| *zerodsp::poll(s) == *frame)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use admark::Channel::{In, Out};
+    use zerodsp::Channel::{In, Out};
 
     const ALL: Allow = Allow { unverified: true, force: true };
 

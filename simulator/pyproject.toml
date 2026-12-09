@@ -1,8 +1,8 @@
-# Simulated ADMARK unit. Needs the admark package of protocol/python, which is not on PyPI:
+# Simulated ADMARK unit. Needs the zerodsp package of protocol/python, which is not on PyPI:
 # install both at once, `pip install -e protocol/python -e simulator`. See README.md.
 
 [project]
-name = "admark-sim"
+name = "zerodsp-sim"
 version = "0.1.1"
 description = "Simulated ADMARK AD42/AD442 unit on TCP, with a Tkinter window"
 readme = "README.md"
@@ -10,11 +10,11 @@ requires-python = ">=3.10"
 license = "MIT-0"
 
 [project.scripts]
-admark-sim = "admark_sim.__main__:main"
+zerodsp-sim = "zerodsp_sim.__main__:main"
 
 [build-system]
 requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["admark_sim"]
+packages = ["zerodsp_sim"]

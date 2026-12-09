@@ -4,19 +4,19 @@ For a developer who builds the simulator, or who tests the CLI or the GUI withou
 
 Status: built, and tested against the CLI and the GUI.
 
-The simulator pretends to be an AD42 or AD442 on TCP port 50675. It shows each frame it receives, in hex and decoded. It keeps the state those frames set, shows it, and answers like a unit. It is written in Python on the [`admark` package](../protocol/python/README.md), with a Tkinter window.
+The simulator pretends to be an AD42 or AD442 on TCP port 50675. It shows each frame it receives, in hex and decoded. It keeps the state those frames set, shows it, and answers like a unit. It is written in Python on the [`zerodsp` package](../protocol/python/README.md), with a Tkinter window.
 
 ## Run it
 
 ```sh
 make sim                                     # window on 127.0.0.1:50675; or make -C simulator run ARGS="-m ad442"
 make -C simulator headless ARGS=-v           # no window: one line per frame on stdout
-admark -H 127.0.0.1 set out1 mute=on         # in another shell
-ADMARK_HOST=127.0.0.1 ADMARK_UNVERIFIED=1 make run    # or the GUI, with the simulator as a live unit
+zerodsp -H 127.0.0.1 set out1 mute=on         # in another shell
+ZERODSP_HOST=127.0.0.1 ZERODSP_UNVERIFIED=1 make run    # or the GUI, with the simulator as a live unit
 make -C simulator test                       # also part of make test
 ```
 
-Or install both packages, then run `admark-sim`: `pip install -e protocol/python -e simulator`. Install them in one command: `admark` is not on PyPI.
+Or install both packages, then run `zerodsp-sim`: `pip install -e protocol/python -e simulator`. Install them in one command: `zerodsp` is not on PyPI.
 
 | Option | Default | Does |
 |:--|:--|:--|
@@ -31,7 +31,7 @@ Or install both packages, then run `admark-sim`: `pip install -e protocol/python
 |:--|:--|:--|:--|
 | Set frame | Changed | Yes | `out1 mute=on`, was `off` |
 | Poll | Unchanged | Yes | `poll` |
-| Well-formed, not read by `admark`: 24-byte EQ, 29-byte delay, `ea` | Unchanged | Yes | `not read`, and the library's reason |
+| Well-formed, not read by `zerodsp`: 24-byte EQ, 29-byte delay, `ea` | Unchanged | Yes | `not read`, and the library's reason |
 | Malformed, or sequence byte `00` or `ff` | Unchanged | No | `malformed`, and the reason |
 
 - **Reply**: `44 44 57 00 00 00 00 <seq> 00 1f`, then the 31-byte body of the most common captured reply. 41 bytes, for a set frame and a poll alike.
@@ -56,7 +56,7 @@ Or install both packages, then run `admark-sim`: `pip install -e protocol/python
 ## How the window looks
 
 ```text
-┌─ ADMARK simulator · AD42 · 127.0.0.1:50675 ──────────────────────────────────────────┐
+┌─ ZeroDSP simulator · AD42 · 127.0.0.1:50675 ─────────────────────────────────────────┐
 │ 2 clients · 14 frames · 31.9 polls/s        [Reset state] [Clear log] [Save log]     │
 │ [ ] Show polls   [ ] Show replies   [ ] Pause log                                    │
 ├─ Channels ────────────────────────────────────┬─ EQ · out1 ──────────────────────────┤
@@ -79,10 +79,10 @@ Or install both packages, then run `admark-sim`: `pip install -e protocol/python
 | EQ | The 10 bands of one channel | Follows the channel of the last EQ frame. A click on a channel pins it. |
 | Frames | One row per frame, newest at the bottom | Scrolls with new rows, unless scrolled up. Keeps the last 5000. |
 
-- **Decoded** uses the `set` words the CLI prints, so a line can be replayed with `admark set`.
+- **Decoded** uses the `set` words the CLI prints, so a line can be replayed with `zerodsp set`.
 - Row colours: poll grey, not read orange, malformed red, sequence jump on yellow.
 - Polls are hidden by default: ALLControl sends 16 a second to each unit.
-- Ctrl-C copies the hex of the selected rows, one frame per line, ready for `admark decode`.
+- Ctrl-C copies the hex of the selected rows, one frame per line, ready for `zerodsp decode`.
 - **Save log** writes every frame in hex, one per line, in the same form.
 
 ## How the code is split
@@ -91,16 +91,16 @@ Or install both packages, then run `admark-sim`: `pip install -e protocol/python
 simulator/
 ├── README.md          this page
 ├── Makefile           run, headless, test; sets PYTHONPATH to both packages
-├── pyproject.toml     package admark-sim; needs admark, from protocol/python
-├── admark_sim/
+├── pyproject.toml     package zerodsp-sim; needs zerodsp, from protocol/python
+├── zerodsp_sim/
 │   ├── __main__.py    options; starts the window, or the headless log
-│   ├── words.py       Command → set words, as `admark decode` prints them
+│   ├── words.py       Command → set words, as `zerodsp decode` prints them
 │   ├── core.py        Unit state, handle(frame) → Outcome, reply(). Pure: no I/O.
 │   ├── server.py      TCP listener, one thread per client, events on a queue
 │   ├── headless.py    --headless: events as text lines; Enter prints the state
 │   └── ui.py          Tkinter window; drains the queue every 50 ms
 └── tests/
-    ├── support.py     paths, the admark binary, a child's PYTHONPATH
+    ├── support.py     paths, the zerodsp binary, a child's PYTHONPATH
     └── test_*.py      one file per module; test_headless.py runs the CLI against it
 ```
 
@@ -111,16 +111,16 @@ simulator/
 | Only the Tk thread touches widgets. It reads a `queue.Queue` with `after(50)`. | Tkinter is not thread-safe |
 | One lock around the `Unit` | Clients share it |
 | `--headless` runs the same core and server | CI has no display |
-| No codec here: every byte goes through `admark` | One codec, in Rust |
+| No codec here: every byte goes through `zerodsp` | One codec, in Rust |
 
 ## How it is tested
 
 | Part | Test |
 |:--|:--|
-| `core` | Each row of the frame table, the sequence jump, the reply header through `admark.reply_seq` |
-| `words` | Every frame of `protocol/tests/data/frames.hex` reads as `admark decode` prints it. Skipped if `admark` is not built. |
+| `core` | Each row of the frame table, the sequence jump, the reply header through `zerodsp.reply_seq` |
+| `words` | Every frame of `protocol/tests/data/frames.hex` reads as `zerodsp decode` prints it. Skipped if `zerodsp` is not built. |
 | `server` | Real sockets on port 0: frames in one write, a frame split across writes, two clients |
-| End to end | `admark set` and `admark poll` against `--headless`, then the printed state |
+| End to end | `zerodsp set` and `zerodsp poll` against `--headless`, then the printed state |
 | GUI | `gui/core/tests/simulator.rs`: edits and an undo on a live unit, then the printed state |
 | `ui` | Opens and closes the window. Skipped without a display. |
 

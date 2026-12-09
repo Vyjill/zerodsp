@@ -3,7 +3,7 @@
 # requires-python = ">=3.9"
 # dependencies = ["scapy"]
 # ///
-"""ADMARK DECIMAL GAIN PROBE — v0.4; companion to admark_probe.py.
+"""ADMARK DECIMAL GAIN PROBE — v0.4; companion to zerodsp_probe.py.
 
 GOAL
     Collect controlled, manually labeled input-gain changes from AD42/AD442
@@ -12,16 +12,16 @@ GOAL
     -48 dB -> 00 00? and +12 dB -> ff ff? THESE ARE HYPOTHESES.
 
 DEPENDENCIES / FILES
-    Keep admark_probe.py (original capture tool), admark_gain_sweep.py (v0.3
+    Keep zerodsp_probe.py (original capture tool), zerodsp_gain_sweep.py (v0.3
     stream parser) and THIS script in one directory. Requires Scapy + Npcap.
     Never writes to DSP or manipulates the GUI; captures Ethernet passively.
 
 RUN
-    py admark_gain_decimal.py --list-ifaces
-    py admark_gain_decimal.py --iface "Ethernet" --model AD42
-    py admark_gain_decimal.py --iface "Ethernet" --model AD42 --quick
-    py admark_gain_decimal.py --iface "Ethernet" --model AD42 --target-ip 169.254.x.y
-    py admark_gain_decimal.py --analyze admark_decimal_YYYYMMDD_HHMMSS.pcap
+    py zerodsp_gain_decimal.py --list-ifaces
+    py zerodsp_gain_decimal.py --iface "Ethernet" --model AD42
+    py zerodsp_gain_decimal.py --iface "Ethernet" --model AD42 --quick
+    py zerodsp_gain_decimal.py --iface "Ethernet" --model AD42 --target-ip 169.254.x.y
+    py zerodsp_gain_decimal.py --analyze admark_decimal_YYYYMMDD_HHMMSS.pcap
 
 METHOD
     - Preflight: refuse to start GUI experiments unless the selected NIC sees
@@ -63,11 +63,11 @@ import time
 from typing import Any
 
 try:
-    from admark_probe import CaptureSession, apipa, conf, print_inventory, show_interfaces
-    from admark_gain_sweep import extract_requests, likely_target
+    from zerodsp_probe import CaptureSession, apipa, conf, print_inventory, show_interfaces
+    from zerodsp_gain_sweep import extract_requests, likely_target
 except ImportError as exc:
     raise SystemExit(
-        "Keep admark_gain_decimal.py, admark_probe.py, and admark_gain_sweep.py "
+        "Keep zerodsp_gain_decimal.py, zerodsp_probe.py, and zerodsp_gain_sweep.py "
         "together; install Scapy: py -m pip install scapy"
     ) from exc
 

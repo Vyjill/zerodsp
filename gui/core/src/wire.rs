@@ -1,10 +1,10 @@
-//! Which fields of a [`Program`] a frame can set, as [`admark::Command`]s.
+//! Which fields of a [`Program`] a frame can set, as [`zerodsp::Command`]s.
 //!
 //! Only gain, delay, mute, polarity, the 1/2 links and the PEQ have known commands. Every other field
 //! (names, source, HPF, LPF, limiter, compressor, routing, FIR, 3/4 links, unit settings) stays in the GUI.
 //! See docs/wire-format.md, "Which command IDs are known".
 
-use admark::{Channel as Wire, Command, EqField, FilterType as WireType};
+use zerodsp::{Channel as Wire, Command, EqField, FilterType as WireType};
 
 use crate::model::{default_peq, Bus, Channel, ChannelRef, FilterType, Program};
 
@@ -145,7 +145,7 @@ mod tests {
         let all = controls(&program());
         assert_eq!(all.len(), 2 + 8 * 3 + 4 + 8 * 10 * 5);
         for cmd in &all {
-            cmd.encode(admark::Seq::FIRST).unwrap_or_else(|e| panic!("{}: {e}", label(cmd)));
+            cmd.encode(zerodsp::Seq::FIRST).unwrap_or_else(|e| panic!("{}: {e}", label(cmd)));
         }
     }
 

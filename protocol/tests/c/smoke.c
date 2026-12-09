@@ -1,6 +1,6 @@
-/* Smoke test of the C ABI: builds against admark.h, links libadmark, checks frames quoted in docs/wire-format.md. */
+/* Smoke test of the C ABI: builds against zerodsp.h, links libzerodsp, checks frames quoted in docs/wire-format.md. */
 
-#include <admark.h>
+#include <zerodsp.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -26,44 +26,44 @@ static const uint8_t EQ_OUT1_B1[] = {
 };
 
 int main(void) {
-    uint8_t buf[4 * ADMARK_FRAME_MAX];
+    uint8_t buf[4 * ZERODSP_FRAME_MAX];
 
-    int32_t n = admark_set(ADMARK_PARAM_GAIN, ADMARK_IN1, 0, -11.0, 0x1c, buf, sizeof buf);
+    int32_t n = zerodsp_set(ZERODSP_PARAM_GAIN, ZERODSP_IN1, 0, -11.0, 0x1c, buf, sizeof buf);
     CHECK(n == (int32_t)sizeof GAIN_IN1_M11 && memcmp(buf, GAIN_IN1_M11, sizeof GAIN_IN1_M11) == 0);
 
     uint8_t seq = 0x01;
-    n = admark_set_eq(ADMARK_OUT1, 1, ADMARK_FILTER_BELL, 440, 1.7, -3, &seq, buf, sizeof buf);
+    n = zerodsp_set_eq(ZERODSP_OUT1, 1, ZERODSP_FILTER_BELL, 440, 1.7, -3, &seq, buf, sizeof buf);
     CHECK(n == (int32_t)sizeof EQ_OUT1_B1 && memcmp(buf, EQ_OUT1_B1, sizeof EQ_OUT1_B1) == 0);
     CHECK(seq == 0x05);
 
-    CHECK(admark_set(ADMARK_PARAM_GAIN, ADMARK_IN1, 0, -11.0, 0x1c, buf, 16) == ADMARK_ERROR_BUFFER);
-    CHECK(admark_set(ADMARK_PARAM_POLARITY, ADMARK_IN1, 0, 1, 0x01, buf, sizeof buf) == ADMARK_ERROR_ABSENT);
-    CHECK(admark_set(ADMARK_PARAM_EQ_GAIN, ADMARK_OUT1, 11, 0, 0x01, buf, sizeof buf) == ADMARK_ERROR_BAND);
-    CHECK(admark_set_eq(ADMARK_OUT1, 1, ADMARK_FILTER_BELL, 440, 1.7, -3, NULL, buf, sizeof buf) == ADMARK_ERROR_NULL);
+    CHECK(zerodsp_set(ZERODSP_PARAM_GAIN, ZERODSP_IN1, 0, -11.0, 0x1c, buf, 16) == ZERODSP_ERROR_BUFFER);
+    CHECK(zerodsp_set(ZERODSP_PARAM_POLARITY, ZERODSP_IN1, 0, 1, 0x01, buf, sizeof buf) == ZERODSP_ERROR_ABSENT);
+    CHECK(zerodsp_set(ZERODSP_PARAM_EQ_GAIN, ZERODSP_OUT1, 11, 0, 0x01, buf, sizeof buf) == ZERODSP_ERROR_BAND);
+    CHECK(zerodsp_set_eq(ZERODSP_OUT1, 1, ZERODSP_FILTER_BELL, 440, 1.7, -3, NULL, buf, sizeof buf) == ZERODSP_ERROR_NULL);
 
     uint8_t param, channel, band, s;
     double value;
-    n = admark_decode(GAIN_IN1_M11, sizeof GAIN_IN1_M11, &param, &channel, &band, &value, &s);
+    n = zerodsp_decode(GAIN_IN1_M11, sizeof GAIN_IN1_M11, &param, &channel, &band, &value, &s);
     CHECK(n == (int32_t)sizeof GAIN_IN1_M11);
-    CHECK(param == ADMARK_PARAM_GAIN && channel == ADMARK_IN1 && band == 0 && value == -11.0 && s == 0x1c);
-    CHECK(admark_decode(EQ_OUT1_B1, 16, NULL, NULL, &band, &value, NULL) == 16);
-    CHECK(band == 1 && value == ADMARK_FILTER_BELL);
+    CHECK(param == ZERODSP_PARAM_GAIN && channel == ZERODSP_IN1 && band == 0 && value == -11.0 && s == 0x1c);
+    CHECK(zerodsp_decode(EQ_OUT1_B1, 16, NULL, NULL, &band, &value, NULL) == 16);
+    CHECK(band == 1 && value == ZERODSP_FILTER_BELL);
 
     double min, max, step;
-    CHECK(admark_range(ADMARK_PARAM_GAIN, &min, &max, &step) == 1 && min == -48.0 && max == 12.0 && step == 0.01);
-    CHECK(admark_range(ADMARK_PARAM_EQ_Q, NULL, NULL, &step) == 0 && step == 0.1);
-    CHECK(admark_verified(ADMARK_PARAM_EQ_FREQ, ADMARK_OUT1, 10) == 1);
-    CHECK(admark_verified(ADMARK_PARAM_EQ_FREQ, ADMARK_IN1, 1) == 0);
+    CHECK(zerodsp_range(ZERODSP_PARAM_GAIN, &min, &max, &step) == 1 && min == -48.0 && max == 12.0 && step == 0.01);
+    CHECK(zerodsp_range(ZERODSP_PARAM_EQ_Q, NULL, NULL, &step) == 0 && step == 0.1);
+    CHECK(zerodsp_verified(ZERODSP_PARAM_EQ_FREQ, ZERODSP_OUT1, 10) == 1);
+    CHECK(zerodsp_verified(ZERODSP_PARAM_EQ_FREQ, ZERODSP_IN1, 1) == 0);
 
-    CHECK(admark_poll(0x8b, buf, sizeof buf) == 9 && buf[7] == 0x8b && buf[8] == 0x29);
-    CHECK(admark_seq_next(0xfe) == 0x01 && admark_seq_next(0x00) == 0x01);
-    CHECK(strcmp(admark_strerror(ADMARK_ERROR_NULL), "NULL pointer") == 0);
-    CHECK(strcmp(admark_version(), "") != 0);
+    CHECK(zerodsp_poll(0x8b, buf, sizeof buf) == 9 && buf[7] == 0x8b && buf[8] == 0x29);
+    CHECK(zerodsp_seq_next(0xfe) == 0x01 && zerodsp_seq_next(0x00) == 0x01);
+    CHECK(strcmp(zerodsp_strerror(ZERODSP_ERROR_NULL), "NULL pointer") == 0);
+    CHECK(strcmp(zerodsp_version(), "") != 0);
 
     if (failures) {
         fprintf(stderr, "%d check(s) failed\n", failures);
         return 1;
     }
-    printf("C smoke test passed, libadmark %s\n", admark_version());
+    printf("C smoke test passed, libzerodsp %s\n", zerodsp_version());
     return 0;
 }

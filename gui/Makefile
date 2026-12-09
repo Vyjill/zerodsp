@@ -5,18 +5,18 @@ MOCK := ui/mock/session.json
 TAURI_LIBS := webkit2gtk-4.1 javascriptcoregtk-4.1 libsoup-3.0
 
 ifeq ($(OS),Windows_NT)
-RUN_COMMAND := cargo run -p admark-gui
-GUI_BINARY := target/release/admark-gui.exe
+RUN_COMMAND := cargo run -p zerodsp-gui
+GUI_BINARY := target/release/zerodsp-gui.exe
 deps: ## Check that the system libraries Tauri needs are installed
 	@echo Skipping the WebKitGTK check on Windows; Tauri uses WebView2.
 else ifeq ($(shell uname -s),Darwin)
-RUN_COMMAND := RUST_BACKTRACE=1 cargo run -p admark-gui
-GUI_BINARY := target/release/admark-gui
+RUN_COMMAND := RUST_BACKTRACE=1 cargo run -p zerodsp-gui
+GUI_BINARY := target/release/zerodsp-gui
 deps: ## Check that the system libraries Tauri needs are installed
 	@echo Skipping the WebKitGTK check on macOS: Tauri uses the system WKWebView.
 else
-RUN_COMMAND := RUST_BACKTRACE=1 cargo run -p admark-gui
-GUI_BINARY := target/release/admark-gui
+RUN_COMMAND := RUST_BACKTRACE=1 cargo run -p zerodsp-gui
+GUI_BINARY := target/release/zerodsp-gui
 deps: ## Check that the system libraries Tauri needs are installed
 	@pkg-config --exists $(TAURI_LIBS) || { \
 	  echo "WebKitGTK dev libraries missing. Install them with:"; \
@@ -36,7 +36,7 @@ run: deps ## Run the app, debug build: backtraces on, inspector on Ctrl+Shift+I
 
 # Without custom-protocol, Tauri stays in dev mode even in a release build: devCsp, dev asset lookup.
 release: deps ## Build the optimised production binary
-	cargo build --release -p admark-gui --features tauri/custom-protocol
+	cargo build --release -p zerodsp-gui --features tauri/custom-protocol
 	@echo Built $(GUI_BINARY)
 
 preview: $(MOCK) ## Serve the GUI to a browser on localhost:PORT (8000), no Tauri needed
@@ -45,18 +45,18 @@ preview: $(MOCK) ## Serve the GUI to a browser on localhost:PORT (8000), no Taur
 mock: $(MOCK) ## Regenerate the browser preview data from Session::mock
 
 $(MOCK): $(wildcard core/src/*.rs) core/examples/dump_mock.rs
-	cargo run -q -p admark-core --example dump_mock > $@.tmp && mv $@.tmp $@
+	cargo run -q -p zerodsp-core --example dump_mock > $@.tmp && mv $@.tmp $@
 
 test: ## Run the Rust model tests and the JavaScript tests
-	cargo test -p admark-core
+	cargo test -p zerodsp-core
 	node --test ui-tests/*.test.js
 
 lint: ## Run clippy on the model and syntax-check every JavaScript module
-	cargo clippy -p admark-core --all-targets -- -D warnings
+	cargo clippy -p zerodsp-core --all-targets -- -D warnings
 	@for f in ui/js/*.js ui/js/pages/*.js ui-tests/*.js; do node --check $$f || exit 1; done
 
 lint-shell: deps ## Run clippy on the Tauri shell, which needs the WebKitGTK libraries
-	cargo clippy -p admark-gui --all-targets --locked -- -D warnings
+	cargo clippy -p zerodsp-gui --all-targets --locked -- -D warnings
 
 clean: ## Delete Cargo build output (target/)
 	cargo clean

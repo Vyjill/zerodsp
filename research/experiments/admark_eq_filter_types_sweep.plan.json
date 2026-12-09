@@ -7,7 +7,7 @@
     "Notch was mapped in the previous capture, so it is intentionally omitted here.",
     "Each step changes only the Output 1 EQ Band 1 filter-type dropdown, without other adjustments.",
     "All numerical settings and link state are operator-intended, not read back by the capture script.",
-    "This custom plan is an input to the existing passive admark_inventory_mapper.py; no separate new capture program is needed."
+    "This custom plan is an input to the existing passive zerodsp_inventory_mapper.py; no separate new capture program is needed."
   ],
   "actions": [
     {

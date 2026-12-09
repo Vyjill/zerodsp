@@ -23,7 +23,7 @@ make run        # `make` alone lists every target
 
 No Node, bundler or `tauri-cli` is needed: Tauri serves `ui/` as is. The web inspector opens with Ctrl+Shift+I.
 
-`make release` builds the optimised binary at `target/release/admark-gui` (`.exe` on Windows), with the web files inside it. It needs the `tauri/custom-protocol` feature: without it, Tauri stays in dev mode.
+`make release` builds the optimised binary at `target/release/zerodsp-gui` (`.exe` on Windows), with the web files inside it. It needs the `tauri/custom-protocol` feature: without it, Tauri stays in dev mode.
 
 On macOS, `bash ../tools/package.sh macos-arm64 gui` also wraps the binary into `ZeroDSP.app`, zipped in `../dist/`, with the CLI and the library.
 
@@ -39,14 +39,14 @@ These frames drive power amplifiers. On a real unit, run [the unit checks](../do
 
 ```sh
 make -C ../simulator headless             # a simulated AD42 on 127.0.0.1:50675
-ADMARK_HOST=127.0.0.1 ADMARK_UNVERIFIED=1 make run    # the GUI, connected to it
+ZERODSP_HOST=127.0.0.1 ZERODSP_UNVERIFIED=1 make run    # the GUI, connected to it
 ```
 
 | Variable | Does |
 |:--|:--|
-| `ADMARK_HOST` | Connects to this unit at start-up |
-| `ADMARK_MODEL` | `AD442` makes it an AD442. AD42 otherwise. |
-| `ADMARK_UNVERIFIED` | `1` also sends frames never seen in a capture. Fine for the simulator; on a real unit, see below. |
+| `ZERODSP_HOST` | Connects to this unit at start-up |
+| `ZERODSP_MODEL` | `AD442` makes it an AD442. AD42 otherwise. |
+| `ZERODSP_UNVERIFIED` | `1` also sends frames never seen in a capture. Fine for the simulator; on a real unit, see below. |
 
 Or click **+** next to Units, then type the address: `192.168.1.50`, a name, or `host:port`.
 
@@ -80,7 +80,7 @@ make lint   # clippy on the model, syntax check of every JS module
 ```
 
 - The smoke test runs the whole GUI on a small fake DOM (`ui-tests/fakedom.js`). It catches build and wiring errors, not layout ones.
-- `core/tests/simulator.rs` edits a live unit, then reads the simulator's state. Without `python3` or libadmark (`make -C ../protocol lib`), it is skipped with a message.
+- `core/tests/simulator.rs` edits a live unit, then reads the simulator's state. Without `python3` or libzerodsp (`make -C ../protocol lib`), it is skipped with a message.
 
 ## Where each ALLControl function lives
 
@@ -137,7 +137,7 @@ Paste, load and save use REW's filter table: the equaliser name, a header row, o
 
 ```text
 widget → ctx.set(pointer, value) → queue → invoke("apply", {id, op}) → Session::apply → View → widgets
-                                         live unit: wire::changes → link thread → admark-link → TCP 50675
+                                         live unit: wire::changes → link thread → zerodsp-link → TCP 50675
 ```
 
 An edit is one JSON op:
@@ -176,11 +176,11 @@ The link thread (`core/src/link.rs`) does the same for frames:
 
 | Path | Holds |
 |:--|:--|
-| `core/` | `admark-core`: model, catalog of ranges, session with undo and presets, meter simulation. No Tauri. |
+| `core/` | `zerodsp-core`: model, catalog of ranges, session with undo and presets, meter simulation. No Tauri. |
 | `core/src/wire.rs` | Which model fields a frame can set, as protocol commands |
-| `core/src/link.rs` | One thread per live unit: command queue, polls, reconnects, over `admark-link` |
+| `core/src/link.rs` | One thread per live unit: command queue, polls, reconnects, over `zerodsp-link` |
 | `core/tests/simulator.rs` | A live unit against the Python simulator |
-| `src-tauri/` | `admark-gui`: Tauri shell, one command per session method |
+| `src-tauri/` | `zerodsp-gui`: Tauri shell, one command per session method |
 | `ui/js/app.js` | Window chrome, edit queue, shortcuts, meter and link polling, the connect dialog |
 | `ui/js/pages/` | One module per page |
 | `ui/js/widgets.js` | Bound controls: number field, fader, meter, toggle, drop-down |

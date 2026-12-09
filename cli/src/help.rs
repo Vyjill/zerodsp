@@ -1,16 +1,16 @@
 //! The reference sections that end each help page. Ranges, steps, channels, bands and verified addresses
 //! are computed from the library, so the help cannot drift from what `set` accepts.
 
-use admark::{BANDS, CHANNELS, Channel, Command, FilterType, Param, Seq};
-use admark_link::{CONNECT_TIMEOUT, PORT};
 use clap::builder::styling::Styles;
+use zerodsp::{BANDS, CHANNELS, Channel, Command, FilterType, Param, Seq};
+use zerodsp_link::{CONNECT_TIMEOUT, PORT};
 
 use crate::args::{ALIASES, channel_name, field_name, flag_words, type_name, unit};
 
 /// Styles of every help page. The sections built here reuse its header and literal styles.
 pub const STYLES: Styles = Styles::styled();
 
-/// Returns the reference that ends `admark --help`.
+/// Returns the reference that ends `zerodsp --help`.
 pub fn main() -> String {
     page(&[
         section(
@@ -29,10 +29,10 @@ pub fn main() -> String {
         section(
             "Examples",
             &[
-                row("admark -H 169.254.107.75 set out1 mute=on", "Mute output 1"),
-                row("admark set -n out1.eq1 type=bell freq=440", "Print the two frames, send nothing"),
-                row("admark decode 000c444aed2562d77b2a98a3fd00ff1ca1", "Prints in1 gain=-11"),
-                row("admark poll -c 0 -i 1000", "Poll once a second until Ctrl-C"),
+                row("zerodsp -H 169.254.107.75 set out1 mute=on", "Mute output 1"),
+                row("zerodsp set -n out1.eq1 type=bell freq=440", "Print the two frames, send nothing"),
+                row("zerodsp decode 000c444aed2562d77b2a98a3fd00ff1ca1", "Prints in1 gain=-11"),
+                row("zerodsp poll -c 0 -i 1000", "Poll once a second until Ctrl-C"),
             ],
         ),
         exit_codes(&[
@@ -41,17 +41,17 @@ pub fn main() -> String {
             "Connection failed or closed, or a malformed reply",
             "Sent, but at least one frame got no reply within --timeout",
         ]),
-        format!("{} lists every target, field, value and range.\n", literal("admark help set")),
+        format!("{} lists every target, field, value and range.\n", literal("zerodsp help set")),
     ])
 }
 
-/// Returns the usage line of `admark set`, which `-f` makes two.
+/// Returns the usage line of `zerodsp set`, which `-f` makes two.
 pub fn set_usage() -> String {
-    let set = literal("admark set");
+    let set = literal("zerodsp set");
     format!("{set} [OPTIONS] <TARGET>... <FIELD=VALUE>...\n       {set} [OPTIONS] --file <FILE>")
 }
 
-/// Returns the reference that ends `admark set --help`: every target, field, value, range and guard.
+/// Returns the reference that ends `zerodsp set --help`: every target, field, value, range and guard.
 pub fn set() -> String {
     let channels = channel_list(&channels().collect::<Vec<_>>());
     page(&[
@@ -100,12 +100,12 @@ pub fn set() -> String {
         section(
             "Examples",
             &[
-                row("admark set out1.eq1 type=bell freq=440 q=1.7 gain=-3", "A whole EQ band: four frames"),
-                row("admark set out1 out2 mute=on gain=-6", "Mute both outputs, then set both gains"),
-                row("admark set out1.eq{1..10} enable=off", "Every band of out1, by shell expansion"),
-                row("admark set --force out1 mute=off", "Unmute an output"),
-                row("admark set -n --unverified in3 gain=-3", "Print the frame of an unverified address"),
-                row("admark set -f show.txt", "Every command of a file, on one connection"),
+                row("zerodsp set out1.eq1 type=bell freq=440 q=1.7 gain=-3", "A whole EQ band: four frames"),
+                row("zerodsp set out1 out2 mute=on gain=-6", "Mute both outputs, then set both gains"),
+                row("zerodsp set out1.eq{1..10} enable=off", "Every band of out1, by shell expansion"),
+                row("zerodsp set --force out1 mute=off", "Unmute an output"),
+                row("zerodsp set -n --unverified in3 gain=-3", "Print the frame of an unverified address"),
+                row("zerodsp set -f show.txt", "Every command of a file, on one connection"),
             ],
         ),
         exit_codes(&[
@@ -117,7 +117,7 @@ pub fn set() -> String {
     ])
 }
 
-/// Returns the reference that ends `admark decode --help`.
+/// Returns the reference that ends `zerodsp decode --help`.
 pub fn decode() -> String {
     page(&[
         section(
@@ -138,16 +138,16 @@ pub fn decode() -> String {
         section(
             "Examples",
             &[
-                row("admark decode 000c444aed2562d77b2a98a3fd00ff1ca1", "Prints in1 gain=-11"),
-                row("admark decode '00 04 44 4a fd 00 ff 8b 29'", "Spaces are fine: prints # poll"),
-                row("admark decode < show.hex > show.txt", "Save frames as a file for set -f"),
+                row("zerodsp decode 000c444aed2562d77b2a98a3fd00ff1ca1", "Prints in1 gain=-11"),
+                row("zerodsp decode '00 04 44 4a fd 00 ff 8b 29'", "Spaces are fine: prints # poll"),
+                row("zerodsp decode < show.hex > show.txt", "Save frames as a file for set -f"),
             ],
         ),
         exit_codes(&["Every frame read", "Bad hex, or at least one frame that could not be read"]),
     ])
 }
 
-/// Returns the reference that ends `admark poll --help`.
+/// Returns the reference that ends `zerodsp poll --help`.
 pub fn poll() -> String {
     page(&[
         section(
@@ -161,9 +161,9 @@ pub fn poll() -> String {
         section(
             "Examples",
             &[
-                row("admark poll", "Check that the unit answers"),
-                row("admark poll -c 5", "Five polls, 60 ms apart, as ALLControl sends them"),
-                row("admark poll -c 0 -i 1000", "One poll a second until Ctrl-C"),
+                row("zerodsp poll", "Check that the unit answers"),
+                row("zerodsp poll -c 5", "Five polls, 60 ms apart, as ALLControl sends them"),
+                row("zerodsp poll -c 0 -i 1000", "One poll a second until Ctrl-C"),
             ],
         ),
         exit_codes(&[
@@ -353,7 +353,7 @@ fn runs<T: Copy>(items: &[T], name: impl Fn(T) -> String, follows: impl Fn(T, T)
 mod tests {
     use super::*;
     use crate::args::targets;
-    use admark::Channel::{In, Out};
+    use zerodsp::Channel::{In, Out};
 
     #[test]
     fn runs_collapse_three_or_more() {

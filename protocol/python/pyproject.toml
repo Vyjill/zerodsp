@@ -1,9 +1,9 @@
-# Python bindings of libadmark. They load the library at import: build it with `make -C protocol lib`.
+# Python bindings of libzerodsp. They load the library at import: build it with `make -C protocol lib`.
 
 [project]
-name = "admark"
+name = "zerodsp"
 version = "0.1.1"
-description = "Builds and reads ADMARK AD42/AD442 control frames, through libadmark"
+description = "Builds and reads ADMARK AD42/AD442 control frames, through libzerodsp"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT-0"
@@ -13,7 +13,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["admark"]
+packages = ["zerodsp"]
 
 [tool.setuptools.package-data]
-admark = ["py.typed"]
+zerodsp = ["py.typed"]

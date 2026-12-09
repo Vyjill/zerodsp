@@ -1,13 +1,13 @@
-# admark for Python
+# zerodsp for Python
 
 For a developer who builds or reads ADMARK AD42/AD442 frames from Python: research scripts, test tools, a simulator. It covers installing, the API, and how the library is found.
 
-The `admark` package calls `libadmark`, the Rust frame library, through its C ABI with `ctypes`. It adds no codec of its own, so Python and Rust always build the same bytes.
+The `zerodsp` package calls `libzerodsp`, the Rust frame library, through its C ABI with `ctypes`. It adds no codec of its own, so Python and Rust always build the same bytes.
 
 ## Install it
 
 ```sh
-make -C protocol lib                 # target/release/libadmark.so
+make -C protocol lib                 # target/release/libzerodsp.so
 pip install -e protocol/python       # into the active venv
 ```
 
@@ -17,7 +17,7 @@ pip install -e protocol/python       # into the active venv
 ## Use it
 
 ```python
-from admark import Channel, Command, FilterType, Param, seq_next, split
+from zerodsp import Channel, Command, FilterType, Param, seq_next, split
 
 frame = Command(Param.GAIN, Channel.IN1, -11).encode(0x1C)   # 00 0c 44 4a ed … 1c a1
 cmd, seq = Command.decode(frame)                             # the same command, and 0x1c
@@ -41,16 +41,16 @@ frames, rest = split(received)       # cut a request stream; keep `rest` for the
 | `reply_len(head)`, `reply_seq(reply)` | Read a reply's header |
 | `version()` | Version of the loaded library |
 
-- Every error raises `AdmarkError`, a `ValueError`. Its `error` attribute is an `Error` member, such as `Error.VALUE`.
-- `Channel`, `Param`, `FilterType` and `Error` are `IntEnum`s. Their values are the codes of `admark.h`.
+- Every error raises `ZeroDSPError`, a `ValueError`. Its `error` attribute is an `Error` member, such as `Error.VALUE`.
+- `Channel`, `Param`, `FilterType` and `Error` are `IntEnum`s. Their values are the codes of `zerodsp.h`.
 - What each call promises: [docs/protocol-contract.md](../../docs/protocol-contract.md). Errors and codes: [docs/protocol-ffi.md](../../docs/protocol-ffi.md).
 
 ## How the library is found
 
 At import, the first that exists:
 
-1. The file named by `ADMARK_LIB`. If it is set, it must load: no fallback.
-2. `libadmark.so` (`admark.dll`, `libadmark.dylib`) in the package folder.
+1. The file named by `ZERODSP_LIB`. If it is set, it must load: no fallback.
+2. `libzerodsp.so` (`zerodsp.dll`, `libzerodsp.dylib`) in the package folder.
 3. `target/release/` of this repository. This covers an editable install.
 4. The system library path: `make -C protocol install`, then `ldconfig`.
 
@@ -62,7 +62,7 @@ Import fails with `ImportError` if none has it.
 make -C protocol python-test     # also run by make test
 ```
 
-The tests check every captured frame, each error code, and that the enums match `include/admark.h`. A code added to the C ABI fails them until the package has it too.
+The tests check every captured frame, each error code, and that the enums match `include/zerodsp.h`. A code added to the C ABI fails them until the package has it too.
 
 ## Gotchas
 

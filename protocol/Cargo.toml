@@ -1,5 +1,5 @@
 [package]
-name = "admark-protocol"
+name = "zerodsp-protocol"
 description = "Builds and reads ADMARK AD42/AD442 control frames. No I/O. Rust API and C ABI."
 version = "0.1.1"
 edition.workspace = true
@@ -8,5 +8,5 @@ license.workspace = true
 publish.workspace = true
 
 [lib]
-name = "admark"
+name = "zerodsp"
 crate-type = ["rlib", "cdylib", "staticlib"]

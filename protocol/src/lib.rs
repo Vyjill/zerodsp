@@ -4,7 +4,7 @@
 //! [`Command::decode`] reads one back. The caller owns the per-connection [`Seq`] counter.
 //!
 //! ```
-//! use admark::{Channel::Out, Command, FilterType, Seq};
+//! use zerodsp::{Channel::Out, Command, FilterType, Seq};
 //!
 //! let mut seq = Seq::FIRST;
 //! for cmd in Command::eq(Out(1), 1, FilterType::Bell, 440.0, 1.7, -3.0) {
@@ -12,7 +12,7 @@
 //!     assert_eq!(Command::decode(&frame)?, (cmd, seq));
 //!     seq = seq.next();
 //! }
-//! # Ok::<(), admark::Error>(())
+//! # Ok::<(), zerodsp::Error>(())
 //! ```
 //!
 //! docs/protocol-contract.md states what the API promises; docs/protocol-ffi.md covers the C ABI in [`ffi`].

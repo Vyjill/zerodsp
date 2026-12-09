@@ -8,9 +8,9 @@ For a developer opening the project for the first time. It says where things are
 |:--|:--|
 | `docs/` | Protocol reference, architecture, library contract, original notes, this site |
 | `research/` | Capture scripts, captures, analysis reports: the evidence behind `docs/` |
-| `protocol/` | Frame library `admark-protocol`: Rust API and C ABI |
-| `link/` | TCP link `admark-link`, shared by the CLI and the GUI |
-| `cli/` | Command-line tool `admark` |
+| `protocol/` | Frame library `zerodsp-protocol`: Rust API and C ABI |
+| `link/` | TCP link `zerodsp-link`, shared by the CLI and the GUI |
+| `cli/` | Command-line tool `zerodsp` |
 | `gui/` | Desktop GUI: mock units, and live units by address |
 | `simulator/` | A simulated unit on TCP, to test the CLI and the GUI without one |
 | `tools/` | `sensitive.py`: finds and hides private data |
@@ -23,8 +23,8 @@ File by file: [Architecture](architecture.md#where-does-each-file-go).
 make          # list the targets
 make test     # tests of protocol, link, cli, gui and simulator
 make lint     # clippy, formatting, JavaScript syntax
-make build    # libadmark, admark and the GUI, release
-make install  # library, header, admark.pc and admark under DESTDIR/PREFIX
+make build    # libzerodsp, zerodsp and the GUI, release
+make install  # library, header, zerodsp.pc and zerodsp under DESTDIR/PREFIX
 make run      # the GUI, debug build
 make sim      # the simulator window on 127.0.0.1:50675
 ```
@@ -50,7 +50,7 @@ make sim      # the simulator window on 127.0.0.1:50675
 | `ci.yml` | Push to `main`, pull request | Lint and test on Linux; tests on macOS and Windows; build with the minimum Rust; Python syntax; public IPs |
 | `docs.yml` | Change under `docs/`, outside `docs/site/` | Builds the PDF, kept as a run artifact |
 | `pages.yml` | Change under `docs/` | Builds this site. On `main`, publishes it to GitHub Pages. |
-| `release.yml` | Tag `v*`, or by hand | Runs CI, then attaches the GUI, the CLI, libadmark and the PDF to a release. Run by hand, it only builds them. |
+| `release.yml` | Tag `v*`, or by hand | Runs CI, then attaches the GUI, the CLI, libzerodsp and the PDF to a release. Run by hand, it only builds them. |
 
 To release, set the same `version` in `protocol/Cargo.toml`, `link/Cargo.toml`, `cli/Cargo.toml`, `gui/Cargo.toml`, `protocol/python/pyproject.toml` and `simulator/pyproject.toml`, then push the matching tag:
 

@@ -3,7 +3,7 @@
 
 use std::collections::BTreeMap;
 
-use admark::{Command, Error};
+use zerodsp::{Command, Error};
 
 const FRAMES: &str = include_str!("data/frames.hex");
 

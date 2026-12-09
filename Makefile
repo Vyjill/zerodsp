@@ -11,7 +11,7 @@ SITE_PYTHON ?= $(firstword $(foreach p,python3.14 python3.13,$(shell command -v 
 help: ## List the targets
 	@awk 'BEGIN {FS = ":.*## "} /^[a-z-]+:.*## / {printf "  %-16s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-build: ## Build libadmark, the admark CLI and the GUI, release
+build: ## Build libzerodsp, the zerodsp CLI and the GUI, release
 	$(MAKE) -C protocol lib
 	$(MAKE) -C cli build
 	$(MAKE) -C gui release
@@ -35,7 +35,7 @@ run: ## Start the GUI, debug build
 sim: ## Open the simulator window on 127.0.0.1:50675; see simulator/README.md
 	$(MAKE) -C simulator run
 
-install: ## Install the library, header, admark.pc and admark under DESTDIR/PREFIX
+install: ## Install the library, header, zerodsp.pc and zerodsp under DESTDIR/PREFIX
 	$(MAKE) -C protocol install
 	$(MAKE) -C cli install
 

@@ -13,7 +13,7 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass
 
-import admark
+import zerodsp
 
 from .core import PORT, Key, Kind, Outcome, Unit, handle
 
@@ -136,7 +136,7 @@ class Server:
                     break
                 if not data:
                     break
-                found, pending = admark.split(pending + data)
+                found, pending = zerodsp.split(pending + data)
                 for frame in found:
                     with self._lock:
                         outcome = handle(self.unit, frame, last)

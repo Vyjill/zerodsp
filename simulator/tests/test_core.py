@@ -2,10 +2,10 @@
 
 import unittest
 
-import admark
-from admark import Channel, Command, FilterType, Param
+import zerodsp
+from zerodsp import Channel, Command, FilterType, Param
 
-from admark_sim.core import Kind, Model, Unit, channel_row, handle, render, reply
+from zerodsp_sim.core import Kind, Model, Unit, channel_row, handle, render, reply
 
 OUT1_MUTE_ON = Command(Param.MUTE, Channel.OUT1, 1).encode(1)
 # The 24-byte EQ message of docs/wire-format.md, "Messages not decoded yet".
@@ -23,15 +23,15 @@ class Frames(unittest.TestCase):
 
     def test_a_poll_is_answered_and_changes_nothing(self) -> None:
         unit = Unit()
-        out = handle(unit, admark.poll(0x8B), None)
+        out = handle(unit, zerodsp.poll(0x8B), None)
         self.assertEqual((out.kind, out.text, out.effect), (Kind.POLL, "poll", ""))
-        self.assertEqual(admark.reply_seq(out.reply), 0x8B)
+        self.assertEqual(zerodsp.reply_seq(out.reply), 0x8B)
         self.assertEqual(unit, Unit())
 
     def test_a_frame_the_library_does_not_read_is_answered(self) -> None:
         out = handle(Unit(), EQ_24, None)
         self.assertEqual((out.kind, out.text), (Kind.UNREAD, "frame form not supported by this library"))
-        self.assertEqual(admark.reply_seq(out.reply), 0x60)
+        self.assertEqual(zerodsp.reply_seq(out.reply), 0x60)
 
     def test_a_malformed_frame_gets_no_reply(self) -> None:
         bad = OUT1_MUTE_ON[:-1] + bytes([OUT1_MUTE_ON[-1] ^ 1])
@@ -39,15 +39,15 @@ class Frames(unittest.TestCase):
         self.assertEqual((out.kind, out.text, out.effect, out.reply), (Kind.MALFORMED, "malformed frame", "no reply", None))
 
     def test_a_sequence_jump_is_reported_and_answered(self) -> None:
-        out = handle(Unit(), admark.poll(5), 2)
+        out = handle(Unit(), zerodsp.poll(5), 2)
         self.assertEqual((out.expected, out.seq), (3, 5))
         self.assertIsNotNone(out.reply)
-        self.assertIsNone(handle(Unit(), admark.poll(1), 0xFE).expected, "fe wraps to 01")
-        self.assertIsNone(handle(Unit(), admark.poll(9), None).expected, "first frame")
+        self.assertIsNone(handle(Unit(), zerodsp.poll(1), 0xFE).expected, "fe wraps to 01")
+        self.assertIsNone(handle(Unit(), zerodsp.poll(9), None).expected, "first frame")
 
     def test_reply_has_the_captured_header(self) -> None:
         r = reply(0x20)
-        self.assertEqual((len(r), admark.reply_len(r), admark.reply_seq(r)), (41, 41, 0x20))
+        self.assertEqual((len(r), zerodsp.reply_len(r), zerodsp.reply_seq(r)), (41, 41, 0x20))
 
 
 class State(unittest.TestCase):

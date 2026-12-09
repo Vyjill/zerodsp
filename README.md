@@ -28,9 +28,9 @@ The project decodes how the OEM GUI (ALLControl) talks to ADMARK AD42 and AD442 
 |:--|:--|:--|
 | [`docs/`](docs/README.md) | Protocol reference, architecture, library contract, original notes, the documentation site | Start here |
 | `research/` | Capture scripts, captures, analysis reports: the evidence behind `docs/` | Ongoing: more controls to capture |
-| [`protocol/`](protocol/README.md) | Frame library `admark-protocol`: Rust API and C ABI | Tested against captures only |
-| [`link/`](link/README.md) | TCP link `admark-link`: sends a frame, waits for its reply. Shared by the CLI and the GUI. | Tested against a fake unit and the simulator only |
-| [`cli/`](cli/README.md) | Command-line tool `admark` | Tested against a fake unit and the simulator only |
+| [`protocol/`](protocol/README.md) | Frame library `zerodsp-protocol`: Rust API and C ABI | Tested against captures only |
+| [`link/`](link/README.md) | TCP link `zerodsp-link`: sends a frame, waits for its reply. Shared by the CLI and the GUI. | Tested against a fake unit and the simulator only |
+| [`cli/`](cli/README.md) | Command-line tool `zerodsp` | Tested against a fake unit and the simulator only |
 | [`gui/`](gui/README.md) | Desktop GUI: mock units, and live units by address | Tested against a fake unit and the simulator only |
 | [`simulator/`](simulator/README.md) | Simulated unit on TCP, with a Tkinter window: frames, state, replies | Tested against the CLI and the GUI |
 
@@ -41,7 +41,7 @@ How to run a capture and what each run writes: [docs/wire-format.md](docs/wire-f
 ```sh
 make          # list the targets
 make test     # tests of protocol, link, cli, gui and simulator
-make build    # libadmark, admark and the GUI, release
+make build    # libzerodsp, zerodsp and the GUI, release
 make docs     # docs/wire-format.pdf
 make site     # documentation site, docs/site/_build/html
 make sim      # simulator window on 127.0.0.1:50675, for the CLI and the GUI
@@ -72,8 +72,8 @@ What a release holds, for `v0.2.0`:
 |:--|:--|:--|
 | `ZeroDSP-v0.2.0_<platform>[.exe]` | Desktop GUI, one executable | `linux-amd64`, `win-amd64` |
 | `ZeroDSP-v0.2.0_macos-arm64.zip` | Desktop GUI, `ZeroDSP.app` | `macos-arm64`: Apple silicon only |
-| `ZeroDSP-cli-v0.2.0_<platform>[.exe]` | Command-line tool `admark`, one executable | `linux-amd64`, `win-amd64`, `macos-arm64` |
-| `ZeroDSP-lib-v0.2.0_<platform>.tar.gz` | libadmark and `admark.h`; `admark.pc` on Linux; `.zip` on Windows | `linux-amd64`, `win-amd64`, `macos-arm64` |
+| `ZeroDSP-cli-v0.2.0_<platform>[.exe]` | Command-line tool `zerodsp`, one executable | `linux-amd64`, `win-amd64`, `macos-arm64` |
+| `ZeroDSP-lib-v0.2.0_<platform>.tar.gz` | libzerodsp and `zerodsp.h`; `zerodsp.pc` on Linux; `.zip` on Windows | `linux-amd64`, `win-amd64`, `macos-arm64` |
 | `ZeroDSP-wire-format-v0.2.0.pdf` | Protocol reference | All |
 | `SHA256SUMS` | Checksums of the files above | All |
 

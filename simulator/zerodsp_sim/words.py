@@ -1,11 +1,11 @@
-"""Commands as `set` words, the way `admark decode` prints them: `out1.eq1 type=bell`.
+"""Commands as `set` words, the way `zerodsp decode` prints them: `out1.eq1 type=bell`.
 
-The CLI owns these words, in cli/src/args.rs. tests/test_words.py checks this copy against `admark decode`.
+The CLI owns these words, in cli/src/args.rs. tests/test_words.py checks this copy against `zerodsp decode`.
 """
 
 from __future__ import annotations
 
-from admark import CHANNELS, Channel, Command, FilterType, Param
+from zerodsp import CHANNELS, Channel, Command, FilterType, Param
 
 FIELDS = {
     Param.GAIN: "gain",

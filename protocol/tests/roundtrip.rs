@@ -1,6 +1,6 @@
 //! Every value the library accepts survives encode then decode, on every address it can build.
 
-use admark::{BANDS, CHANNELS, Channel, Command, Error, Param, Seq};
+use zerodsp::{BANDS, CHANNELS, Channel, Command, Error, Param, Seq};
 
 fn channels() -> impl Iterator<Item = Channel> {
     (1..=CHANNELS).flat_map(|n| [Channel::In(n), Channel::Out(n)])

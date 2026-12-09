@@ -1,10 +1,10 @@
 //! Prints the mock session as JSON for the browser preview of the GUI:
 //!
 //! ```sh
-//! cargo run -p admark-core --example dump_mock > ui/mock/session.json
+//! cargo run -p zerodsp-core --example dump_mock > ui/mock/session.json
 //! ```
 
-use admark_core::{catalog, session::Session};
+use zerodsp_core::{catalog, session::Session};
 use serde_json::{json, Map, Value};
 
 fn main() -> Result<(), String> {

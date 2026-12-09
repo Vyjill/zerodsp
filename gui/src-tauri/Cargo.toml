@@ -1,6 +1,6 @@
 [package]
-name = "admark-gui"
-description = "Tauri shell of ZeroDSP, the desktop GUI. All state lives in admark-core."
+name = "zerodsp-gui"
+description = "Tauri shell of ZeroDSP, the desktop GUI. All state lives in zerodsp-core."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -10,7 +10,7 @@ publish.workspace = true
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-admark-core = { path = "../core" }
+zerodsp-core = { path = "../core" }
 serde.workspace = true
 serde_json.workspace = true
 tauri = { version = "2", features = [] }

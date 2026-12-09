@@ -15,7 +15,7 @@ from collections import deque
 from collections.abc import Iterable
 from tkinter import filedialog, messagebox, ttk
 
-from admark import BANDS, Channel, Param
+from zerodsp import BANDS, Channel, Param
 
 from . import words
 from .core import Key, Kind, Unit, band_row, channel_row, pair_head
@@ -60,7 +60,7 @@ class Window:
         self.show_polls, self.show_replies = tk.BooleanVar(value=False), tk.BooleanVar(value=False)
         self.paused, self.follow = tk.BooleanVar(value=False), tk.BooleanVar(value=True)
         self.status = tk.StringVar()
-        root.title(f"ADMARK simulator · {server.unit.model.value} · {show_address(server.address)}")
+        root.title(f"ZeroDSP simulator · {server.unit.model.value} · {show_address(server.address)}")
         root.geometry("1280x800")
         self._build()
         self._show_all(server.snapshot())
@@ -219,7 +219,7 @@ class Window:
         return [self.log.set(iid, "hex") for iid in iids if "frame" in self.log.item(iid, "tags")]
 
     def copy(self, _event: tk.Event | None = None) -> str:
-        """Copies the hex of the selected frames, one per line, ready for `admark decode`."""
+        """Copies the hex of the selected frames, one per line, ready for `zerodsp decode`."""
         self.root.clipboard_clear()
         self.root.clipboard_append("\n".join(self.frame_hex(self.log.selection())))
         return "break"
@@ -291,14 +291,14 @@ def run(unit: Unit, address: tuple[str, int]) -> int:
     try:
         root = tk.Tk()
     except tk.TclError as e:
-        print(f"admark-sim: no display ({e}); run with --headless", file=sys.stderr)
+        print(f"zerodsp-sim: no display ({e}); run with --headless", file=sys.stderr)
         return 1
     events: queue.Queue[Event] = queue.Queue()
     try:
         server = Server(unit, address, events.put)
     except OSError as e:
         root.destroy()
-        print(f"admark-sim: {show_address(address)}: {e.strerror or e}", file=sys.stderr)
+        print(f"zerodsp-sim: {show_address(address)}: {e.strerror or e}", file=sys.stderr)
         return 2
     Window(root, server, events)
     server.start()

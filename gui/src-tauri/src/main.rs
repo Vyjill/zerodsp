@@ -1,12 +1,12 @@
-//! Tauri shell: exposes [`admark_core::session::Session`] to the web front end.
-//! Two mock units are always there. `connect` adds a live unit; `ADMARK_HOST` connects one at start-up.
+//! Tauri shell: exposes [`zerodsp_core::session::Session`] to the web front end.
+//! Two mock units are always there. `connect` adds a live unit; `ZERODSP_HOST` connects one at start-up.
 
 // Prevents an extra console window on Windows release builds.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use std::{sync::Mutex, time::Instant};
 
-use admark_core::{
+use zerodsp_core::{
     catalog::{self, Catalog},
     model::Model,
     session::{Op, Session, Summary, View},
@@ -92,19 +92,19 @@ fn read_text_file(path: String) -> Reply<String> {
     std::fs::read_to_string(&path).map_err(|e| format!("{path}: {e}"))
 }
 
-/// Returns the session at start-up: the mock units, and the live unit `ADMARK_HOST` names, if set.
-/// `ADMARK_MODEL` (AD42 or AD442) gives its model; AD42 if unset. `ADMARK_UNVERIFIED=1` also sends
+/// Returns the session at start-up: the mock units, and the live unit `ZERODSP_HOST` names, if set.
+/// `ZERODSP_MODEL` (AD42 or AD442) gives its model; AD42 if unset. `ZERODSP_UNVERIFIED=1` also sends
 /// frames never seen in a capture; otherwise they are held back.
 fn session() -> Session {
     let mut session = Session::mock();
-    if let Ok(host) = std::env::var("ADMARK_HOST") {
-        let model = match std::env::var("ADMARK_MODEL").as_deref() {
+    if let Ok(host) = std::env::var("ZERODSP_HOST") {
+        let model = match std::env::var("ZERODSP_MODEL").as_deref() {
             Ok("AD442" | "ad442") => Model::AD442,
             _ => Model::AD42,
         };
-        let unverified = std::env::var("ADMARK_UNVERIFIED").as_deref() == Ok("1");
+        let unverified = std::env::var("ZERODSP_UNVERIFIED").as_deref() == Ok("1");
         if let Err(e) = session.connect(&host, model, unverified) {
-            eprintln!("admark-gui: ADMARK_HOST: {e}");
+            eprintln!("zerodsp-gui: ZERODSP_HOST: {e}");
         }
     }
     session

@@ -1,7 +1,7 @@
 /**
  * GUI for ADMARK AD42/AD442 units: two mock units, and live units connected by address.
  *
- * All unit state lives in Rust (admark-core). This file holds the window chrome, the edit queue,
+ * All unit state lives in Rust (zerodsp-core). This file holds the window chrome, the edit queue,
  * keyboard shortcuts, and the polling of meters and of live units' links. Pages are functions `build(ctx) → Node`; they bind their
  * controls through `ctx` (see `makeCtx`) and are rebuilt only when the page, channel or unit changes.
  */
@@ -38,7 +38,7 @@ const SHORTCUTS = [
   ['Double-click', 'Back to the default'],
   ['EQ graph', 'Drag a point: frequency and gain. Wheel: Q'],
 ];
-const STORE_KEY = 'admark-mock-ui';
+const STORE_KEY = 'zerodsp-mock-ui';
 const METER_MS = 80;
 /** Refresh period of the link state of live units. */
 const LINK_MS = 500;

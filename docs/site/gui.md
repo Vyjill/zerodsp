@@ -16,7 +16,7 @@ Install what Tauri needs once:
 
 ```sh
 make -C gui run       # debug build; Ctrl+Shift+I opens the web inspector
-make -C gui release   # target/release/admark-gui, web files inside
+make -C gui release   # target/release/zerodsp-gui, web files inside
 make -C gui preview   # look only, in a browser at http://localhost:8000
 make -C gui test      # model, live units against a fake unit and the simulator, filter curves, REW tables, every page
 ```
@@ -33,10 +33,10 @@ These frames drive power amplifiers. On a real unit, run [the unit checks](start
 
 ```sh
 make -C simulator headless                # a simulated AD42 on 127.0.0.1:50675
-ADMARK_HOST=127.0.0.1 ADMARK_UNVERIFIED=1 make -C gui run   # the GUI, connected to it
+ZERODSP_HOST=127.0.0.1 ZERODSP_UNVERIFIED=1 make -C gui run   # the GUI, connected to it
 ```
 
-`ADMARK_MODEL=AD442` makes it an AD442. `ADMARK_UNVERIFIED=1` also sends frames never seen in a capture: fine for the simulator, a risk on a real unit.
+`ZERODSP_MODEL=AD442` makes it an AD442. `ZERODSP_UNVERIFIED=1` also sends frames never seen in a capture: fine for the simulator, a risk on a real unit.
 
 Or click **+** next to Units, then type the address: `192.168.1.50`, a name, or `host:port`.
 
@@ -101,7 +101,7 @@ Left out: the "generic RMS compressor". Only the ALLControl manual describes it,
 
 ```text
 widget → ctx.set(pointer, value) → queue → invoke("apply", {id, op}) → Session::apply → View → widgets
-                                         live unit: wire::changes → link thread → admark-link → TCP 50675
+                                         live unit: wire::changes → link thread → zerodsp-link → TCP 50675
 ```
 
 ```json

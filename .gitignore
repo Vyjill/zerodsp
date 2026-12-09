@@ -15,3 +15,5 @@ __pycache__/
 *.egg-info/
 # Built by tools/package.sh; release.yml publishes it.
 /dist/
+# Local legal notes: they discuss weak points, so they stay out of the public repo.
+/LEGAL_ANALYSIS.md

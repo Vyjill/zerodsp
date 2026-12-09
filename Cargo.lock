@@ -3,26 +3,6 @@
 version = 4
 
 [[package]]
-name = "admark-cli"
-version = "0.1.1"
-dependencies = [
- "admark-link",
- "admark-protocol",
- "clap",
-]
-
-[[package]]
-name = "admark-link"
-version = "0.1.1"
-dependencies = [
- "admark-protocol",
-]
-
-[[package]]
-name = "admark-protocol"
-version = "0.1.1"
-
-[[package]]
 name = "anstream"
 version = "1.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -197,3 +177,23 @@ checksum = "eed2df9f5f458664c87437f6758f0d93085b06433bf66b2b84c23c19f3d2012c"
 dependencies = [
  "windows-link",
 ]
+
+[[package]]
+name = "zerodsp-cli"
+version = "0.1.1"
+dependencies = [
+ "clap",
+ "zerodsp-link",
+ "zerodsp-protocol",
+]
+
+[[package]]
+name = "zerodsp-link"
+version = "0.1.1"
+dependencies = [
+ "zerodsp-protocol",
+]
+
+[[package]]
+name = "zerodsp-protocol"
+version = "0.1.1"

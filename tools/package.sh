@@ -7,8 +7,8 @@
 #
 # Writes, for the version X.Y.Z that every package shares:
 #   ZeroDSP-vX.Y.Z_PLATFORM[.exe]        the GUI, one executable; ZeroDSP-vX.Y.Z_macos-arm64.zip holds ZeroDSP.app
-#   ZeroDSP-cli-vX.Y.Z_PLATFORM[.exe]    the admark CLI, one executable
-#   ZeroDSP-lib-vX.Y.Z_PLATFORM.tar.gz   libadmark, admark.h and, on Linux, admark.pc; .zip on Windows
+#   ZeroDSP-cli-vX.Y.Z_PLATFORM[.exe]    the zerodsp CLI, one executable
+#   ZeroDSP-lib-vX.Y.Z_PLATFORM.tar.gz   libzerodsp, zerodsp.h and, on Linux, zerodsp.pc; .zip on Windows
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -30,16 +30,16 @@ lib=ZeroDSP-lib-${tag}_$platform
 rm -rf "$stage"
 mkdir -p "$stage/$lib/include" "$stage/$lib/lib" dist
 
-cargo build --release --locked -p admark-cli -p admark-protocol
-cp "$out/admark$exe" "dist/ZeroDSP-cli-${tag}_$platform$exe"
+cargo build --release --locked -p zerodsp-cli -p zerodsp-protocol
+cp "$out/zerodsp$exe" "dist/ZeroDSP-cli-${tag}_$platform$exe"
 
-cp protocol/include/admark.h "$stage/$lib/include/"
+cp protocol/include/zerodsp.h "$stage/$lib/include/"
 case $platform in
-  # make install adds the soname links and admark.pc.
+  # make install adds the soname links and zerodsp.pc.
   linux-*) make -C protocol install DESTDIR="$PWD/$stage/root" PREFIX=/usr/local
            cp -a "$stage/root/usr/local/." "$stage/$lib/" ;;
-  win-*)   cp "$out/admark.dll" "$out/admark.dll.lib" "$out/admark.lib" "$stage/$lib/lib/" ;;
-  macos-*) cp "$out/libadmark.dylib" "$out/libadmark.a" "$stage/$lib/lib/" ;;
+  win-*)   cp "$out/zerodsp.dll" "$out/zerodsp.dll.lib" "$out/zerodsp.lib" "$stage/$lib/lib/" ;;
+  macos-*) cp "$out/libzerodsp.dylib" "$out/libzerodsp.a" "$stage/$lib/lib/" ;;
   *)       echo "unknown platform: $platform" >&2; exit 1 ;;
 esac
 cp LICENSE README.md "$stage/$lib/"
@@ -55,7 +55,7 @@ macos_app() {
   local app=$stage/ZeroDSP.app icons=$stage/ZeroDSP.iconset src=gui/src-tauri/icons/icon.png id
   id=$(sed -n 's/.*"identifier": *"\([^"]*\)".*/\1/p' gui/src-tauri/tauri.conf.json)
   mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" "$icons"
-  cp gui/target/release/admark-gui "$app/Contents/MacOS/ZeroDSP"
+  cp gui/target/release/zerodsp-gui "$app/Contents/MacOS/ZeroDSP"
   # icon.png is 128 px: no larger size, so nothing is upscaled.
   for size in 16 32 128; do
     sips -z $size $size "$src" --out "$icons/icon_${size}x${size}.png" > /dev/null
@@ -90,10 +90,10 @@ PLIST
 
 if [[ $gui == gui ]]; then
   # Without custom-protocol, Tauri stays in dev mode even in a release build.
-  (cd gui && cargo build --release --locked -p admark-gui --features tauri/custom-protocol)
+  (cd gui && cargo build --release --locked -p zerodsp-gui --features tauri/custom-protocol)
   case $platform in
     macos-*) macos_app "dist/ZeroDSP-${tag}_$platform.zip" ;;
-    *)       cp "gui/target/release/admark-gui$exe" "dist/ZeroDSP-${tag}_$platform$exe" ;;
+    *)       cp "gui/target/release/zerodsp-gui$exe" "dist/ZeroDSP-${tag}_$platform$exe" ;;
   esac
 fi
 

@@ -110,5 +110,6 @@ The notes in `docs/notes/` are kept as written. The protocol reference already a
 | `admark_output1_basic_and_eq_findings.md` | Six filter types unmapped | `admark_eq_filter_type_findings.md` maps them |
 | `admark_output_delay_findings.md` | `fb` may serve outputs 1 and 2 | Unlinked, `fb` is 1 and `fa` is 2 |
 | Several | The MAC-to-model link is tentative | The AD442 screenshot title bar confirms it |
+| Notes and reports | Scripts are `admark_*.py` | They are `zerodsp_*.py` |
 
 Source: {repo}`docs/wire-format.md`, "Evidence".

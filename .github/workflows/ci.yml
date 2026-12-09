@@ -34,7 +34,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
-      # include/admark.h is compared with this version's output.
+      # include/zerodsp.h is compared with this version's output.
       - run: cargo install cbindgen --version 0.29.4 --locked
       - run: make lint
       - run: make test

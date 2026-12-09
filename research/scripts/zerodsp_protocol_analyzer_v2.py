@@ -7,9 +7,9 @@
 
 Usage:
     python -m pip install scapy
-    python admark_protocol_analyzer.py capture.pcapng --device AD442=192.168.1.10 \
+    python zerodsp_protocol_analyzer_v2.py capture.pcapng --device AD442=192.168.1.10 \
         --device AD42=192.168.1.11 --out analysis
-    python admark_protocol_analyzer.py capture.pcapng --events events.csv
+    python zerodsp_protocol_analyzer_v2.py capture.pcapng --events events.csv
 
 Optional events.csv (times are seconds since FIRST captured frame):
     offset_s,label

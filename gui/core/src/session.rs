@@ -6,7 +6,7 @@
 
 use std::time::{Duration, Instant};
 
-use admark::Command;
+use zerodsp::Command;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -23,7 +23,9 @@ const COALESCE: Duration = Duration::from_millis(1000);
 const WRITABLE: [&str; 2] = ["/program/", "/settings/"];
 /// Channel fields a linked partner keeps as its own. See [`Channel::adopt`].
 const OWN_FIELDS: [&str; 4] = ["name", "mute", "source", "sends"];
-const FILE_FORMAT: &str = "admark-mock-program";
+const FILE_FORMAT: &str = "zerodsp-mock-program";
+/// What versions 0.1.x wrote in `format`. Import still reads their files.
+const OLD_FILE_FORMAT: &str = "admark-mock-program";
 /// Labels a status message lists before it says "and N more".
 const LIST_MAX: usize = 3;
 
@@ -80,7 +82,7 @@ pub struct LinkView {
     pub address: String,
     #[serde(flatten)]
     pub status: Status,
-    /// True if frames never seen in a capture are sent. See [`admark::Command::verified`].
+    /// True if frames never seen in a capture are sent. See [`zerodsp::Command::verified`].
     pub unverified: bool,
     /// Commands not sent because they are unverified and `unverified` is off.
     pub held: u64,
@@ -432,7 +434,7 @@ impl Unit {
             }
             Op::Import { json } => {
                 let file: ProgramFile = serde_json::from_str(&json).map_err(|e| format!("not a program file: {e}"))?;
-                if file.format != FILE_FORMAT {
+                if file.format != FILE_FORMAT && file.format != OLD_FILE_FORMAT {
                     return Err(format!("unknown file format '{}'", file.format));
                 }
                 let mut next = self.device.clone();
@@ -725,6 +727,16 @@ mod tests {
         assert!(v.device.program.outputs.iter().all(|o| o.fir.is_none()));
         assert_eq!(v.device.program.outputs[2].gain_db, -30.0);
         assert!(v.message.contains("dropped"));
+    }
+
+    #[test]
+    fn import_reads_files_of_0_1_and_refuses_other_formats() {
+        let mut s = Session::mock();
+        let json = s.export_program(AD42).unwrap();
+        let old = json.replace(FILE_FORMAT, OLD_FILE_FORMAT);
+        assert!(s.apply(AD42, Op::Import { json: old }).is_ok());
+        let other = json.replace(FILE_FORMAT, "other-program");
+        assert!(s.apply(AD42, Op::Import { json: other }).is_err());
     }
 
     #[test]

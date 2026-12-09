@@ -290,7 +290,7 @@ Each script declares its Python version and packages in a PEP 723 header. `uv ru
 - Windows PC running ALLControl, wired to the DSPs on APIPA (169.254.0.0/16).
 - Npcap in WinPcap-compatible mode.
 - [uv](https://docs.astral.sh/uv/), or `py -m pip install scapy` to run the scripts with `py`.
-- Keep `admark_probe.py` and `admark_gain_sweep.py` beside the other live scripts. They import both.
+- Keep `zerodsp_probe.py` and `zerodsp_gain_sweep.py` beside the other live scripts. They import both.
 - Pick the wired NIC with `--list-ifaces`. The preflight refuses a NIC that sees no PC→DSP traffic on port 50675.
 
 ## Follow the operator rules
@@ -308,20 +308,20 @@ All live scripts take `--iface`, `--model {AD42,AD442}` and `--target-ip`. All r
 
 | Script | Purpose |
 |:----------------------------------|:-------------------------------------------------|
-| `admark_probe.py` (v0.1) | Guided capture and device inventory |
-| `admark_gain_sweep.py` (v0.3) | Input gain sweep; holds the TCP reassembly reused by the others |
-| `admark_gain_decimal.py` (v0.4) | Decimal gain sweep with typed readback and channel confirmation |
-| `admark_delay_probe.py` (v0.5) | Input delay sweep |
-| `admark_output_delay_probe.py` | 1, 2, 0 ms on outputs 1–4 |
-| `admark_output_link_probe.py` | Output 1/2 delay, unlinked then linked |
-| `admark_inventory_mapper.py` (v1.0) | Any inventory parameter, from a group or a plan file |
+| `zerodsp_probe.py` (v0.1) | Guided capture and device inventory |
+| `zerodsp_gain_sweep.py` (v0.3) | Input gain sweep; holds the TCP reassembly reused by the others |
+| `zerodsp_gain_decimal.py` (v0.4) | Decimal gain sweep with typed readback and channel confirmation |
+| `zerodsp_delay_probe.py` (v0.5) | Input delay sweep |
+| `zerodsp_output_delay_probe.py` | 1, 2, 0 ms on outputs 1–4 |
+| `zerodsp_output_link_probe.py` | Output 1/2 delay, unlinked then linked |
+| `zerodsp_inventory_mapper.py` (v1.0) | Any inventory parameter, from a group or a plan file |
 
 ```bash
-py admark_inventory_mapper.py --list-parameters
-py admark_inventory_mapper.py --iface "Ethernet" --model AD42 --group basic --output 1
-py admark_inventory_mapper.py --iface "Ethernet" --model AD42 \
+py zerodsp_inventory_mapper.py --list-parameters
+py zerodsp_inventory_mapper.py --iface "Ethernet" --model AD42 --group basic --output 1
+py zerodsp_inventory_mapper.py --iface "Ethernet" --model AD42 \
     --plan admark_eq_filter_types_sweep.plan.json
-py admark_inventory_mapper.py --resume admark_map_AD42_output1_basic.progress.json
+py zerodsp_inventory_mapper.py --resume admark_map_AD42_output1_basic.progress.json
 ```
 
 - Groups: `basic` (gain, mute, polarity), `eq` (one band, `--band`), `pilot` (both).
@@ -347,13 +347,13 @@ A plan file lists the setup and one action per GUI edit:
 
 | Script | Needs | Output |
 |:----------------------------------------|:-----------------|:------------------------------|
-| `research/scripts/admark_prototype.py` | Stdlib; classic PCAP only | Console report, `--json` |
-| `admark_pcap_analyzer.py` (v0.2) | Scapy | `.report.txt`, `.analysis.json` |
-| `admark_protocol_analyzer_v2.py` | Scapy | Generic explorer; `--device NAME=IP`, `--events events.csv` |
-| `admark_analyzer_gpt6.py` | TShark | `report.md`, `analysis.json`, `packets.csv`, `streams/*.bin` |
+| `research/scripts/zerodsp_prototype.py` | Stdlib; classic PCAP only | Console report, `--json` |
+| `zerodsp_pcap_analyzer.py` (v0.2) | Scapy | `.report.txt`, `.analysis.json` |
+| `zerodsp_protocol_analyzer_v2.py` | Scapy | Generic explorer; `--device NAME=IP`, `--events events.csv` |
+| `zerodsp_analyzer_gpt6.py` | TShark | `report.md`, `analysis.json`, `packets.csv`, `streams/*.bin` |
 
 ```bash
-python3 research/scripts/admark_prototype.py \
+python3 research/scripts/zerodsp_prototype.py \
     research/captures/admark_20260919_130720.pcap \
     --target-ip 169.254.107.75 --json out.json
 ```
@@ -448,7 +448,7 @@ For checking a claim against the raw data. All captures date from 2026-09-19; fi
 
 ## Captures at a glance
 
-Captures are named `admark_<kind>_20260919_<HHMMSS>`, some with a microsecond suffix. The time is unique, so this document cites captures by it.
+Captures are named `admark_<kind>_20260919_<HHMMSS>`, some with a microsecond suffix. The time is unique, so this document cites captures by it. The scripts keep the `admark_` prefix: it names the hardware captured, and `research/.gitignore` matches it.
 
 | Time | Kind | Script | What the operator did | Outcome |
 |:-------|:------------|:----------------|:---------------------------|:---------------------------|
@@ -587,7 +587,8 @@ For anyone reading the original notes in `docs/notes/`. This document already ac
 - `workspace_overview.md`, the original `docs/README.md`, places the findings notes in `analysis/experiments/analyzeadmark/`. They are in `docs/notes/`.
 - It places `.pcap`, `.session.json`, `.analysis.json` and `.report.txt` in `docs/`. They are in `research/captures/` and `research/reports/`.
 - It describes GUI prototypes in `drafts/` (a Tkinter mockup and a Tauri/Leptos app). There is no `drafts/` folder.
-- It names `analysis/scripts/admark_protocol_analyzer.py`. Only its successor, `admark_protocol_analyzer_v2.py`, remains.
+- It names `analysis/scripts/admark_protocol_analyzer.py`. Only its successor, `zerodsp_protocol_analyzer_v2.py`, remains.
+- Notes and reports name the scripts `admark_*.py`. They are now `zerodsp_*.py`: `admark_probe.py` is `zerodsp_probe.py`.
 - `admark_output1_basic_and_eq_findings.md` says six filter types are unmapped. `admark_eq_filter_type_findings.md` maps them.
 - `admark_output_delay_findings.md` says `fb` may serve both outputs 1 and 2. `admark_output_link_findings.md` shows `fb`/`fa` when unlinked.
 - Several notes call the MAC-to-model link tentative. The AD442 screenshot title bar confirms it.
@@ -606,7 +607,7 @@ For anyone reading the original notes in `docs/notes/`. This document already ac
 | FIR | Finite impulse response filter; shown on the AD442 output page |
 | HPF, LPF | High-pass and low-pass crossover filters |
 | Link | GUI coupling of an input or output pair so one edit applies to both |
-| Mapper | `admark_inventory_mapper.py`, the plan-driven capture tool |
+| Mapper | `zerodsp_inventory_mapper.py`, the plan-driven capture tool |
 | Operator-intended | The value the operator meant to set, not one read back from the DSP |
 | Parameter ID | Bytes 5–7 of a request; names the control |
 | PEQ | Parametric EQ; 10 bands per channel |
@@ -649,9 +650,9 @@ Data in `research/captures/`: the matching `.pcap` and `.session.json` files, `a
 
 Scripts and inputs in `research/`:
 
-- `experiments/`: `admark_probe.py`, `admark_pcap_analyzer.py`, `admark_gain_sweep.py`, `admark_gain_decimal.py`, `admark_delay_probe.py`, `admark_output_delay_probe.py`, `admark_output_link_probe.py`, `admark_inventory_mapper.py`, `gain_decoder.py`, `input_delay_decoder.py`.
+- `experiments/`: `zerodsp_probe.py`, `zerodsp_pcap_analyzer.py`, `zerodsp_gain_sweep.py`, `zerodsp_gain_decimal.py`, `zerodsp_delay_probe.py`, `zerodsp_output_delay_probe.py`, `zerodsp_output_link_probe.py`, `zerodsp_inventory_mapper.py`, `gain_decoder.py`, `input_delay_decoder.py`.
 - `experiments/`: `admark_parameter_inventory_screenshots_v2.json` and three `.plan.json` files.
-- `scripts/`: `admark_prototype.py`, `admark_protocol_analyzer_v2.py`, `admark_analyzer_gpt6.py`.
+- `scripts/`: `zerodsp_prototype.py`, `zerodsp_protocol_analyzer_v2.py`, `zerodsp_analyzer_gpt6.py`.
 
 Screenshots in `docs/figures/`: `ad442_output3.png`, `blc_compressor.png`.
 

@@ -20,7 +20,7 @@ Every finding comes from passive captures. No script in this project sends anyth
 - A Windows PC running ALLControl, wired to the units on APIPA, 169.254.0.0/16.
 - Npcap in WinPcap-compatible mode.
 - [uv](https://docs.astral.sh/uv/): `uv run script.py` installs each script's packages from its PEP 723 header. Or `py -m pip install scapy`.
-- Keep `admark_probe.py` and `admark_gain_sweep.py` beside the other live scripts. They import both.
+- Keep `zerodsp_probe.py` and `zerodsp_gain_sweep.py` beside the other live scripts. They import both.
 - Pick the wired NIC with `--list-ifaces`. The preflight refuses a NIC that sees no traffic on port 50675.
 
 ## Follow the operator rules
@@ -38,20 +38,20 @@ All live scripts take `--iface`, `--model {AD42,AD442}` and `--target-ip`. All r
 
 | Script | Purpose |
 |:--|:--|
-| `admark_probe.py` | Guided capture and device inventory |
-| `admark_gain_sweep.py` | Input gain sweep. Holds the TCP reassembly the others reuse. |
-| `admark_gain_decimal.py` | Decimal gain sweep with typed readback |
-| `admark_delay_probe.py` | Input delay sweep |
-| `admark_output_delay_probe.py` | 1, 2, 0 ms on outputs 1–4 |
-| `admark_output_link_probe.py` | Output 1/2 delay, unlinked then linked |
-| `admark_inventory_mapper.py` | Any inventory parameter, from a group or a plan file |
+| `zerodsp_probe.py` | Guided capture and device inventory |
+| `zerodsp_gain_sweep.py` | Input gain sweep. Holds the TCP reassembly the others reuse. |
+| `zerodsp_gain_decimal.py` | Decimal gain sweep with typed readback |
+| `zerodsp_delay_probe.py` | Input delay sweep |
+| `zerodsp_output_delay_probe.py` | 1, 2, 0 ms on outputs 1–4 |
+| `zerodsp_output_link_probe.py` | Output 1/2 delay, unlinked then linked |
+| `zerodsp_inventory_mapper.py` | Any inventory parameter, from a group or a plan file |
 
 ```bash
-py admark_inventory_mapper.py --list-parameters
-py admark_inventory_mapper.py --iface "Ethernet" --model AD42 --group basic --output 1
-py admark_inventory_mapper.py --iface "Ethernet" --model AD42 \
+py zerodsp_inventory_mapper.py --list-parameters
+py zerodsp_inventory_mapper.py --iface "Ethernet" --model AD42 --group basic --output 1
+py zerodsp_inventory_mapper.py --iface "Ethernet" --model AD42 \
     --plan admark_eq_filter_types_sweep.plan.json
-py admark_inventory_mapper.py --resume admark_map_AD42_output1_basic.progress.json
+py zerodsp_inventory_mapper.py --resume admark_map_AD42_output1_basic.progress.json
 ```
 
 - Groups: `basic` (gain, mute, polarity), `eq` (one band, `--band`), `pilot` (both).
@@ -61,13 +61,13 @@ py admark_inventory_mapper.py --resume admark_map_AD42_output1_basic.progress.js
 
 | Script | Needs | Output |
 |:--|:--|:--|
-| `research/scripts/admark_prototype.py` | Stdlib; classic PCAP only | Console report, `--json` |
-| `research/experiments/admark_pcap_analyzer.py` | Scapy | `.report.txt`, `.analysis.json` |
-| `research/scripts/admark_protocol_analyzer_v2.py` | Scapy | Generic explorer |
-| `research/scripts/admark_analyzer_gpt6.py` | TShark | `report.md`, `analysis.json`, `packets.csv`, `streams/*.bin` |
+| `research/scripts/zerodsp_prototype.py` | Stdlib; classic PCAP only | Console report, `--json` |
+| `research/experiments/zerodsp_pcap_analyzer.py` | Scapy | `.report.txt`, `.analysis.json` |
+| `research/scripts/zerodsp_protocol_analyzer_v2.py` | Scapy | Generic explorer |
+| `research/scripts/zerodsp_analyzer_gpt6.py` | TShark | `report.md`, `analysis.json`, `packets.csv`, `streams/*.bin` |
 
 ```bash
-python3 research/scripts/admark_prototype.py \
+python3 research/scripts/zerodsp_prototype.py \
     research/captures/admark_20260919_130720.pcap \
     --target-ip 169.254.107.75 --json out.json
 ```

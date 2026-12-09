@@ -12,19 +12,19 @@ REPO = SIMULATOR.parent
 FRAMES_HEX = REPO / "protocol/tests/data/frames.hex"
 
 
-def admark_bin() -> str | None:
-    """Returns the path of the `admark` CLI: `ADMARK_BIN`, else the repository's build, else PATH. None if absent."""
-    if path := os.environ.get("ADMARK_BIN"):
+def zerodsp_bin() -> str | None:
+    """Returns the path of the `zerodsp` CLI: `ZERODSP_BIN`, else the repository's build, else PATH. None if absent."""
+    if path := os.environ.get("ZERODSP_BIN"):
         return path
-    exe = "admark.exe" if sys.platform == "win32" else "admark"
+    exe = "zerodsp.exe" if sys.platform == "win32" else "zerodsp"
     for build in ("debug", "release"):
         if (path := REPO / "target" / build / exe).is_file():
             return str(path)
-    return shutil.which("admark")
+    return shutil.which("zerodsp")
 
 
 def env() -> dict[str, str]:
-    """Returns the environment of a child Python that imports admark and admark_sim from this repository."""
+    """Returns the environment of a child Python that imports zerodsp and zerodsp_sim from this repository."""
     paths = [str(REPO / "protocol/python"), str(SIMULATOR), os.environ.get("PYTHONPATH", "")]
     return os.environ | {"PYTHONPATH": os.pathsep.join(filter(None, paths))}
 

@@ -3,7 +3,7 @@
 # requires-python = ">=3.9"
 # dependencies = ["scapy"]
 # ///
-"""ADMARK GAIN SWEEP — experiment collector v0.3 (companion to admark_probe.py)
+"""ADMARK GAIN SWEEP — experiment collector v0.3 (companion to zerodsp_probe.py)
 
 PURPOSE
     Collect reproducible Ethernet evidence for decoding the INPUT gain setting
@@ -12,14 +12,14 @@ PURPOSE
     timestamps, and a concise human-readable report for sharing with ChatGPT.
 
 REQUIRES
-    Place THIS file beside the original admark_probe.py (v0.1); both use Scapy.
+    Place THIS file beside the original zerodsp_probe.py (v0.1); both use Scapy.
     Windows: Npcap installed; py -m pip install scapy
 
 RUN
-    py admark_gain_sweep.py --iface "Ethernet" --model AD42
-    py admark_gain_sweep.py --iface "Ethernet" --model AD442 --skip-input2
-    py admark_gain_sweep.py --iface "Ethernet" --model AD42 --target-ip 169.254.x.y
-    py admark_gain_sweep.py --analyze admark_gain_YYYYMMDD_HHMMSS.pcap \
+    py zerodsp_gain_sweep.py --iface "Ethernet" --model AD42
+    py zerodsp_gain_sweep.py --iface "Ethernet" --model AD442 --skip-input2
+    py zerodsp_gain_sweep.py --iface "Ethernet" --model AD42 --target-ip 169.254.x.y
+    py zerodsp_gain_sweep.py --analyze admark_gain_YYYYMMDD_HHMMSS.pcap \
        --session admark_gain_YYYYMMDD_HHMMSS.session.json
 
 HOW IT WORKS
@@ -63,11 +63,11 @@ from typing import Any
 
 # Reuse the baseline capture/inventory and Scapy imports rather than duplicate them.
 try:
-    from admark_probe import (CaptureSession, PcapReader, Ether, IP, IPv6, TCP,
+    from zerodsp_probe import (CaptureSession, PcapReader, Ether, IP, IPv6, TCP,
                               conf, get_if_addr, get_if_hwaddr, normalize_mac,
                               apipa, print_inventory, show_interfaces)
 except ImportError as exc:
-    raise SystemExit("Place admark_gain_sweep.py beside admark_probe.py and install Scapy: "
+    raise SystemExit("Place zerodsp_gain_sweep.py beside zerodsp_probe.py and install Scapy: "
                      "py -m pip install scapy") from exc
 
 DSP_TCP_PORT = 50675  # Observed on BOTH devices, not claimed to be universal.
